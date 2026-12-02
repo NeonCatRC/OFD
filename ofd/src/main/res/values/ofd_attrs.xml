@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- colour roles of the theme; own prefix so they never clash with Material's colorOnSurface & co -->
+    <attr name="ofdColorPrimary" format="color" />
+    <attr name="ofdColorOnPrimary" format="color" />
+    <attr name="ofdColorPrimaryContainer" format="color" />
+    <attr name="ofdColorOnPrimaryContainer" format="color" />
+    <attr name="ofdColorOnSelected" format="color" />
+    <attr name="ofdColorBrand" format="color" />
+    <attr name="ofdColorOnBrand" format="color" />
+    <attr name="ofdColorBrandContainer" format="color" />
+    <attr name="ofdColorOnBrandContainer" format="color" />
+    <attr name="ofdColorSurface" format="color" />
+    <attr name="ofdColorSurfaceBright" format="color" />
+    <attr name="ofdColorSurfaceDim" format="color" />
+    <attr name="ofdColorSurfaceContainerLowest" format="color" />
+    <attr name="ofdColorSurfaceContainerLow" format="color" />
+    <attr name="ofdColorSurfaceContainer" format="color" />
+    <attr name="ofdColorSurfaceContainerHigh" format="color" />
+    <attr name="ofdColorSurfaceContainerHighest" format="color" />
+    <attr name="ofdColorSurfaceInverse" format="color" />
+    <attr name="ofdColorOnSurfaceInverse" format="color" />
+    <attr name="ofdColorOnSurface" format="color" />
+    <attr name="ofdColorOnSurfaceVariant" format="color" />
+    <attr name="ofdColorOutline" format="color" />
+    <attr name="ofdColorOutlineVariant" format="color" />
+    <attr name="ofdColorStatePressed" format="color" />
+    <attr name="ofdColorStateDisabled" format="color" />
+    <attr name="ofdColorStateDisabledVariant" format="color" />
+    <attr name="ofdColorError" format="color" />
+    <attr name="ofdColorOnError" format="color" />
+    <attr name="ofdColorErrorContainer" format="color" />
+    <attr name="ofdColorOnErrorContainer" format="color" />
+    <attr name="ofdColorBlack" format="color" />
+    <attr name="ofdColorWhite" format="color" />
+    <attr name="ofdShadowAmbientColorMedium" format="color" />
+    <attr name="ofdShadowAmbientColorLarge" format="color" />
+    <attr name="ofdShadowSpotColorMedium" format="color" />
+    <attr name="ofdShadowSpotColorLarge" format="color" />
+
+    <!-- default styles of OFD widgets -->
+    <attr name="ofdSmoothCornerLayoutStyle" format="reference" />
+    <attr name="ofdSwitchStyle" format="reference" />
+    <attr name="ofdRecyclerViewStyle" format="reference" />
+    <attr name="ofdCheckBoxStyle" format="reference" />
+    <attr name="ofdButtonStyle" format="reference" />
+    <attr name="ofdSearchEditTextStyle" format="reference" />
+    <attr name="ofdSearchViewStyle" format="reference" />
+    <attr name="ofdLoadingViewStyle" format="reference" />
+    <attr name="ofdLoadingDotsStyle" format="reference" />
+    <!-- window theme of OfdLoadingDialog, an overlay over the activity's -->
+    <attr name="ofdLoadingDialogTheme" format="reference" />
+    <attr name="ofdEmptyViewStyle" format="reference" />
+    <!-- window theme of OfdAlertDialog, an overlay over the activity's -->
+    <attr name="ofdAlertDialogTheme" format="reference" />
+    <attr name="ofdToolbarStyle" format="reference" />
+    <!-- the popup menu's window, and the one under the title bar's overflow button -->
+    <attr name="ofdPopupMenuStyle" format="reference" />
+    <attr name="ofdPopupMenuOverflowStyle" format="reference" />
+
+    <!-- press highlight drawable (OfdPressDrawable, OfdCardRowDrawable) -->
+    <declare-styleable name="OfdPressDrawable">
+        <!-- fill colour; its own alpha is multiplied by the press alpha -->
+        <attr name="ofdTint" format="color" />
+        <attr name="ofdPressAlphaFrom" format="float" />
+        <attr name="ofdPressAlphaTo" format="float" />
+        <attr name="ofdRadius" format="dimension" />
+        <attr name="ofdPressScaleFrom" format="float" />
+        <attr name="ofdPressScaleTo" format="float" />
+        <!-- true: fill the bounds minus the paddings; false: a circle 2 x radius, or a square -->
+        <attr name="ofdFullStyle" format="boolean" />
+        <attr name="ofdSquare" format="boolean" />
+        <attr name="ofdPaddingStart" format="dimension" />
+        <attr name="ofdPaddingTop" format="dimension" />
+        <attr name="ofdPaddingEnd" format="dimension" />
+        <attr name="ofdPaddingBottom" format="dimension" />
+        <attr name="ofdOffsetX" format="dimension" />
+        <attr name="ofdOffsetY" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdCardRowDrawable">
+        <attr name="ofdRowPosition">
+            <enum name="head" value="0" />
+            <enum name="middle" value="1" />
+            <enum name="foot" value="2" />
+            <enum name="alone" value="3" />
+        </attr>
+        <attr name="ofdRowInset" format="dimension" />
+        <attr name="ofdRowColor" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdSwitch">
+        <!-- track colour off / on and thumb colour off / on; the "enabled" and the default states are read -->
+        <attr name="ofdTrackOffColor" format="color" />
+        <attr name="ofdTrackOnColor" format="color" />
+        <attr name="ofdThumbOffColor" format="color" />
+        <attr name="ofdThumbOnColor" format="color" />
+        <attr name="ofdSwitchMinWidth" format="dimension" />
+        <attr name="android:textOn" />
+        <attr name="android:textOff" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdButton">
+        <!-- the press: the button shrinks on a spring with the state_pressed mask over its background -->
+        <attr name="ofdPressAnimation" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdSearchView">
+        <attr name="android:hint" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdSearchEditText">
+        <attr name="ofdSearchNormalBackground" format="reference|color" />
+        <attr name="ofdSearchSoftNightBackground" format="reference|color" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdLoadingView">
+        <!-- the ring's inner radius and its width; both are taken in whole pixels -->
+        <attr name="ofdLoadingRadius" format="dimension" />
+        <attr name="ofdRingWidth" format="dimension" />
+        <!-- the running arc and the track under it -->
+        <attr name="ofdBarColor" format="color" />
+        <attr name="ofdBarBackgroundColor" format="color" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdLoadingDots">
+        <attr name="ofdDotColor" format="color" />
+        <attr name="ofdDotRadius" format="dimension" />
+        <!-- between the edges of two dots -->
+        <attr name="ofdDotGap" format="dimension" />
+        <!-- how far a dot falls -->
+        <attr name="ofdDotDistance" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdCheckBox">
+        <!-- a list row's multi-choice indicator: activated (from the row) means chosen, also for accessibility -->
+        <attr name="ofdListIndicator" format="boolean" />
+    </declare-styleable>
+
+    <!-- own selector attribute: platform themes set android:listSelector, and the theme would win over the default -->
+    <declare-styleable name="OfdRecyclerView">
+        <!-- the highlight under the pressed row; none set: a full-row OfdPressDrawable in ?ofdColorStatePressed -->
+        <attr name="ofdListSelector" format="reference|color" />
+        <!-- card rows (OfdCardRowDrawable backgrounds): the rows show their press, the list draws none -->
+        <attr name="ofdCardRows" format="boolean" />
+        <!-- rubber overscroll at the top and the bottom edge (start and end for a horizontal list) -->
+        <attr name="ofdOverscrollStart" format="boolean" />
+        <attr name="ofdOverscrollEnd" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdSmoothCornerLayout">
+        <attr name="ofdCornerRadius" format="dimension" />
+        <attr name="ofdCornerSmoothness" format="float" />
+        <attr name="ofdCornerStrokeWidth" format="dimension" />
+        <attr name="ofdCornerStrokeColor" format="color" />
+        <!-- radius = ratio x the shorter side; the ratio follows the launcher's icon shape on Flyme -->
+        <attr name="ofdCornerFitLauncher" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdSwitchPreference">
+        <!-- keep the 16 dp gap before the switch that other rows have -->
+        <attr name="ofdShowDivider" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdPreferenceCategory">
+        <!-- a top padding of its own in place of the computed one; 0: computed -->
+        <attr name="ofdTopPadding" format="dimension" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdEmptyView">
+        <!-- the content: a layout with the ids of ofd_empty_view (image, title, summary, tips, button) -->
+        <attr name="ofdEmptyLayout" format="reference" />
+        <attr name="ofdImage" format="reference" />
+        <attr name="ofdTitle" format="string" />
+        <attr name="ofdSummary" format="string" />
+        <!-- one tip, or several from a string array -->
+        <attr name="ofdTip" format="string" />
+        <attr name="ofdTips" format="reference" />
+        <!-- a dot before each tip -->
+        <attr name="ofdTipDots" format="boolean" />
+        <attr name="ofdButtonText" format="string" />
+        <attr name="ofdShowButton" format="boolean" />
+        <attr name="ofdTitleTextAppearance" format="reference" />
+        <attr name="ofdSummaryTextAppearance" format="reference" />
+        <!-- the older view: a title alone gets this padding on top, a title with tips this top margin -->
+        <attr name="ofdTitleAlonePadding" format="dimension" />
+        <attr name="ofdTitleTipsMargin" format="dimension" />
+        <attr name="ofdImageMarginTop" format="dimension" />
+        <!-- between the image and the texts -->
+        <attr name="ofdTextMarginTop" format="dimension" />
+        <!-- the widest the texts get; 0: as wide as the view -->
+        <attr name="ofdContentMaxWidth" format="dimension" />
+        <!-- where the content stands in the free height: 0 at the top, 1 at the bottom -->
+        <attr name="ofdContentBias" format="float" />
+        <!-- without an image the content's top stands at this share of the height; below 0: by the bias -->
+        <attr name="ofdTopWithoutImage" format="float" />
+        <!-- false: room for the keyboard (250 dp) is kept under the content -->
+        <attr name="ofdIgnoreSoftInput" format="boolean" />
+        <!-- the texts fade in when the view is shown, and the image's animation starts -->
+        <attr name="ofdEntrance" format="boolean" />
+        <attr name="ofdEntranceDuration" format="integer" />
+    </declare-styleable>
+
+    <declare-styleable name="OfdToolbar">
+        <attr name="ofdTitle" />
+        <attr name="ofdSubtitle" format="string" />
+        <!-- Flyme's «back» on the left -->
+        <attr name="ofdNavigationBack" format="boolean" />
+        <attr name="ofdMenu" format="reference" />
+        <!-- Flyme's large title: the bar 128 dp, collapsing in an OfdLargeTitleLayout -->
+        <attr name="ofdLargeTitle" format="boolean" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- centred list items and the buttons of list dialogs: the brand colour -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:alpha="0.25" android:color="?ofdColorBrand" android:state_enabled="false" />
+    <item android:color="?ofdColorBrand" />
+</selector>

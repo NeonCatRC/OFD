@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OFD colour tokens, day. Night and soft dark override them in values-night* folders. -->
+<resources>
+    <!-- surfaces -->
+    <color name="ofd_sys_color_surface">#f5f5f5</color>
+    <color name="ofd_sys_color_surface_bright">#ffffff</color>
+    <color name="ofd_sys_color_surface_dim">#dadada</color>
+    <color name="ofd_sys_color_surface_container_lowest">#ffffff</color>
+    <color name="ofd_sys_color_surface_container_low">#1a8f8f9a</color>
+    <color name="ofd_sys_color_surface_container">#1f767680</color>
+    <color name="ofd_sys_color_surface_container_high">#404d4d4d</color>
+    <color name="ofd_sys_color_surface_container_highest">#664d4d4d</color>
+    <color name="ofd_sys_color_inverse_surface">#1c1c1e</color>
+    <color name="ofd_sys_color_inverse_on_surface">#f2f0f4</color>
+
+    <!-- content -->
+    <color name="ofd_sys_color_on_surface">#000000</color>
+    <color name="ofd_sys_color_on_surface_variant">#993c3c43</color>
+    <color name="ofd_sys_color_outline">#d9d9d9</color>
+    <color name="ofd_sys_color_outline_variant">#0d000000</color>
+    <color name="ofd_sys_color_outline_variant_customized">#08000000</color>
+    <color name="ofd_sys_color_icon_outline">#33000000</color>
+    <color name="ofd_sys_color_scrim">#1a000000</color>
+
+    <!-- states -->
+    <color name="ofd_sys_color_state_pressed">#1a767680</color>
+    <color name="ofd_sys_color_state_disabled">#33000000</color>
+    <color name="ofd_sys_color_state_disabled_variant">#4d000000</color>
+
+    <!-- error -->
+    <color name="ofd_sys_color_error">#ff0000</color>
+    <color name="ofd_sys_color_on_error">#ffffff</color>
+    <color name="ofd_sys_color_error_container">#fff7f7</color>
+    <color name="ofd_sys_color_on_error_container">#3f0a0c</color>
+
+    <color name="ofd_sys_color_black">#000000</color>
+    <color name="ofd_sys_color_white">#ffffff</color>
+
+    <!-- shadows (no night pair) -->
+    <color name="ofd_sys_color_shadow_ambient_large">#ff000000</color>
+    <color name="ofd_sys_color_shadow_ambient_medium">#ff000000</color>
+    <color name="ofd_sys_color_shadow_spot_large">#c8000000</color>
+    <color name="ofd_sys_color_shadow_spot_medium">#78000000</color>
+    <color name="ofd_sys_color_shadow_small">#28000000</color>
+
+    <!-- brand: the Flyme blue, and its tangerine variant -->
+    <color name="ofd_sys_color_brand">#206cff</color>
+    <color name="ofd_sys_color_on_brand">#ffffff</color>
+    <color name="ofd_sys_color_brand_container">#e1ecfe</color>
+    <color name="ofd_sys_color_on_brand_container">#001749</color>
+    <color name="ofd_sys_color_brand_tangerine">#ff7500</color>
+    <color name="ofd_sys_color_on_brand_tangerine">#ffffff</color>
+    <color name="ofd_sys_color_brand_container_tangerine">#fcede5</color>
+    <color name="ofd_sys_color_on_brand_container_tangerine">#2d1600</color>
+
+    <!-- selection highlight; blue has no night pair -->
+    <color name="ofd_sys_color_on_selected_blue">#0d1368fb</color>
+    <color name="ofd_sys_color_on_selected_tangerine">#1aff7500</color>
+
+    <!-- accents: primary, on_primary, primary_container, on_primary_container -->
+    <color name="ofd_sys_color_primary_blue">#206cff</color>
+    <color name="ofd_sys_color_on_primary_blue">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_blue">#e1ecfe</color>
+    <color name="ofd_sys_color_on_primary_container_blue">#001749</color>
+
+    <color name="ofd_sys_color_primary_red">#e42d22</color>
+    <color name="ofd_sys_color_on_primary_red">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_red">#ffedea</color>
+    <color name="ofd_sys_color_on_primary_container_red">#410001</color>
+
+    <color name="ofd_sys_color_primary_orange">#ff7024</color>
+    <color name="ofd_sys_color_on_primary_orange">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_orange">#fcede5</color>
+    <color name="ofd_sys_color_on_primary_container_orange">#2d1600</color>
+
+    <color name="ofd_sys_color_primary_yellow">#ffbe0a</color>
+    <color name="ofd_sys_color_on_primary_yellow">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_yellow">#fff2ce</color>
+    <color name="ofd_sys_color_on_primary_container_yellow">#261900</color>
+
+    <color name="ofd_sys_color_primary_green">#35c44f</color>
+    <color name="ofd_sys_color_on_primary_green">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_green">#effbf3</color>
+    <color name="ofd_sys_color_on_primary_container_green">#002106</color>
+
+    <color name="ofd_sys_color_primary_cyan">#02bebf</color>
+    <color name="ofd_sys_color_on_primary_cyan">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_cyan">#e2f8f8</color>
+    <color name="ofd_sys_color_on_primary_container_cyan">#002020</color>
+
+    <color name="ofd_sys_color_primary_purple">#7434dc</color>
+    <color name="ofd_sys_color_on_primary_purple">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_purple">#f7edff</color>
+    <color name="ofd_sys_color_on_primary_container_purple">#260059</color>
+
+    <color name="ofd_sys_color_primary_tangerine">#ff7500</color>
+    <color name="ofd_sys_color_on_primary_tangerine">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_tangerine">#fcede5</color>
+    <color name="ofd_sys_color_on_primary_container_tangerine">#2d1600</color>
+
+    <color name="ofd_sys_color_primary_mono">#000000</color>
+    <color name="ofd_sys_color_on_primary_mono">#ffffff</color>
+    <color name="ofd_sys_color_primary_container_mono">#05000000</color>
+    <color name="ofd_sys_color_on_primary_container_mono">#000000</color>
+
+    <!-- hint of text fields: the same in both modes, as in Flyme apps -->
+    <color name="ofd_text_hint">#dddddd</color>
+</resources>

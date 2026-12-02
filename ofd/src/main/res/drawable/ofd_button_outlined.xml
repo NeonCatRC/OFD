@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pressed: a state_pressed outline over the accent one, at once -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ofd_sys_radius_large" />
+            <stroke android:width="@dimen/ofd_button_stroke_width" android:color="?ofdColorSurfaceContainerLow"
+                android:dashWidth="@dimen/ofd_button_stroke_dash" android:dashGap="0dp" />
+        </shape>
+    </item>
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/ofd_sys_radius_large" />
+                    <stroke android:width="@dimen/ofd_button_stroke_width" android:color="?ofdColorPrimary"
+                        android:dashWidth="@dimen/ofd_button_stroke_dash" android:dashGap="0dp" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/ofd_sys_radius_large" />
+                    <stroke android:width="@dimen/ofd_button_stroke_width" android:color="?ofdColorStatePressed"
+                        android:dashWidth="@dimen/ofd_button_stroke_dash" android:dashGap="0dp" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ofd_sys_radius_large" />
+            <stroke android:width="@dimen/ofd_button_stroke_width" android:color="?ofdColorPrimary"
+                android:dashWidth="@dimen/ofd_button_stroke_dash" android:dashGap="0dp" />
+        </shape>
+    </item>
+</selector>

@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  OfdEmptyView as Flyme 12's empty lists (mz_pag_empty_layout): a 120 dp picture, the title, the
+  summary 64 dp in from the sides, a tonal button. A layout of one's own keeps these ids.
+  As wide as its content and centred in the view, its parts centred in it, as Files places Flyme's.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical">
+
+    <ImageView
+        android:id="@+id/ofd_empty_image"
+        android:layout_width="@dimen/ofd_empty_image_size"
+        android:layout_height="@dimen/ofd_empty_image_size"
+        android:importantForAccessibility="no"
+        android:visibility="gone" />
+
+    <view
+        class="ru.neoncatrc.ofd.widget.OfdEmptyView$TextPanel"
+        android:id="@+id/ofd_empty_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/ofd_empty_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/ofd_empty_title_margin_bottom"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/ofd_empty_summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="@dimen/ofd_empty_summary_margin_horizontal"
+            android:gravity="center"
+            android:visibility="gone" />
+
+        <View
+            android:id="@+id/ofd_empty_divider"
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/ofd_empty_divider_height"
+            android:layout_marginTop="@dimen/ofd_empty_divider_margin_top"
+            android:layout_marginBottom="@dimen/ofd_empty_divider_margin_bottom"
+            android:background="@color/ofd_empty_divider"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/ofd_empty_tips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/ofd_empty_tips_margin_start"
+            android:layout_marginEnd="@dimen/ofd_empty_tips_margin_end"
+            android:orientation="vertical"
+            android:visibility="gone" />
+    </view>
+
+    <ru.neoncatrc.ofd.widget.OfdButton
+        android:id="@+id/ofd_empty_button"
+        style="@style/Widget.Ofd.Button.Tonal"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ofd_empty_button_margin_top"
+        android:visibility="gone" />
+</LinearLayout>

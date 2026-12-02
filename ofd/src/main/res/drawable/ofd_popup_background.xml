@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <corners android:radius="@dimen/ofd_popup_radius" />
+    <solid android:color="?ofdColorSurfaceContainerLowest" />
+    <stroke android:width="@dimen/ofd_popup_stroke" android:color="?ofdColorOutlineVariant" />
+</shape>

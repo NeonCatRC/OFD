@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the tick of a single-choice dialog list: drawn in when an item is chosen, faded when it is left -->
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/ofd_dialog_check_on" android:drawable="@drawable/ofd_dialog_check_on" android:state_checked="true" />
+    <item android:id="@+id/ofd_dialog_check_off" android:drawable="@drawable/ofd_dialog_check_off" />
+    <transition android:drawable="@drawable/ofd_dialog_check_draw" android:fromId="@id/ofd_dialog_check_off" android:toId="@id/ofd_dialog_check_on" />
+    <transition android:drawable="@drawable/ofd_dialog_check_erase" android:fromId="@id/ofd_dialog_check_on" android:toId="@id/ofd_dialog_check_off" />
+</animated-selector>

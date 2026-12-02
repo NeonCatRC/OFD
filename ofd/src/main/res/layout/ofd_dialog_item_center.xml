@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- an item of a centred dialog list or the bottom menu: the brand colour, one line -->
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:ellipsize="end"
+    android:gravity="center"
+    android:minHeight="@dimen/ofd_dialog_item_height"
+    android:paddingStart="@dimen/ofd_dialog_padding"
+    android:paddingEnd="@dimen/ofd_dialog_padding"
+    android:singleLine="true"
+    android:textAppearance="@style/TextAppearance.Ofd.Dialog.Item"
+    android:textColor="@color/ofd_dialog_center_text" />

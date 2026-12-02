@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Button geometry and styles (spec: ofd/spec/button.md) -->
+<resources>
+    <dimen name="ofd_button_min_width">56dp</dimen>
+    <dimen name="ofd_button_min_height">26dp</dimen>
+    <dimen name="ofd_button_padding">15dp</dimen>
+    <dimen name="ofd_button_large_padding">10dp</dimen>
+    <!-- Flyme apps always give the large button 44 dp; here the style does -->
+    <dimen name="ofd_button_large_min_height">44dp</dimen>
+    <!-- Flyme's outline is dashed 2 dp with no gap: it looks solid, but its antialiasing is the dash's -->
+    <dimen name="ofd_button_stroke_width">1.33dp</dimen>
+    <dimen name="ofd_button_stroke_dash">2dp</dimen>
+
+    <!--
+      Small filled button: the theme's default, also for a plain Button. No caps, no shadow, no
+      ripple: Flyme's styles inherit both caps and the Material shadow from the platform button.
+    -->
+    <style name="Widget.Ofd.Button" parent="">
+        <item name="android:background">@drawable/ofd_button</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ofd.Label.Medium</item>
+        <item name="android:textColor">@color/ofd_button_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">@dimen/ofd_button_min_width</item>
+        <item name="android:minHeight">@dimen/ofd_button_min_height</item>
+        <item name="android:paddingStart">@dimen/ofd_button_padding</item>
+        <item name="android:paddingEnd">@dimen/ofd_button_padding</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="ofdPressAnimation">true</item>
+    </style>
+    <!-- the accent's light tone; pressed, its background gets a state_pressed layer at once -->
+    <style name="Widget.Ofd.Button.Tonal">
+        <item name="android:background">@drawable/ofd_button_tonal</item>
+        <item name="android:textColor">@color/ofd_button_text_accent</item>
+    </style>
+    <style name="Widget.Ofd.Button.Outlined">
+        <item name="android:background">@drawable/ofd_button_outlined</item>
+        <item name="android:textColor">@color/ofd_button_text_accent</item>
+    </style>
+    <!-- the apps' main action: 44 dp high, full width or two of 142 dp -->
+    <style name="Widget.Ofd.Button.Large">
+        <item name="android:background">@drawable/ofd_button_large</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ofd.Label.Large</item>
+        <item name="android:minHeight">@dimen/ofd_button_large_min_height</item>
+        <item name="android:paddingStart">@dimen/ofd_button_large_padding</item>
+        <item name="android:paddingEnd">@dimen/ofd_button_large_padding</item>
+    </style>
+    <!-- disabled text as the apps set it: Flyme's style keeps it the accent -->
+    <style name="Widget.Ofd.Button.Large.Tonal">
+        <item name="android:background">@drawable/ofd_button_large_tonal</item>
+        <item name="android:textColor">@color/ofd_button_text_accent</item>
+    </style>
+</resources>

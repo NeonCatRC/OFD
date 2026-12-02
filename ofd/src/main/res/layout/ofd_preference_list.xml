@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the list of OfdPreferenceFragment: Flyme's press and overscroll; the rows draw the cards -->
+<ru.neoncatrc.ofd.widget.OfdRecyclerView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ofd_preference_list"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="@dimen/ofd_preference_list_padding_bottom"
+    android:scrollbarStyle="insideOverlay"
+    android:scrollbars="vertical"
+    app:ofdCardRows="true" />

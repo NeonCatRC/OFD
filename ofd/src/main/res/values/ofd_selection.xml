@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ofd_selection_action_height">64dp</dimen>
+    <dimen name="ofd_selection_control_inset">12dp</dimen>
+    <dimen name="ofd_selection_control_gap">7dp</dimen>
+    <dimen name="ofd_selection_control_padding">6dp</dimen>
+    <dimen name="ofd_selection_control_min_height">26dp</dimen>
+    <dimen name="ofd_selection_title_padding">5dp</dimen>
+    <dimen name="ofd_selection_icon_size">24dp</dimen>
+    <dimen name="ofd_selection_icon_gap">4dp</dimen>
+    <style name="TextAppearance.Ofd.SelectionAction" parent="TextAppearance.Ofd.Toolbar.Menu">
+        <item name="android:textSize">16sp</item>
+    </style>
+    <string name="ofd_selection_cancel">Cancel</string>
+    <string name="ofd_selection_all">Select all</string>
+    <string name="ofd_selection_none">Deselect all</string>
+    <string name="ofd_selection_count">%1$d selected</string>
+</resources>

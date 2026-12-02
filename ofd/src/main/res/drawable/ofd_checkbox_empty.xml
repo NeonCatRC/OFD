@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nothing to draw, but a size: a list indicator outside multi-choice -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <size android:width="@dimen/ofd_checkbox_empty_size" android:height="@dimen/ofd_checkbox_empty_size" />
+</shape>

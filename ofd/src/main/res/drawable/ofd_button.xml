@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- plain arcs, not smooth corners; a button lower than two radii becomes a pill -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ofd_sys_radius_large" />
+            <solid android:color="?ofdColorSurfaceContainerLow" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ofd_sys_radius_large" />
+            <solid android:color="?ofdColorPrimary" />
+        </shape>
+    </item>
+</selector>

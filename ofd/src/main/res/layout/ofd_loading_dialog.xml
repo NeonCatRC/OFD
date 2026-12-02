@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OfdLoadingDialog's card: the dots, the message 24 dp below them (hidden while empty) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:minWidth="@dimen/ofd_loading_dialog_min_width"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingStart="@dimen/ofd_loading_dialog_padding_horizontal"
+    android:paddingTop="@dimen/ofd_loading_dialog_padding_vertical"
+    android:paddingEnd="@dimen/ofd_loading_dialog_padding_horizontal"
+    android:paddingBottom="@dimen/ofd_loading_dialog_padding_vertical">
+
+    <ru.neoncatrc.ofd.widget.OfdLoadingDots
+        android:id="@+id/ofd_loading_dots"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:id="@+id/ofd_loading_message"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/ofd_loading_dialog_message_margin"
+        android:maxWidth="@dimen/ofd_loading_dialog_message_max_width"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:textSize="@dimen/ofd_loading_text_size"
+        android:fontFamily="@string/ofd_sys_typescale_font_medium"
+        android:textColor="?ofdColorOnSurface"
+        android:visibility="gone" />
+</LinearLayout>

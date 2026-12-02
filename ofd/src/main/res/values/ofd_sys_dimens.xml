@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- margins -->
+    <dimen name="ofd_sys_margin_none">0dp</dimen>
+    <dimen name="ofd_sys_margin_extra_mini">2dp</dimen>
+    <dimen name="ofd_sys_margin_mini">4dp</dimen>
+    <dimen name="ofd_sys_margin_small">8dp</dimen>
+    <dimen name="ofd_sys_margin_regular">12dp</dimen>
+    <dimen name="ofd_sys_margin_medium">16dp</dimen>
+    <dimen name="ofd_sys_margin_large">20dp</dimen>
+    <dimen name="ofd_sys_margin_heavy">24dp</dimen>
+    <dimen name="ofd_sys_margin_extra_heavy">32dp</dimen>
+    <dimen name="ofd_sys_margin_bottom_default">48dp</dimen>
+    <dimen name="ofd_sys_margin_bottom_max">64dp</dimen>
+
+    <!-- corner radii (plain arcs unless a smooth-corner container draws them) -->
+    <dimen name="ofd_sys_radius_none">0dp</dimen>
+    <dimen name="ofd_sys_radius_extra_mini">4dp</dimen>
+    <dimen name="ofd_sys_radius_mini">8dp</dimen>
+    <dimen name="ofd_sys_radius_small">10dp</dimen>
+    <dimen name="ofd_sys_radius_regular">12dp</dimen>
+    <dimen name="ofd_sys_radius_medium">16dp</dimen>
+    <dimen name="ofd_sys_radius_large">20dp</dimen>
+    <dimen name="ofd_sys_radius_heavy">24dp</dimen>
+    <dimen name="ofd_sys_radius_extra_heavy">32dp</dimen>
+    <dimen name="ofd_sys_radius_stroke_width">1dp</dimen>
+
+    <!-- shadows -->
+    <dimen name="ofd_sys_shadow_elevation_medium">40dp</dimen>
+    <dimen name="ofd_sys_shadow_elevation_large">60dp</dimen>
+    <dimen name="ofd_sys_shadow_radius_small">8dp</dimen>
+    <dimen name="ofd_sys_shadow_padding_small">12dp</dimen>
+
+    <!-- type scale: sizes; every tracking is 0 -->
+    <dimen name="ofd_sys_typescale_headline_large_size">32sp</dimen>
+    <dimen name="ofd_sys_typescale_headline_medium_size">20sp</dimen>
+    <dimen name="ofd_sys_typescale_headline_small_size">19sp</dimen>
+    <dimen name="ofd_sys_typescale_headline_mini_size">16sp</dimen>
+    <dimen name="ofd_sys_typescale_body_large_size">17sp</dimen>
+    <dimen name="ofd_sys_typescale_body_medium_size">15sp</dimen>
+    <dimen name="ofd_sys_typescale_body_small_size">15sp</dimen>
+    <dimen name="ofd_sys_typescale_body_mini_size">14sp</dimen>
+    <dimen name="ofd_sys_typescale_label_large_size">17sp</dimen>
+    <dimen name="ofd_sys_typescale_label_medium_size">13sp</dimen>
+    <dimen name="ofd_sys_typescale_label_mini_size">10sp</dimen>
+    <item name="ofd_sys_typescale_tracking" type="dimen" format="float">0</item>
+</resources>

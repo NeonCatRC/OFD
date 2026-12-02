@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ofd_preference_popup_width">232dp</dimen>
+    <dimen name="ofd_preference_popup_item_height">48dp</dimen>
+    <dimen name="ofd_preference_popup_item_padding">16dp</dimen>
+    <dimen name="ofd_preference_popup_item_text_size">16sp</dimen>
+    <style name="TextAppearance.Ofd.PreferencePopup.Item" parent="">
+        <item name="android:textSize">@dimen/ofd_preference_popup_item_text_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+        <item name="android:textColor">@color/ofd_dialog_item_text</item>
+    </style>
+</resources>

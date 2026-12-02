@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ofd_loading_text">Loading</string>
+    <string name="ofd_dialog_cancel">Cancel</string>
+    <string name="ofd_toolbar_back">Back</string>
+    <string name="ofd_toolbar_more">More options</string>
+</resources>

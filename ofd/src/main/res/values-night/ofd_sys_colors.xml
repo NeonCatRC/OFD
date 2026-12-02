@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- OFD colour tokens, night -->
+<resources>
+    <color name="ofd_sys_color_surface">#0b0b0c</color>
+    <color name="ofd_sys_color_surface_bright">#17171a</color>
+    <color name="ofd_sys_color_surface_dim">#000000</color>
+    <color name="ofd_sys_color_surface_container_lowest">#1c1c1e</color>
+    <color name="ofd_sys_color_surface_container_low">#1f747480</color>
+    <color name="ofd_sys_color_surface_container">#29767680</color>
+    <color name="ofd_sys_color_surface_container_high">#4088888c</color>
+    <color name="ofd_sys_color_surface_container_highest">#6679797e</color>
+    <color name="ofd_sys_color_inverse_surface">#e4e2e6</color>
+    <color name="ofd_sys_color_inverse_on_surface">#1b1b1f</color>
+
+    <color name="ofd_sys_color_on_surface">#eeeeee</color>
+    <color name="ofd_sys_color_on_surface_variant">#73ebebf5</color>
+    <color name="ofd_sys_color_outline">#262626</color>
+    <color name="ofd_sys_color_outline_variant">#0dffffff</color>
+    <color name="ofd_sys_color_outline_variant_customized">#0dffffff</color>
+    <color name="ofd_sys_color_icon_outline">#33eeeeee</color>
+    <color name="ofd_sys_color_scrim">#73000000</color>
+
+    <color name="ofd_sys_color_state_pressed">#24767680</color>
+    <color name="ofd_sys_color_state_disabled">#33eeeeee</color>
+    <color name="ofd_sys_color_state_disabled_variant">#4deeeeee</color>
+
+    <color name="ofd_sys_color_error">#e7000c</color>
+    <color name="ofd_sys_color_on_error">#ffedea</color>
+    <color name="ofd_sys_color_error_container">#221b1d</color>
+    <color name="ofd_sys_color_on_error_container">#ffdad5</color>
+
+    <color name="ofd_sys_color_brand">#1564ed</color>
+    <color name="ofd_sys_color_on_brand">#eff6ff</color>
+    <color name="ofd_sys_color_brand_container">#172747</color>
+    <color name="ofd_sys_color_on_brand_container">#e1ecfe</color>
+    <color name="ofd_sys_color_brand_tangerine">#dc6222</color>
+    <color name="ofd_sys_color_on_brand_tangerine">#fcede5</color>
+    <color name="ofd_sys_color_brand_container_tangerine">#2d1600</color>
+    <color name="ofd_sys_color_on_brand_container_tangerine">#ffdcbf</color>
+
+    <color name="ofd_sys_color_on_selected_tangerine">#0dff7500</color>
+
+    <color name="ofd_sys_color_primary_blue">#1564ed</color>
+    <color name="ofd_sys_color_on_primary_blue">#eff6ff</color>
+    <color name="ofd_sys_color_primary_container_blue">#172747</color>
+    <color name="ofd_sys_color_on_primary_container_blue">#e1ecfe</color>
+
+    <color name="ofd_sys_color_primary_red">#ba1a1a</color>
+    <color name="ofd_sys_color_on_primary_red">#ffedea</color>
+    <color name="ofd_sys_color_primary_container_red">#410001</color>
+    <color name="ofd_sys_color_on_primary_container_red">#ffdad5</color>
+
+    <color name="ofd_sys_color_primary_orange">#dc6222</color>
+    <color name="ofd_sys_color_on_primary_orange">#fcede5</color>
+    <color name="ofd_sys_color_primary_container_orange">#2d1600</color>
+    <color name="ofd_sys_color_on_primary_container_orange">#ffdcbf</color>
+
+    <color name="ofd_sys_color_primary_yellow">#dca50c</color>
+    <color name="ofd_sys_color_on_primary_yellow">#fff2ce</color>
+    <color name="ofd_sys_color_primary_container_yellow">#392600</color>
+    <color name="ofd_sys_color_on_primary_container_yellow">#ffe251</color>
+
+    <color name="ofd_sys_color_primary_green">#29b15b</color>
+    <color name="ofd_sys_color_on_primary_green">#effbf3</color>
+    <color name="ofd_sys_color_primary_container_green">#012d09</color>
+    <color name="ofd_sys_color_on_primary_container_green">#72fe88</color>
+
+    <color name="ofd_sys_color_primary_cyan">#03a8a8</color>
+    <color name="ofd_sys_color_on_primary_cyan">#f1fffe</color>
+    <color name="ofd_sys_color_primary_container_cyan">#012b2c</color>
+    <color name="ofd_sys_color_on_primary_container_cyan">#66f8f6</color>
+
+    <color name="ofd_sys_color_primary_purple">#722ae4</color>
+    <color name="ofd_sys_color_on_primary_purple">#f7edff</color>
+    <color name="ofd_sys_color_primary_container_purple">#2d0065</color>
+    <color name="ofd_sys_color_on_primary_container_purple">#ebdbff</color>
+
+    <color name="ofd_sys_color_primary_tangerine">#dc6222</color>
+    <color name="ofd_sys_color_on_primary_tangerine">#fcede5</color>
+    <color name="ofd_sys_color_primary_container_tangerine">#2d1600</color>
+    <color name="ofd_sys_color_on_primary_container_tangerine">#ffdcbf</color>
+
+    <color name="ofd_sys_color_primary_mono">#ffffff</color>
+    <color name="ofd_sys_color_on_primary_mono">#000000</color>
+    <color name="ofd_sys_color_primary_container_mono">#08ffffff</color>
+    <color name="ofd_sys_color_on_primary_container_mono">#ffffff</color>
+</resources>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the disc of a checked box: the accent, not the brand -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="?ofdColorPrimary" android:alpha="0.25" />
+    <item android:color="?ofdColorPrimary" />
+</selector>

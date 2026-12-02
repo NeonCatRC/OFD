@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the arrow of a settings row -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/ofd_sys_color_state_disabled" />
+    <item android:color="@color/ofd_sys_color_surface_container_highest" />
+</selector>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- list items of a dialog: on_surface, the brand colour when chosen -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?ofdColorStateDisabled" android:state_enabled="false" />
+    <item android:color="?ofdColorBrand" android:state_checked="true" />
+    <item android:color="?ofdColorOnSurface" />
+</selector>

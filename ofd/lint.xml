@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<lint>
+    <issue id="ResourceName">
+        <ignore regexp="^Resource named ['`]*(?:(?:Base\.|Platform\.)?Theme|ThemeOverlay|TextAppearance|PreferenceFragment|Preference|Widget|Animation)\.Ofd(?:\.[A-Za-z0-9_]+)*['`]* does not start with the project's resource prefix ['`]*ofd_['`]*;.*$" />
+    </issue>
+</lint>

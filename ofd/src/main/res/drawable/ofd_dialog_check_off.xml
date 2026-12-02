@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- nothing: an item not chosen has no tick -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:tint="?ofdColorBrand"
+    android:viewportWidth="72"
+    android:viewportHeight="72">
+    <path
+        android:name="start"
+        android:fillAlpha="0"
+        android:fillColor="#000000"
+        android:pathData="M20.052,33.313A2.0,2.0 0,0 0 17.223,33.310L15.171,35.359A2.0,2.0 0,0 0 15.168,38.187Z" />
+    <path
+        android:name="line"
+        android:pathData="M17.61,35.75L29.14,47.30L56.67,19.70"
+        android:strokeColor="#000000"
+        android:strokeLineJoin="round"
+        android:strokeWidth="6.9"
+        android:trimPathEnd="0" />
+    <path
+        android:name="end"
+        android:fillAlpha="0"
+        android:fillColor="#000000"
+        android:pathData="M59.113,22.136A2.0,2.0 0,0 0 59.109,19.308L57.056,17.260A2.0,2.0 0,0 0 54.227,17.264Z" />
+</vector>

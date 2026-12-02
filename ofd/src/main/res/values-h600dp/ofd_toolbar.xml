@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- tall enough again: Flyme's bar is 64 dp from 600 dp up, "not long" or not -->
+<resources>
+    <dimen name="ofd_toolbar_height">64dp</dimen>
+    <dimen name="ofd_toolbar_expanded_height">128dp</dimen>
+</resources>

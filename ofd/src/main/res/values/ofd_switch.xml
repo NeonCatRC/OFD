@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Switch geometry (spec: ofd/spec/switch.md) -->
+<resources>
+    <dimen name="ofd_switch_min_width">40dp</dimen>
+    <dimen name="ofd_switch_track_height">22dp</dimen>
+    <dimen name="ofd_switch_track_radius">11dp</dimen>
+    <dimen name="ofd_switch_thumb_size">14dp</dimen>
+    <!-- larger than half the thumb: the thumb is round -->
+    <dimen name="ofd_switch_thumb_radius">8dp</dimen>
+    <dimen name="ofd_switch_thumb_margin">4dp</dimen>
+</resources>

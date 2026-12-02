@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the arrow of a row that opens a screen -->
+<ImageView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="@dimen/ofd_preference_arrow_size"
+    android:layout_height="@dimen/ofd_preference_arrow_size"
+    android:importantForAccessibility="no"
+    android:scaleType="fitXY"
+    android:src="@drawable/ofd_preference_arrow" />

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ofd_search_height">64dp</dimen>
+    <dimen name="ofd_search_edit_height">38dp</dimen>
+    <dimen name="ofd_search_edit_padding">31dp</dimen>
+    <dimen name="ofd_search_icon_margin">8dp</dimen>
+    <dimen name="ofd_search_icon_size">16sp</dimen>
+    <dimen name="ofd_search_scaled_icon_gap">6dp</dimen>
+    <dimen name="ofd_search_clear_width">34dp</dimen>
+    <dimen name="ofd_search_radius">8dp</dimen>
+    <color name="ofd_search_background">#1a8f8f9a</color>
+    <color name="ofd_search_clear_disc">#594d4d4d</color>
+    <string name="ofd_search_clear">Clear search</string>
+    <string name="ofd_search_hint">Search</string>
+    <style name="Widget.Ofd.SearchEditText" parent="android:style/Widget.DeviceDefault.Light.EditText">
+        <item name="ofdSearchNormalBackground">@drawable/ofd_search_background</item>
+        <item name="ofdSearchSoftNightBackground">@drawable/ofd_search_background_soft_night</item>
+        <item name="android:hint">@string/ofd_search_hint</item>
+        <item name="android:background">@drawable/ofd_search_background</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textAppearance">@style/TextAppearance.Ofd.Body.Medium</item>
+        <item name="android:textColor">?ofdColorOnSurface</item>
+        <item name="android:textColorHint">?ofdColorSurfaceContainerHighest</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:minHeight">@dimen/ofd_search_edit_height</item>
+        <item name="android:paddingStart">@dimen/ofd_search_edit_padding</item>
+        <item name="android:paddingEnd">@dimen/ofd_search_edit_padding</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:singleLine">true</item>
+        <item name="android:inputType">text</item>
+        <item name="android:imeOptions">actionSearch|flagNoFullscreen</item>
+    </style>
+    <style name="Widget.Ofd.SearchView" parent="">
+        <item name="android:hint">@string/ofd_search_hint</item>
+        <item name="android:minHeight">@dimen/ofd_search_height</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:focusableInTouchMode">true</item>
+    </style>
+</resources>

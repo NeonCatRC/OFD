@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item><shape><solid android:color="@color/ofd_search_background" /><corners android:radius="@dimen/ofd_search_radius" /></shape></item>
+            <item><shape><solid android:color="@color/ofd_search_background" /><corners android:radius="@dimen/ofd_search_radius" /></shape></item>
+        </layer-list>
+    </item>
+    <item><shape><solid android:color="@color/ofd_search_background" /><corners android:radius="@dimen/ofd_search_radius" /></shape></item>
+</selector>

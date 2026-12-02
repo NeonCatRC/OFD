@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ofd_selection_cancel">Отмена</string>
+    <string name="ofd_selection_all">Выбрать все</string>
+    <string name="ofd_selection_none">Снять выбор</string>
+    <string name="ofd_selection_count">Выбрано: %1$d</string>
+</resources>

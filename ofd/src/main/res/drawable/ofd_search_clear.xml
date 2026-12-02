@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <vector android:width="16dp" android:height="16dp" android:viewportWidth="16" android:viewportHeight="16" android:alpha="0.5">
+            <path android:pathData="M8,0.7a7.3,7.3 0,1 0,0 14.6a7.3,7.3 0,1 0,0 -14.6" android:fillColor="@color/ofd_search_clear_disc" />
+            <path android:pathData="M5.5,5.5L10.5,10.5M10.5,5.5L5.5,10.5" android:strokeColor="#ffffffff" android:strokeWidth="1.2" android:strokeLineCap="round" />
+        </vector>
+    </item>
+    <item>
+        <vector android:width="16dp" android:height="16dp" android:viewportWidth="16" android:viewportHeight="16">
+            <path android:pathData="M8,0.7a7.3,7.3 0,1 0,0 14.6a7.3,7.3 0,1 0,0 -14.6" android:fillColor="@color/ofd_search_clear_disc" />
+            <path android:pathData="M5.5,5.5L10.5,10.5M10.5,5.5L5.5,10.5" android:strokeColor="#ffffffff" android:strokeWidth="1.2" android:strokeLineCap="round" />
+        </vector>
+    </item>
+</selector>

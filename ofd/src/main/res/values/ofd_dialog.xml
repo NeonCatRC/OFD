@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Alert dialogs (spec: ofd/spec/dialog.md) -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- the window: 18 dp from the bottom and the sides of the screen's shorter side -->
+    <dimen name="ofd_dialog_margin">18dp</dimen>
+    <dimen name="ofd_dialog_radius">16dp</dimen>
+    <!-- 0.1 by day, 0.5 at night -->
+    <item name="ofd_dialog_dim" format="float" type="dimen">0.1</item>
+    <dimen name="ofd_dialog_padding">24dp</dimen>
+    <dimen name="ofd_dialog_icon_size">32dp</dimen>
+    <dimen name="ofd_dialog_icon_margin">8dp</dimen>
+    <dimen name="ofd_dialog_title_size">19sp</dimen>
+    <dimen name="ofd_dialog_message_size">15sp</dimen>
+    <dimen name="ofd_dialog_message_line_space">5dp</dimen>
+    <!-- the scroll edge lines, 2 px at any density as Flyme's -->
+    <dimen name="ofd_dialog_indicator" tools:ignore="PxUsage">2px</dimen>
+    <dimen name="ofd_dialog_button_height">48dp</dimen>
+    <dimen name="ofd_dialog_button_gap">12dp</dimen>
+    <dimen name="ofd_dialog_button_padding">18dp</dimen>
+    <dimen name="ofd_dialog_button_radius">8dp</dimen>
+    <dimen name="ofd_dialog_button_icon">48dp</dimen>
+    <dimen name="ofd_dialog_action_button_height">60dp</dimen>
+    <dimen name="ofd_dialog_divider">1dp</dimen>
+    <dimen name="ofd_dialog_item_height">60dp</dimen>
+    <dimen name="ofd_dialog_item_padding">21dp</dimen>
+    <dimen name="ofd_dialog_item_size">17sp</dimen>
+    <dimen name="ofd_dialog_choice_padding">12dp</dimen>
+    <dimen name="ofd_dialog_choice_gap">4dp</dimen>
+    <dimen name="ofd_dialog_choice_radius">6dp</dimen>
+    <dimen name="ofd_dialog_lines_padding_start">20dp</dimen>
+    <dimen name="ofd_dialog_lines_padding_vertical">15dp</dimen>
+    <dimen name="ofd_dialog_lines_list_padding_vertical">2dp</dimen>
+    <dimen name="ofd_dialog_lines_mark_margin">20dp</dimen>
+    <dimen name="ofd_dialog_lines_summary_size">14sp</dimen>
+    <!-- in landscape the title and the buttons get no more than these -->
+    <dimen name="ofd_dialog_top_max_height_land">110dp</dimen>
+    <dimen name="ofd_dialog_buttons_max_height_land">75dp</dimen>
+
+    <!-- the plate of a dialog button -->
+    <color name="ofd_dialog_button_plate">#05000000</color>
+    <color name="ofd_dialog_indicator">#0d000000</color>
+    <color name="ofd_dialog_red">#ff0000</color>
+    <color name="ofd_dialog_red_plate">#08ff0000</color>
+
+    <style name="TextAppearance.Ofd.Dialog.Title" parent="">
+        <item name="android:textSize">@dimen/ofd_dialog_title_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
+        <item name="android:textColor">?ofdColorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Ofd.Dialog.Message" parent="">
+        <item name="android:textSize">@dimen/ofd_dialog_message_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+        <item name="android:textColor">?ofdColorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.Ofd.Dialog.Item" parent="">
+        <item name="android:textSize">@dimen/ofd_dialog_item_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
+        <item name="android:textColor">@color/ofd_dialog_item_text</item>
+    </style>
+    <style name="TextAppearance.Ofd.Dialog.Summary" parent="">
+        <item name="android:textSize">@dimen/ofd_dialog_lines_summary_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+        <item name="android:textColor">@color/ofd_dialog_summary_text</item>
+    </style>
+    <!--
+      A dialog button: medium, the brand colour, one line, as large as fits from 17 down to 10 sp. Its
+      own size, 15 sp, is the one the dialog measures the texts with to put the buttons in a column.
+    -->
+    <style name="Widget.Ofd.Button.Dialog" parent="">
+        <item name="android:background">@drawable/ofd_dialog_button</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
+        <item name="android:textColor">@color/ofd_dialog_button_text</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:gravity">center</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:minHeight">0dp</item>
+        <item name="android:padding">0dp</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:autoSizeTextType">uniform</item>
+        <item name="android:autoSizeMinTextSize">10sp</item>
+        <item name="android:autoSizeMaxTextSize">17sp</item>
+        <item name="android:autoSizeStepGranularity">1sp</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="ofdPressAnimation">true</item>
+    </style>
+
+    <!--
+      The alert dialog's window, laid over the activity's theme so the accent, the brand and the night
+      stay: a floating card by its content, no shadow, dim 0.1 (0.5 at night), closes on a touch outside.
+    -->
+    <style name="ThemeOverlay.Ofd.AlertDialog" parent="">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@drawable/ofd_dialog_background</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:windowTranslucentStatus">false</item>
+        <item name="android:windowTranslucentNavigation">false</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">@dimen/ofd_dialog_dim</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Ofd.Dialog.Alert.Short</item>
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+    </style>
+
+    <!-- in from below by its own height, out down by one and a half; longer for taller dialogs -->
+    <style name="Animation.Ofd.Dialog.Alert.Short" parent="">
+        <item name="android:windowEnterAnimation">@anim/ofd_dialog_enter_short</item>
+        <item name="android:windowExitAnimation">@anim/ofd_dialog_exit_short</item>
+    </style>
+    <style name="Animation.Ofd.Dialog.Alert.Medium" parent="">
+        <item name="android:windowEnterAnimation">@anim/ofd_dialog_enter_medium</item>
+        <item name="android:windowExitAnimation">@anim/ofd_dialog_exit_medium</item>
+    </style>
+    <style name="Animation.Ofd.Dialog.Alert.Tall" parent="">
+        <item name="android:windowEnterAnimation">@anim/ofd_dialog_enter_tall</item>
+        <item name="android:windowExitAnimation">@anim/ofd_dialog_exit_tall</item>
+    </style>
+    <!-- with a text field: the keyboard goes with it, so the dialog leaves further and slower -->
+    <style name="Animation.Ofd.Dialog.Alert.Input.Short" parent="Animation.Ofd.Dialog.Alert.Short">
+        <item name="android:windowExitAnimation">@anim/ofd_dialog_exit_input</item>
+    </style>
+    <style name="Animation.Ofd.Dialog.Alert.Input.Medium" parent="Animation.Ofd.Dialog.Alert.Medium">
+        <item name="android:windowExitAnimation">@anim/ofd_dialog_exit_input</item>
+    </style>
+</resources>

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ofd_notice_failure">#ffeea313</color>
+    <color name="ofd_notice_success">#ff43b56b</color>
+    <color name="ofd_notice_text">#ffffffff</color>
+    <dimen name="ofd_notice_padding">6dp</dimen>
+    <dimen name="ofd_notice_min_height">32dp</dimen>
+    <dimen name="ofd_notice_min_height_no_title">37dp</dimen>
+    <dimen name="ofd_notice_bottom_margin">18dp</dimen>
+    <dimen name="ofd_notice_bottom_margin_navigation">10dp</dimen>
+    <dimen name="ofd_notice_icon_size">24dp</dimen>
+    <item name="ofd_notice_view" type="id" />
+    <item name="ofd_notice_text" type="id" />
+</resources>

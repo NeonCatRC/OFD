@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- back: a chevron pointing left, its arms 1.96 units wide meeting near a right angle, flat ends -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:tint="@color/ofd_toolbar_icon"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:pathData="M15.17,3.85L7.2,12L15.17,20.15"
+        android:strokeColor="#000000"
+        android:strokeLineJoin="round"
+        android:strokeWidth="1.96" />
+</vector>

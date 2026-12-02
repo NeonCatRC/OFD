@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Platform.Theme.Ofd" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="android:windowLightNavigationBar">@bool/ofd_light_bars</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <!-- no platform forced dark on any firmware -->
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

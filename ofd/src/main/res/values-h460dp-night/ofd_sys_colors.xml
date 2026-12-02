@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flyme 12 makes the night surfaces pure black in windows 460-599 dp high and on not-long screens
+     below that; the reason is not known, the look is kept -->
+<resources>
+    <color name="ofd_sys_color_surface">#000000</color>
+    <color name="ofd_sys_color_surface_bright">#000000</color>
+</resources>

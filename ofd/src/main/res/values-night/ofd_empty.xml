@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Flyme keeps these black at night, where they all but vanish: OFD turns them white, same alpha -->
+<resources>
+    <color name="ofd_empty_tip">#4dffffff</color>
+    <color name="ofd_empty_divider">#1affffff</color>
+</resources>

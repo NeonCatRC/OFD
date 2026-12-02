@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Check box (spec: ofd/spec/checkbox.md) -->
+<resources>
+    <!-- the empty state of a list indicator: 74 px at xxhdpi -->
+    <dimen name="ofd_checkbox_empty_size">24.67dp</dimen>
+    <color name="ofd_icon_pressed">#b1b1b2</color>
+</resources>

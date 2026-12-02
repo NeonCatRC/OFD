@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- view tags of settings rows: the bound preference, the layout's own vertical padding, the card -->
+    <item name="ofd_preference_item" type="id" />
+    <item name="ofd_preference_padding" type="id" />
+    <item name="ofd_preference_card" type="id" />
+</resources>

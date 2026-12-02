@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- an item of a single-choice dialog list: the chosen one tinted, with a tick at the end -->
+<CheckedTextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/text1"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ofd_dialog_item_choice"
+    android:checkMark="@drawable/ofd_dialog_check"
+    android:ellipsize="end"
+    android:gravity="start|center_vertical"
+    android:minHeight="@dimen/ofd_dialog_item_height"
+    android:paddingStart="@dimen/ofd_dialog_item_padding"
+    android:paddingEnd="@dimen/ofd_dialog_item_padding"
+    android:textAppearance="@style/TextAppearance.Ofd.Dialog.Item" />

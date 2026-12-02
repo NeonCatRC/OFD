@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- phones: Flyme's tips are 14 sp from 320 dp up to 432 dp, 16 sp below and above -->
+<resources>
+    <dimen name="ofd_empty_tip_text_size">14sp</dimen>
+</resources>

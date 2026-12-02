@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the second line of a two-line choice: on_surface_variant, the brand colour when chosen -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?ofdColorBrand" android:state_checked="true" />
+    <item android:color="?ofdColorOnSurfaceVariant" />
+</selector>

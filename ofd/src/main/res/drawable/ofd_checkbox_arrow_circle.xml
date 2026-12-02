@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a ring from radius 9 to 11 dp around a chevron: centre line (9.95, 7.05) - (14.9, 12) - (9.95, 16.95),
+     2 dp thick, every corner rounded 0.5 dp (cubic arcs); not mirrored -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/ofd_icon_state"
+        android:fillType="evenOdd"
+        android:pathData="M12,1C5.925,1 1,5.925 1,12C1,18.075 5.925,23 12,23C18.075,23 23,18.075 23,12C23,5.925 18.075,1 12,1ZM12,3C7.029,3 3,7.029 3,12C3,16.971 7.029,21 12,21C16.971,21 21,16.971 21,12C21,7.029 16.971,3 12,3Z" />
+    <path
+        android:fillColor="@color/ofd_icon_state"
+        android:pathData="M13.131,11.646L9.596,8.111C9.401,7.916 9.401,7.599 9.596,7.404L10.303,6.697C10.498,6.502 10.815,6.502 11.01,6.697L15.96,11.646C16.155,11.842 16.155,12.158 15.96,12.354L11.01,17.303C10.815,17.498 10.498,17.498 10.303,17.303L9.596,16.596C9.401,16.401 9.401,16.084 9.596,15.889L13.131,12.354C13.326,12.158 13.326,11.842 13.131,11.646Z" />
+</vector>

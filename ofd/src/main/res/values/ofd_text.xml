@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      The Flyme Design type scale with a colour: on_surface by default, .Secondary on_surface_variant,
+      .Accent the theme accent; disabled text takes state_disabled. Label has no Small: Flyme defines
+      no size for it.
+    -->
+    <style name="TextAppearance.Ofd" parent="">
+        <item name="android:textColor">@color/ofd_text_primary</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
+        <item name="android:letterSpacing">@dimen/ofd_sys_typescale_tracking</item>
+    </style>
+
+    <style name="TextAppearance.Ofd.HeadLine.Large" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_headline_large_size</item>
+    </style>
+    <style name="TextAppearance.Ofd.HeadLine.Medium" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_headline_medium_size</item>
+    </style>
+    <style name="TextAppearance.Ofd.HeadLine.Small" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_headline_small_size</item>
+    </style>
+    <style name="TextAppearance.Ofd.HeadLine.Mini" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_headline_mini_size</item>
+    </style>
+
+    <style name="TextAppearance.Ofd.Body.Large" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_body_large_size</item>
+    </style>
+    <style name="TextAppearance.Ofd.Body.Medium" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_body_medium_size</item>
+    </style>
+    <style name="TextAppearance.Ofd.Body.Small" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_body_small_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+    </style>
+    <style name="TextAppearance.Ofd.Body.Mini" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_body_mini_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+    </style>
+
+    <style name="TextAppearance.Ofd.Label.Large" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_label_large_size</item>
+    </style>
+    <style name="TextAppearance.Ofd.Label.Medium" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_label_medium_size</item>
+    </style>
+    <style name="TextAppearance.Ofd.Label.Mini" parent="TextAppearance.Ofd">
+        <item name="android:textSize">@dimen/ofd_sys_typescale_label_mini_size</item>
+    </style>
+
+    <!-- colour variants -->
+    <style name="TextAppearance.Ofd.HeadLine.Large.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.HeadLine.Medium.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.HeadLine.Small.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.HeadLine.Mini.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.Body.Large.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.Body.Medium.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.Body.Small.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.Body.Mini.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.Label.Large.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.Label.Medium.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+    <style name="TextAppearance.Ofd.Label.Mini.Secondary"><item name="android:textColor">@color/ofd_text_secondary</item></style>
+
+    <style name="TextAppearance.Ofd.HeadLine.Large.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.HeadLine.Medium.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.HeadLine.Small.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.HeadLine.Mini.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.Body.Large.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.Body.Medium.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.Body.Small.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.Body.Mini.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.Label.Large.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.Label.Medium.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+    <style name="TextAppearance.Ofd.Label.Mini.Accent"><item name="android:textColor">@color/ofd_text_accent</item></style>
+</resources>

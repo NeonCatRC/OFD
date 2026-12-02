@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a button of a list dialog or the bottom menu: the card's own colour, the bottom corners rounded -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="?ofdColorSurfaceContainerLowest" />
+    <corners android:bottomLeftRadius="@dimen/ofd_dialog_radius" android:bottomRightRadius="@dimen/ofd_dialog_radius" />
+</shape>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- font families of the type scale: the system ones, the firmware's font on Flyme -->
+    <string name="ofd_sys_typescale_font_medium" translatable="false">sans-serif-medium</string>
+    <string name="ofd_sys_typescale_font_regular" translatable="false">sans-serif</string>
+    <!-- digits: system families of Flyme (FlymeNumber-VF.ttf); elsewhere the system falls back to sans-serif -->
+    <string name="ofd_sys_typeface_number" translatable="false">FlymeNumber</string>
+    <string name="ofd_sys_typeface_number_light" translatable="false">FlymeNumber-light</string>
+    <string name="ofd_sys_typeface_number_medium" translatable="false">FlymeNumber-medium</string>
+    <string name="ofd_sys_typeface_number_bold" translatable="false">FlymeNumber-bold</string>
+</resources>

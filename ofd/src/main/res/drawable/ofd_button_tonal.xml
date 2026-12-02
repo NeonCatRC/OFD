@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- pressed: a state_pressed layer at once, under the press mask of OfdButton -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true">
+        <layer-list>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/ofd_sys_radius_large" />
+                    <solid android:color="?ofdColorPrimaryContainer" />
+                </shape>
+            </item>
+            <item>
+                <shape android:shape="rectangle">
+                    <corners android:radius="@dimen/ofd_sys_radius_large" />
+                    <solid android:color="?ofdColorStatePressed" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item android:state_enabled="false">
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ofd_sys_radius_large" />
+            <solid android:color="?ofdColorSurfaceContainerLow" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <corners android:radius="@dimen/ofd_sys_radius_large" />
+            <solid android:color="?ofdColorPrimaryContainer" />
+        </shape>
+    </item>
+</selector>

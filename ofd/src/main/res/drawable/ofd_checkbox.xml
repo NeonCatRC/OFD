@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the default box: ring, checked disc, animated tick on checking; unchecking switches at once -->
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/ofd_checkbox_on" android:drawable="@drawable/ofd_checkbox_on" android:state_checked="true" />
+    <item android:id="@+id/ofd_checkbox_off" android:drawable="@drawable/ofd_checkbox_off" />
+    <transition android:drawable="@drawable/ofd_checkbox_check" android:fromId="@id/ofd_checkbox_off" android:toId="@id/ofd_checkbox_on" />
+</animated-selector>

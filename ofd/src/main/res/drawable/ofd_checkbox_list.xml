@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a list row's indicator: activated (the row is chosen) shows the disc, checked (multi-choice) the ring,
+     otherwise nothing; ring to disc animates the tick -->
+<animated-selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/ofd_checkbox_on" android:drawable="@drawable/ofd_checkbox_on" android:state_activated="true" />
+    <item android:id="@+id/ofd_checkbox_off" android:drawable="@drawable/ofd_checkbox_off" android:state_checked="true" />
+    <item android:drawable="@drawable/ofd_checkbox_empty" />
+    <transition android:drawable="@drawable/ofd_checkbox_check" android:fromId="@id/ofd_checkbox_off" android:toId="@id/ofd_checkbox_on" />
+</animated-selector>

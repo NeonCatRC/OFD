@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- an item of a two-line single choice: a title, a summary of up to two lines, the tick at the end,
+     stretched over 24 x 25 dp as Flyme's background is -->
+<view xmlns:android="http://schemas.android.com/apk/res/android"
+    class="ru.neoncatrc.ofd.app.OfdAlertDialog$CheckableRow"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ofd_dialog_item_choice"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/ofd_dialog_lines_padding_start"
+    android:paddingTop="@dimen/ofd_dialog_lines_padding_vertical"
+    android:paddingBottom="@dimen/ofd_dialog_lines_padding_vertical">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:duplicateParentState="true"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@android:id/text1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:duplicateParentState="true"
+            android:textAppearance="@style/TextAppearance.Ofd.Dialog.Item" />
+
+        <TextView
+            android:id="@android:id/text2"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:duplicateParentState="true"
+            android:ellipsize="end"
+            android:includeFontPadding="false"
+            android:maxLines="2"
+            android:textAppearance="@style/TextAppearance.Ofd.Dialog.Summary"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <ImageView
+        android:layout_width="24dp"
+        android:layout_height="25dp"
+        android:layout_marginStart="@dimen/ofd_dialog_lines_mark_margin"
+        android:layout_marginEnd="@dimen/ofd_dialog_lines_mark_margin"
+        android:duplicateParentState="true"
+        android:background="@drawable/ofd_dialog_check_static"
+        android:importantForAccessibility="no" />
+</view>

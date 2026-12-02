@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a popup menu item: on_surface by day and by night -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?ofdColorStateDisabled" android:state_enabled="false" />
+    <item android:color="?ofdColorOnSurface" />
+</selector>

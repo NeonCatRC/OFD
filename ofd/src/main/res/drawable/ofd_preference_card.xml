@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a settings row's piece of the card; OfdPreferenceAdapter sets its place in the group -->
+<ru.neoncatrc.ofd.press.OfdCardRowDrawable />

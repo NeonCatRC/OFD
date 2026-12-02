@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Empty screen (spec: ofd/spec/empty.md): Flyme 12's empty lists and the older empty view -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Flyme 12 (MzPAGEmptyLayout) -->
+    <dimen name="ofd_empty_image_size">120dp</dimen>
+    <dimen name="ofd_empty_title_margin_bottom">4dp</dimen>
+    <dimen name="ofd_empty_summary_margin_horizontal">64dp</dimen>
+    <dimen name="ofd_empty_button_margin_top">24dp</dimen>
+    <dimen name="ofd_empty_text_size">14sp</dimen>
+    <!-- the older view (EmptyView) -->
+    <dimen name="ofd_empty_classic_max_width">256dp</dimen>
+    <dimen name="ofd_empty_line_space">4dp</dimen>
+    <dimen name="ofd_empty_classic_summary_margin_top">6dp</dimen>
+    <dimen name="ofd_empty_classic_summary_margin_bottom">4dp</dimen>
+    <!-- a title alone gets this on top, a title with tips that as its top margin -->
+    <dimen name="ofd_empty_classic_title_alone_padding">4dp</dimen>
+    <dimen name="ofd_empty_classic_title_tips_margin">6dp</dimen>
+    <!-- Flyme's divider is 2 px at any density -->
+    <dimen name="ofd_empty_divider_height" tools:ignore="PxUsage">2px</dimen>
+    <dimen name="ofd_empty_divider_margin_top">11dp</dimen>
+    <dimen name="ofd_empty_divider_margin_bottom">15dp</dimen>
+    <dimen name="ofd_empty_tips_margin_start">10dp</dimen>
+    <dimen name="ofd_empty_tips_margin_end">12dp</dimen>
+    <dimen name="ofd_empty_tip_margin_bottom">3dp</dimen>
+    <dimen name="ofd_empty_tip_text_size">16sp</dimen>
+    <dimen name="ofd_empty_dot_margin">2dp</dimen>
+    <!-- room kept for the keyboard when the soft input is not ignored -->
+    <dimen name="ofd_empty_keyboard_space">250dp</dimen>
+
+    <!-- the older view's tips, their dots and the divider; Flyme keeps them black at night too -->
+    <color name="ofd_empty_tip">#4d000000</color>
+    <color name="ofd_empty_divider">#1a000000</color>
+    <color name="ofd_empty_text_on_dark">#4cffffff</color>
+
+    <style name="TextAppearance.Ofd.EmptyView.Title" parent="">
+        <item name="android:textSize">@dimen/ofd_empty_text_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
+        <item name="android:textColor">?ofdColorOnSurfaceVariant</item>
+    </style>
+    <style name="TextAppearance.Ofd.EmptyView.Summary" parent="">
+        <item name="android:textSize">@dimen/ofd_empty_text_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+        <item name="android:textColor">?ofdColorOnSurfaceVariant</item>
+        <item name="android:textColorLink">?ofdColorPrimary</item>
+    </style>
+    <style name="TextAppearance.Ofd.EmptyView.Tip" parent="">
+        <item name="android:textSize">@dimen/ofd_empty_tip_text_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+        <item name="android:textColor">@color/ofd_empty_tip</item>
+    </style>
+    <style name="TextAppearance.Ofd.EmptyView.Title.OnDark">
+        <item name="android:textColor">@color/ofd_empty_text_on_dark</item>
+    </style>
+    <style name="TextAppearance.Ofd.EmptyView.Summary.OnDark">
+        <item name="android:textColor">@color/ofd_empty_text_on_dark</item>
+    </style>
+
+    <!--
+      Flyme 12's empty list: a 120 dp picture, the title, the summary, a tonal button, all standing
+      where Files puts them (the free height split 57 : 100); the texts fade in when shown.
+    -->
+    <style name="Widget.Ofd.EmptyView" parent="">
+        <item name="ofdEmptyLayout">@layout/ofd_empty_view</item>
+        <item name="ofdTitleTextAppearance">@style/TextAppearance.Ofd.EmptyView.Title</item>
+        <item name="ofdSummaryTextAppearance">@style/TextAppearance.Ofd.EmptyView.Summary</item>
+        <item name="ofdTipDots">true</item>
+        <item name="ofdContentBias">0.36305732</item>
+        <item name="ofdTopWithoutImage">-1</item>
+        <item name="ofdIgnoreSoftInput">true</item>
+        <item name="ofdEntrance">true</item>
+        <item name="ofdEntranceDuration">500</item>
+    </style>
+    <!--
+      The older empty view, for errors such as no network: a picture of its own size and the texts
+      under it, centred; without a picture the texts' top stands at 48 % of the height. No fade.
+    -->
+    <style name="Widget.Ofd.EmptyView.Classic">
+        <item name="ofdEmptyLayout">@layout/ofd_empty_view_classic</item>
+        <item name="ofdContentMaxWidth">@dimen/ofd_empty_classic_max_width</item>
+        <item name="ofdTitleAlonePadding">@dimen/ofd_empty_classic_title_alone_padding</item>
+        <item name="ofdTitleTipsMargin">@dimen/ofd_empty_classic_title_tips_margin</item>
+        <item name="ofdContentBias">0.5</item>
+        <item name="ofdTopWithoutImage">0.48</item>
+        <item name="ofdEntrance">false</item>
+    </style>
+    <!-- over a dark picture: faint white texts -->
+    <style name="Widget.Ofd.EmptyView.Classic.OnDark">
+        <item name="ofdTitleTextAppearance">@style/TextAppearance.Ofd.EmptyView.Title.OnDark</item>
+        <item name="ofdSummaryTextAppearance">@style/TextAppearance.Ofd.EmptyView.Summary.OnDark</item>
+    </style>
+</resources>

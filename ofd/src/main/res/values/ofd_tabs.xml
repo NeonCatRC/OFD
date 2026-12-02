@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="ofd_tab_height">39dp</dimen>
+    <dimen name="ofd_tab_large_title_inset">15dp</dimen>
+    <dimen name="ofd_tab_text_size">16sp</dimen>
+    <dimen name="ofd_tab_indicator_width">10dp</dimen>
+    <dimen name="ofd_tab_indicator_height">3dp</dimen>
+    <dimen name="ofd_tab_indicator_bottom">7dp</dimen>
+    <style name="TextAppearance.Ofd.Tab" parent="">
+        <item name="android:textSize">@dimen/ofd_tab_text_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
+        <item name="android:textColor">@color/ofd_tab_text</item>
+    </style>
+</resources>

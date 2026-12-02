@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the arrow of a settings row: a chevron with rounded ends, its arms at 47.5 degrees and 1.66 thick.
+     Flyme draws it as an icon-font glyph of 24 dp: one unit of the box is one dp -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/ofd_preference_arrow"
+        android:pathData="M17.613,12L12.74,6.69C12.554,6.486 12.567,6.17 12.771,5.983L13.259,5.535C13.463,5.348 13.779,5.362 13.966,5.565L19.6,11.705C19.753,11.872 19.753,12.128 19.6,12.295L13.966,18.435C13.779,18.638 13.463,18.652 13.259,18.465L12.771,18.017C12.567,17.83 12.554,17.514 12.74,17.31L17.613,12Z" />
+</vector>

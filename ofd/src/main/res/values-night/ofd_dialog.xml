@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item name="ofd_dialog_dim" format="float" type="dimen">0.5</item>
+    <color name="ofd_dialog_button_plate">#0a747480</color>
+</resources>

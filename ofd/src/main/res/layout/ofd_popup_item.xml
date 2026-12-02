@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <CheckedTextView
+        android:id="@android:id/title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:minWidth="@dimen/ofd_popup_item_min_width"
+        android:minHeight="@dimen/ofd_preference_popup_item_height"
+        android:gravity="start|center_vertical"
+        android:paddingStart="@dimen/ofd_popup_item_padding_horizontal"
+        android:paddingTop="@dimen/ofd_popup_item_padding_vertical"
+        android:paddingEnd="@dimen/ofd_popup_item_padding_horizontal"
+        android:paddingBottom="@dimen/ofd_popup_item_padding_vertical"
+        android:singleLine="true"
+        android:textAlignment="viewStart"
+        android:textAppearance="@style/TextAppearance.Ofd.PopupMenu.Item" />
+</FrameLayout>

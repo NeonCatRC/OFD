@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      One light theme for both modes: night and soft dark come from the token resources
+      (values-night*), as in Flyme apps. Platform.Theme.Ofd collects the window attributes that newer
+      Android versions added (values-v27, values-v29).
+    -->
+    <style name="Platform.Theme.Ofd" parent="Theme.AppCompat.Light.NoActionBar" />
+
+    <style name="Base.Theme.Ofd" parent="Platform.Theme.Ofd">
+        <!-- accent (blue) -->
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_blue</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_blue</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_blue</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_blue</item>
+        <item name="ofdColorOnSelected">@color/ofd_sys_color_on_selected_blue</item>
+        <!-- brand -->
+        <item name="ofdColorBrand">@color/ofd_sys_color_brand</item>
+        <item name="ofdColorOnBrand">@color/ofd_sys_color_on_brand</item>
+        <item name="ofdColorBrandContainer">@color/ofd_sys_color_brand_container</item>
+        <item name="ofdColorOnBrandContainer">@color/ofd_sys_color_on_brand_container</item>
+        <!-- neutral roles -->
+        <item name="ofdColorSurface">@color/ofd_sys_color_surface</item>
+        <item name="ofdColorSurfaceBright">@color/ofd_sys_color_surface_bright</item>
+        <item name="ofdColorSurfaceDim">@color/ofd_sys_color_surface_dim</item>
+        <item name="ofdColorSurfaceContainerLowest">@color/ofd_sys_color_surface_container_lowest</item>
+        <item name="ofdColorSurfaceContainerLow">@color/ofd_sys_color_surface_container_low</item>
+        <item name="ofdColorSurfaceContainer">@color/ofd_sys_color_surface_container</item>
+        <item name="ofdColorSurfaceContainerHigh">@color/ofd_sys_color_surface_container_high</item>
+        <item name="ofdColorSurfaceContainerHighest">@color/ofd_sys_color_surface_container_highest</item>
+        <item name="ofdColorSurfaceInverse">@color/ofd_sys_color_inverse_surface</item>
+        <item name="ofdColorOnSurfaceInverse">@color/ofd_sys_color_inverse_on_surface</item>
+        <item name="ofdColorOnSurface">@color/ofd_sys_color_on_surface</item>
+        <item name="ofdColorOnSurfaceVariant">@color/ofd_sys_color_on_surface_variant</item>
+        <item name="ofdColorOutline">@color/ofd_sys_color_outline</item>
+        <item name="ofdColorOutlineVariant">@color/ofd_sys_color_outline_variant</item>
+        <item name="ofdColorStatePressed">@color/ofd_sys_color_state_pressed</item>
+        <item name="ofdColorStateDisabled">@color/ofd_sys_color_state_disabled</item>
+        <item name="ofdColorStateDisabledVariant">@color/ofd_sys_color_state_disabled_variant</item>
+        <item name="ofdColorError">@color/ofd_sys_color_error</item>
+        <item name="ofdColorOnError">@color/ofd_sys_color_on_error</item>
+        <item name="ofdColorErrorContainer">@color/ofd_sys_color_error_container</item>
+        <item name="ofdColorOnErrorContainer">@color/ofd_sys_color_on_error_container</item>
+        <item name="ofdColorBlack">@color/ofd_sys_color_black</item>
+        <item name="ofdColorWhite">@color/ofd_sys_color_white</item>
+        <item name="ofdShadowAmbientColorMedium">@color/ofd_sys_color_shadow_ambient_medium</item>
+        <item name="ofdShadowAmbientColorLarge">@color/ofd_sys_color_shadow_ambient_large</item>
+        <item name="ofdShadowSpotColorMedium">@color/ofd_sys_color_shadow_spot_medium</item>
+        <item name="ofdShadowSpotColorLarge">@color/ofd_sys_color_shadow_spot_large</item>
+
+        <!-- AppCompat and platform widgets follow the accent -->
+        <item name="colorPrimary">?ofdColorPrimary</item>
+        <item name="colorPrimaryDark">@android:color/transparent</item>
+        <item name="colorAccent">?ofdColorPrimary</item>
+        <item name="colorControlActivated">?ofdColorPrimary</item>
+
+        <!-- text: unlike the Flyme library theme, the primary colour has a night pair -->
+        <item name="android:textColorPrimary">@color/ofd_text_primary</item>
+        <item name="android:textColorSecondary">@color/ofd_text_secondary</item>
+        <item name="android:textColorHint">@color/ofd_text_hint</item>
+        <item name="android:textColorHighlight">?ofdColorPrimaryContainer</item>
+        <item name="android:textColorLink">?ofdColorPrimary</item>
+
+        <!-- window and system bars, as Flyme apps set them -->
+        <item name="android:windowBackground">@color/ofd_sys_color_surface</item>
+        <item name="android:colorBackground">@color/ofd_sys_color_surface</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/ofd_sys_color_surface</item>
+        <item name="android:windowLightStatusBar">@bool/ofd_light_bars</item>
+
+        <!-- dialogs keep the activity accent: an overlay, not a full theme -->
+        <item name="alertDialogTheme">@style/ThemeOverlay.Ofd.Dialog.Alert</item>
+
+        <item name="ofdSmoothCornerLayoutStyle">@style/Widget.Ofd.SmoothCornerLayout</item>
+        <item name="ofdSwitchStyle">@style/Widget.Ofd.Switch</item>
+        <item name="ofdRecyclerViewStyle">@style/Widget.Ofd.RecyclerView</item>
+        <item name="ofdCheckBoxStyle">@style/Widget.Ofd.CheckBox</item>
+        <!-- plain Button and AppCompatButton get the OFD button too, as the Flyme theme gives them its own -->
+        <item name="ofdButtonStyle">@style/Widget.Ofd.Button</item>
+        <item name="ofdSearchEditTextStyle">@style/Widget.Ofd.SearchEditText</item>
+        <item name="ofdSearchViewStyle">@style/Widget.Ofd.SearchView</item>
+        <item name="android:buttonStyle">@style/Widget.Ofd.Button</item>
+        <item name="buttonStyle">@style/Widget.Ofd.Button</item>
+        <item name="ofdLoadingViewStyle">@style/Widget.Ofd.LoadingView</item>
+        <item name="ofdLoadingDotsStyle">@style/Widget.Ofd.LoadingDots</item>
+        <item name="ofdLoadingDialogTheme">@style/ThemeOverlay.Ofd.Dialog.Loading</item>
+        <item name="ofdEmptyViewStyle">@style/Widget.Ofd.EmptyView</item>
+        <item name="ofdAlertDialogTheme">@style/ThemeOverlay.Ofd.AlertDialog</item>
+        <item name="ofdToolbarStyle">@style/Widget.Ofd.Toolbar</item>
+        <item name="ofdPopupMenuStyle">@style/Widget.Ofd.PopupMenu</item>
+        <item name="ofdPopupMenuOverflowStyle">@style/Widget.Ofd.PopupMenu.Overflow</item>
+        <!-- settings rows of OfdPreferenceFragment -->
+        <item name="preferenceTheme">@style/ThemeOverlay.Ofd.Preference</item>
+    </style>
+
+    <!-- accents -->
+    <style name="Theme.Ofd" parent="Base.Theme.Ofd" />
+    <style name="Theme.Ofd.Blue" />
+    <style name="Theme.Ofd.Red">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_red</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_red</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_red</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_red</item>
+    </style>
+    <style name="Theme.Ofd.Orange">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_orange</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_orange</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_orange</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_orange</item>
+    </style>
+    <style name="Theme.Ofd.Yellow">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_yellow</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_yellow</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_yellow</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_yellow</item>
+    </style>
+    <style name="Theme.Ofd.Green">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_green</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_green</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_green</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_green</item>
+    </style>
+    <style name="Theme.Ofd.Cyan">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_cyan</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_cyan</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_cyan</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_cyan</item>
+    </style>
+    <style name="Theme.Ofd.Purple">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_purple</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_purple</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_purple</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_purple</item>
+    </style>
+    <!-- also changes the brand and the selection highlight -->
+    <style name="Theme.Ofd.Tangerine">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_tangerine</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_tangerine</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_tangerine</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_tangerine</item>
+        <item name="ofdColorOnSelected">@color/ofd_sys_color_on_selected_tangerine</item>
+        <item name="ofdColorBrand">@color/ofd_sys_color_brand_tangerine</item>
+        <item name="ofdColorOnBrand">@color/ofd_sys_color_on_brand_tangerine</item>
+        <item name="ofdColorBrandContainer">@color/ofd_sys_color_brand_container_tangerine</item>
+        <item name="ofdColorOnBrandContainer">@color/ofd_sys_color_on_brand_container_tangerine</item>
+    </style>
+    <!-- black by day, white at night -->
+    <style name="Theme.Ofd.Mono">
+        <item name="ofdColorPrimary">@color/ofd_sys_color_primary_mono</item>
+        <item name="ofdColorOnPrimary">@color/ofd_sys_color_on_primary_mono</item>
+        <item name="ofdColorPrimaryContainer">@color/ofd_sys_color_primary_container_mono</item>
+        <item name="ofdColorOnPrimaryContainer">@color/ofd_sys_color_on_primary_container_mono</item>
+    </style>
+
+    <style name="ThemeOverlay.Ofd.Dialog.Alert" parent="ThemeOverlay.AppCompat.Dialog.Alert" />
+
+    <!-- clickable and focusable by default, unlike the Flyme one (switch.md, "Отличия OFD") -->
+    <style name="Widget.Ofd.Switch" parent="">
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="ofdSwitchMinWidth">@dimen/ofd_switch_min_width</item>
+        <item name="ofdTrackOffColor">@color/ofd_switch_track_off</item>
+        <item name="ofdTrackOnColor">@color/ofd_switch_track_on</item>
+        <item name="ofdThumbOffColor">@color/ofd_switch_thumb</item>
+        <item name="ofdThumbOnColor">@color/ofd_switch_thumb</item>
+    </style>
+
+    <!-- text as the Flyme theme gives a CheckBox: 15 sp regular in on_surface, no own disabled colour -->
+    <style name="Widget.Ofd.CheckBox" parent="">
+        <item name="android:background">@null</item>
+        <item name="android:button">@drawable/ofd_checkbox</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="android:textColor">?ofdColorOnSurface</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:focusable">true</item>
+        <item name="android:clickable">true</item>
+        <item name="ofdListIndicator">false</item>
+    </style>
+    <!-- over content: the unchecked ring is filled -->
+    <style name="Widget.Ofd.CheckBox.Filled">
+        <item name="android:button">@drawable/ofd_checkbox_filled</item>
+    </style>
+    <!-- a list row's indicator: drawn as the background, not pressed or focused itself -->
+    <style name="Widget.Ofd.CheckBox.ListIndicator">
+        <item name="android:background">@drawable/ofd_checkbox_list</item>
+        <item name="android:button">@null</item>
+        <item name="android:gravity">center</item>
+        <item name="android:focusable">false</item>
+        <item name="android:clickable">false</item>
+        <item name="ofdListIndicator">true</item>
+    </style>
+    <style name="Widget.Ofd.CheckBox.ListIndicator.Arrow">
+        <item name="android:background">@drawable/ofd_checkbox_list_arrow</item>
+    </style>
+    <style name="Widget.Ofd.CheckBox.ListIndicator.ArrowCircle">
+        <item name="android:background">@drawable/ofd_checkbox_list_arrow_circle</item>
+    </style>
+
+    <style name="Widget.Ofd.RecyclerView" parent="">
+        <item name="ofdCardRows">false</item>
+        <item name="ofdOverscrollStart">true</item>
+        <item name="ofdOverscrollEnd">true</item>
+    </style>
+
+    <style name="Widget.Ofd.SmoothCornerLayout" parent="">
+        <item name="ofdCornerSmoothness">0.2</item>
+        <item name="ofdCornerStrokeColor">?ofdColorOutlineVariant</item>
+    </style>
+</resources>

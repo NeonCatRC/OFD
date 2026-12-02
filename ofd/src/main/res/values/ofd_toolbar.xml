@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The title bar and the popup menu (spec: ofd/spec/toolbar.md) -->
+<resources>
+    <!-- 64 dp; 60 dp on screens lower than 600 dp and on "not long" ones, as Flyme's -->
+    <dimen name="ofd_toolbar_height">64dp</dimen>
+    <dimen name="ofd_toolbar_inset">20dp</dimen>
+    <dimen name="ofd_toolbar_nav_min_width">42dp</dimen>
+    <dimen name="ofd_toolbar_nav_padding_start">20dp</dimen>
+    <dimen name="ofd_toolbar_nav_padding_end">8dp</dimen>
+    <dimen name="ofd_toolbar_title_after_nav">6dp</dimen>
+    <dimen name="ofd_toolbar_title_margin_end">4dp</dimen>
+    <dimen name="ofd_toolbar_title_size">20sp</dimen>
+    <dimen name="ofd_toolbar_subtitle_size">16sp</dimen>
+    <dimen name="ofd_toolbar_action_min_width">28dp</dimen>
+    <dimen name="ofd_toolbar_action_padding">6dp</dimen>
+    <!-- after each action button, and after the last one or the overflow button -->
+    <dimen name="ofd_toolbar_action_gap">6dp</dimen>
+    <dimen name="ofd_toolbar_action_last_gap">14dp</dimen>
+    <!-- the large title: the expanded bar (120 dp where the bar is 60), its title 20 dp in and its
+         baseline 15 dp above the bottom -->
+    <dimen name="ofd_toolbar_expanded_height">128dp</dimen>
+    <dimen name="ofd_toolbar_expanded_title_margin_start">20dp</dimen>
+    <dimen name="ofd_toolbar_expanded_title_margin_bottom">15dp</dimen>
+
+    <dimen name="ofd_popup_radius">12dp</dimen>
+    <dimen name="ofd_popup_stroke">0.5dp</dimen>
+    <dimen name="ofd_popup_item_min_width">160dp</dimen>
+    <dimen name="ofd_popup_item_padding_horizontal">16dp</dimen>
+    <dimen name="ofd_popup_item_padding_vertical">8dp</dimen>
+    <!-- more over the first item and under the last -->
+    <dimen name="ofd_popup_item_padding_ext">4dp</dimen>
+    <dimen name="ofd_popup_max_width">280dp</dimen>
+    <dimen name="ofd_popup_item_size">16sp</dimen>
+
+    <color name="ofd_toolbar_subtitle">#ff808080</color>
+
+    <style name="TextAppearance.Ofd.Toolbar.Title" parent="TextAppearance.Ofd.HeadLine.Medium">
+        <item name="android:textColor">?ofdColorOnSurface</item>
+    </style>
+    <!-- the large title expanded: 32 sp, the face and colour of the title -->
+    <style name="TextAppearance.Ofd.Toolbar.Title.Expanded" parent="TextAppearance.Ofd.HeadLine.Large">
+        <item name="android:textColor">?ofdColorOnSurface</item>
+    </style>
+    <style name="TextAppearance.Ofd.Toolbar.Subtitle" parent="">
+        <item name="android:textSize">@dimen/ofd_toolbar_subtitle_size</item>
+        <item name="android:textColor">@color/ofd_toolbar_subtitle</item>
+    </style>
+    <style name="TextAppearance.Ofd.Toolbar.Menu" parent="TextAppearance.Ofd.Label.Large">
+        <item name="android:textColor">@color/ofd_toolbar_menu_text</item>
+    </style>
+    <style name="TextAppearance.Ofd.PopupMenu.Item" parent="">
+        <item name="android:textSize">@dimen/ofd_popup_item_size</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
+        <item name="android:textColor">@color/ofd_popup_text</item>
+    </style>
+
+    <!-- the title bar: the window's colour, 64 dp -->
+    <style name="Widget.Ofd.Toolbar" parent="">
+        <item name="android:background">?ofdColorSurface</item>
+        <item name="android:minHeight">@dimen/ofd_toolbar_height</item>
+    </style>
+
+    <!-- the popup menu's window: a card under its anchor, no motion of its own -->
+    <style name="Widget.Ofd.PopupMenu" parent="">
+        <item name="android:popupBackground">@drawable/ofd_popup_background</item>
+        <item name="android:popupElevation">6dp</item>
+        <item name="android:overlapAnchor">false</item>
+        <item name="android:popupAnimationStyle">@null</item>
+        <item name="android:dropDownHorizontalOffset">0dp</item>
+        <item name="android:dropDownVerticalOffset">0dp</item>
+    </style>
+    <style name="Widget.Ofd.PopupMenu.Overflow">
+        <item name="android:dropDownHorizontalOffset">0dp</item>
+        <item name="android:dropDownVerticalOffset">0dp</item>
+    </style>
+</resources>

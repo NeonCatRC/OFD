@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a disc of radius 11 dp (four cubic arcs, as Flyme draws it: the anti-aliased edge then matches) and a
+     tick: a 2.093 dp polyline with a sharp right angle and square-cut ends, filled as an outline -->
+
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:autoMirrored="true"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <path
+        android:fillColor="@color/ofd_checkbox_fill"
+        android:pathData="M12,1C5.925,1 1,5.925 1,12C1,18.075 5.925,23 12,23C18.075,23 23,18.075 23,12C23,5.925 18.075,1 12,1Z" />
+    <!-- the outline of that polyline: centre line (6.99, 12.38) - (10.21, 15.6) - (17.01, 8.8), 1.0465 dp to each side.
+         Closed by an explicit line back to the start: Skia on Android 10 picks supersampled or analytic
+         anti-aliasing by the path's point count against its size, and Flyme's outline has this seventh point -->
+    <path
+        android:fillColor="@color/ofd_checkbox_mark"
+        android:pathData="M6.25,13.12L10.21,17.08L17.75,9.54L16.27,8.06L10.21,14.12L7.73,11.64L6.25,13.12Z" />
+</vector>

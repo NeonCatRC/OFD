@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- the switch of a settings row, for androidx SwitchPreference: the row takes the touch and speaks the state -->
+<ru.neoncatrc.ofd.widget.OfdSwitch xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/switch_widget"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center"
+    android:clickable="false"
+    android:focusable="false"
+    android:importantForAccessibility="no" />

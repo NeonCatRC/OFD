@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- night in windows from 600 dp high: the same as values-night, it only outranks values-h460dp-night -->
+<resources>
+    <color name="ofd_sys_color_surface">#0b0b0c</color>
+    <color name="ofd_sys_color_surface_bright">#17171a</color>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/ofd_search_height">
+        <ru.neoncatrc.ofd.widget.OfdSearchEditText
+            android:id="@+id/ofd_search_edit"
+            android:ellipsize="end" android:textAlignment="viewStart"
+            android:layout_width="match_parent" android:layout_height="@dimen/ofd_search_edit_height"
+            android:layout_gravity="center_vertical" />
+        <ImageView android:layout_width="@dimen/ofd_search_icon_size"
+            android:layout_height="@dimen/ofd_search_icon_size"
+            android:layout_gravity="start|center_vertical"
+            android:layout_marginStart="@dimen/ofd_search_icon_margin"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ofd_search_magnifier"
+            android:importantForAccessibility="no" />
+        <ImageButton android:id="@+id/ofd_search_clear"
+            android:layout_width="@dimen/ofd_search_clear_width" android:layout_height="match_parent"
+            android:layout_gravity="end|center_vertical" android:visibility="gone"
+            android:background="@android:color/transparent"
+            android:src="@drawable/ofd_search_clear" android:scaleType="center"
+            android:contentDescription="@string/ofd_search_clear" />
+    </FrameLayout>
+</merge>

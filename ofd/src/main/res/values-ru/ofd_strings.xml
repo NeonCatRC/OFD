@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ofd_loading_text">Загрузка</string>
+    <string name="ofd_dialog_cancel">Отмена</string>
+    <string name="ofd_toolbar_back">Назад</string>
+    <string name="ofd_toolbar_more">Ещё</string>
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ofd_status_info_background">#1F3048</color>
+    <color name="ofd_status_info_foreground">#DCE9FF</color>
+    <color name="ofd_status_warning_background">#3D321C</color>
+    <color name="ofd_status_warning_foreground">#FFE7B0</color>
+    <color name="ofd_status_error_background">#412526</color>
+    <color name="ofd_status_error_foreground">#FFDAD7</color>
+    <color name="ofd_status_success_background">#1B3529</color>
+    <color name="ofd_status_success_foreground">#D1EFDC</color>
+</resources>

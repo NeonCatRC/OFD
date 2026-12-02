@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- the fragment container of cmp_prefs -->
+    <item name="pg_prefs" type="id" />
+    <item name="pg_search" type="id" />
+    <item name="pg_tabs" type="id" />
+</resources>

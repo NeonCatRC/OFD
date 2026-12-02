@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a settings row (spec: preference.md): icon, title, summary, widget. OfdPreferenceAdapter sets the
+     place of its piece of the card and adds the card's edge padding -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/ofd_preference_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/ofd_preference_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingStart="@dimen/ofd_preference_padding_side"
+    android:paddingTop="@dimen/ofd_preference_padding_vertical"
+    android:paddingEnd="@dimen/ofd_preference_padding_side"
+    android:paddingBottom="@dimen/ofd_preference_padding_vertical">
+
+    <ru.neoncatrc.ofd.shape.OfdSmoothCornerLayout
+        android:id="@android:id/icon_frame"
+        android:layout_width="@dimen/ofd_preference_icon_size"
+        android:layout_height="@dimen/ofd_preference_icon_size"
+        android:layout_marginEnd="@dimen/ofd_preference_icon_margin"
+        app:ofdCornerRadius="@dimen/ofd_preference_icon_radius">
+
+        <ImageView
+            android:id="@android:id/icon"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerInside" />
+    </ru.neoncatrc.ofd.shape.OfdSmoothCornerLayout>
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@android:id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:textAppearance="@style/TextAppearance.Ofd.Body.Large"
+            android:textDirection="locale" />
+
+        <TextView
+            android:id="@android:id/summary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/ofd_preference_summary_margin_top"
+            android:lineSpacingExtra="@dimen/ofd_preference_summary_line_spacing"
+            android:textAppearance="@style/TextAppearance.Ofd.Body.Mini.Secondary" />
+    </LinearLayout>
+
+    <!-- the gap before the widget; a switch row hides it -->
+    <View
+        android:id="@+id/ofd_preference_gap"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginEnd="@dimen/ofd_preference_widget_gap" />
+
+    <LinearLayout
+        android:id="@android:id/widget_frame"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/ofd_preference_widget_margin"
+        android:orientation="vertical" />
+</LinearLayout>

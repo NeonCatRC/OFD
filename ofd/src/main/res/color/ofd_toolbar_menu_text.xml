@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- a text button of the bar: the accent, 0.88 of it when pressed -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:color="?ofdColorStateDisabled" android:state_enabled="false" />
+    <item android:alpha="0.88" android:color="?ofdColorPrimary" android:state_pressed="true" />
+    <item android:color="?ofdColorPrimary" />
+</selector>

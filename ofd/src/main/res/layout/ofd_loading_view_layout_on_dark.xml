@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ofd_loading_view_layout over a dark picture: a faint track, a half-white caption -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content">
+
+    <ru.neoncatrc.ofd.widget.OfdLoadingView
+        android:id="@+id/ofd_loading_view"
+        style="@style/Widget.Ofd.LoadingView.OnDark"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal" />
+
+    <TextView
+        android:id="@+id/ofd_loading_text"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="@dimen/ofd_loading_text_margin"
+        android:text="@string/ofd_loading_text"
+        android:textSize="@dimen/ofd_loading_text_size"
+        android:fontFamily="@string/ofd_sys_typescale_font_medium"
+        android:includeFontPadding="false"
+        android:textColor="@color/ofd_loading_text_on_dark" />
+</FrameLayout>

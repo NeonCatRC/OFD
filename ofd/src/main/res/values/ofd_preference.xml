@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- a settings row: its piece of the card is inset 16 dp, the content 16 dp more -->
+    <dimen name="ofd_preference_padding_side">32dp</dimen>
+    <dimen name="ofd_preference_padding_vertical">16dp</dimen>
+    <dimen name="ofd_preference_single_line_padding_vertical">18dp</dimen>
+    <!-- added at the card's outer edges: the top of its first row, the bottom of its last -->
+    <dimen name="ofd_preference_card_edge">8dp</dimen>
+    <dimen name="ofd_preference_icon_size">46dp</dimen>
+    <dimen name="ofd_preference_icon_radius">7dp</dimen>
+    <dimen name="ofd_preference_icon_margin">16dp</dimen>
+    <dimen name="ofd_preference_summary_margin_top">2dp</dimen>
+    <dimen name="ofd_preference_summary_line_spacing">4dp</dimen>
+    <!-- the gap before the widget (a switch row has none) and the widget's own margin -->
+    <dimen name="ofd_preference_widget_gap">16dp</dimen>
+    <dimen name="ofd_preference_widget_margin">14dp</dimen>
+    <!-- Flyme draws the arrow as an icon-font glyph of 24 dp (the theme's icon-font style): it does not
+         grow with the font size -->
+    <dimen name="ofd_preference_arrow_size">24dp</dimen>
+    <!-- group title -->
+    <dimen name="ofd_preference_category_padding_top">18dp</dimen>
+    <dimen name="ofd_preference_category_padding_bottom">8dp</dimen>
+    <dimen name="ofd_preference_category_padding_start">32dp</dimen>
+    <dimen name="ofd_preference_category_padding_end">20dp</dimen>
+    <!-- a group without a title, and the space a group title gets after a card -->
+    <dimen name="ofd_preference_group_gap">16dp</dimen>
+    <dimen name="ofd_preference_list_padding_bottom">24dp</dimen>
+
+    <!--
+      Row styles for androidx.preference (spec: preference.md). The theme's preferenceTheme maps
+      every preference class to them, so plain Preference, SwitchPreferenceCompat, CheckBoxPreference
+      and PreferenceCategory in an OfdPreferenceFragment look as Flyme's do.
+    -->
+    <style name="Preference.Ofd" parent="">
+        <item name="android:layout">@layout/ofd_preference</item>
+        <item name="iconSpaceReserved">false</item>
+        <!-- no singleLineTitle: androidx would apply it over the layout's own; the layout decides -->
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+    </style>
+    <!-- the title alone, on one line -->
+    <style name="Preference.Ofd.SingleLine">
+        <item name="android:layout">@layout/ofd_preference_single_line</item>
+    </style>
+    <!-- an app's icon: its corners follow the launcher's icon shape, with a 1 dp outline -->
+    <style name="Preference.Ofd.AppIcon">
+        <item name="android:layout">@layout/ofd_preference_app_icon</item>
+    </style>
+    <!-- a row that opens a screen: the arrow at the end -->
+    <style name="Preference.Ofd.Arrow">
+        <item name="android:widgetLayout">@layout/ofd_preference_widget_arrow</item>
+    </style>
+    <!-- a row that picks a value: the ▾ at the end -->
+    <style name="Preference.Ofd.Dialog" parent="Preference.Ofd">
+        <item name="android:widgetLayout">@layout/ofd_preference_widget_more</item>
+        <item name="android:positiveButtonText">@android:string/ok</item>
+        <item name="android:negativeButtonText">@android:string/cancel</item>
+    </style>
+    <style name="Preference.Ofd.EditText" parent="Preference.DialogPreference.EditTextPreference.Material">
+        <item name="android:layout">@layout/ofd_preference</item>
+        <item name="iconSpaceReserved">false</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+    </style>
+    <style name="Preference.Ofd.SwitchCompat" parent="Preference.Ofd">
+        <item name="android:widgetLayout">@layout/ofd_preference_widget_switch</item>
+    </style>
+    <style name="Preference.Ofd.Switch" parent="Preference.Ofd">
+        <item name="android:widgetLayout">@layout/ofd_preference_widget_switch_platform</item>
+    </style>
+    <style name="Preference.Ofd.CheckBox" parent="Preference.Ofd">
+        <item name="android:widgetLayout">@layout/ofd_preference_widget_checkbox</item>
+    </style>
+    <style name="Preference.Ofd.Category" parent="">
+        <item name="android:layout">@layout/ofd_preference_category</item>
+        <item name="android:selectable">false</item>
+        <item name="android:shouldDisableView">false</item>
+        <item name="iconSpaceReserved">false</item>
+        <item name="allowDividerAbove">false</item>
+        <item name="allowDividerBelow">false</item>
+    </style>
+    <!-- no dividers: the cards part the groups -->
+    <style name="PreferenceFragment.Ofd" parent="">
+        <item name="android:divider">@null</item>
+        <item name="allowDividerAfterLastItem">false</item>
+    </style>
+
+    <style name="ThemeOverlay.Ofd.Preference" parent="PreferenceThemeOverlay">
+        <item name="preferenceStyle">@style/Preference.Ofd</item>
+        <item name="preferenceScreenStyle">@style/Preference.Ofd.Arrow</item>
+        <item name="preferenceCategoryStyle">@style/Preference.Ofd.Category</item>
+        <item name="switchPreferenceCompatStyle">@style/Preference.Ofd.SwitchCompat</item>
+        <item name="switchPreferenceStyle">@style/Preference.Ofd.Switch</item>
+        <item name="checkBoxPreferenceStyle">@style/Preference.Ofd.CheckBox</item>
+        <item name="dialogPreferenceStyle">@style/Preference.Ofd.Dialog</item>
+        <item name="editTextPreferenceStyle">@style/Preference.Ofd.EditText</item>
+        <item name="preferenceFragmentCompatStyle">@style/PreferenceFragment.Ofd</item>
+        <item name="preferenceCategoryTitleTextAppearance">@style/TextAppearance.Ofd.Label.Medium.Secondary</item>
+    </style>
+</resources>

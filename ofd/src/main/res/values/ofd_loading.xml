@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Loading ring, dots and the loading dialog (spec: ofd/spec/loading.md) -->
+<resources>
+    <dimen name="ofd_loading_radius">9.5dp</dimen>
+    <dimen name="ofd_loading_ring_width">3.5dp</dimen>
+    <dimen name="ofd_loading_dot_radius">5dp</dimen>
+    <dimen name="ofd_loading_dot_gap">9dp</dimen>
+    <dimen name="ofd_loading_dot_distance">7dp</dimen>
+    <!-- the ring with a caption: the caption sits this far from the top, not from the ring -->
+    <dimen name="ofd_loading_text_margin">32dp</dimen>
+    <dimen name="ofd_loading_text_size">14sp</dimen>
+    <dimen name="ofd_loading_dialog_min_width">144dp</dimen>
+    <dimen name="ofd_loading_dialog_padding_vertical">28dp</dimen>
+    <dimen name="ofd_loading_dialog_padding_horizontal">16dp</dimen>
+    <dimen name="ofd_loading_dialog_message_margin">24dp</dimen>
+    <dimen name="ofd_loading_dialog_message_max_width">142dp</dimen>
+
+    <color name="ofd_loading_track_on_dark">#19ffffff</color>
+    <color name="ofd_loading_text_on_dark">#7fffffff</color>
+
+    <style name="Widget.Ofd.LoadingView" parent="">
+        <item name="ofdLoadingRadius">@dimen/ofd_loading_radius</item>
+        <item name="ofdRingWidth">@dimen/ofd_loading_ring_width</item>
+        <item name="ofdBarColor">?ofdColorPrimary</item>
+        <item name="ofdBarBackgroundColor">?ofdColorPrimaryContainer</item>
+    </style>
+    <!-- over a dark picture: a faint white track -->
+    <style name="Widget.Ofd.LoadingView.OnDark">
+        <item name="ofdBarBackgroundColor">@color/ofd_loading_track_on_dark</item>
+    </style>
+
+    <style name="Widget.Ofd.LoadingDots" parent="">
+        <item name="ofdDotColor">?ofdColorPrimary</item>
+        <item name="ofdDotRadius">@dimen/ofd_loading_dot_radius</item>
+        <item name="ofdDotGap">@dimen/ofd_loading_dot_gap</item>
+        <item name="ofdDotDistance">@dimen/ofd_loading_dot_distance</item>
+    </style>
+
+    <!--
+      The loading dialog's window, laid over the activity's theme so the accent and the night stay:
+      a floating card by its content, no shadow, dim 0.2, closes on a touch outside.
+    -->
+    <style name="ThemeOverlay.Ofd.Dialog.Loading" parent="">
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowBackground">@drawable/ofd_loading_dialog_background</item>
+        <item name="android:windowElevation">0dp</item>
+        <item name="android:windowMinWidthMajor">0dp</item>
+        <item name="android:windowMinWidthMinor">0dp</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.2</item>
+        <item name="android:windowCloseOnTouchOutside">true</item>
+        <item name="android:windowAnimationStyle">@style/Animation.Ofd.LoadingDialog</item>
+    </style>
+    <style name="Animation.Ofd.LoadingDialog" parent="">
+        <item name="android:windowEnterAnimation">@anim/ofd_loading_dialog_enter</item>
+        <item name="android:windowExitAnimation">@anim/ofd_loading_dialog_exit</item>
+    </style>
+</resources>
