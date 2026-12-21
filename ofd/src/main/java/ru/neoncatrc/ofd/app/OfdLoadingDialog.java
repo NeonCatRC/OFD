@@ -144,6 +144,13 @@ public class OfdLoadingDialog extends Dialog {
         mCancelable = cancelable;
     }
 
+    @Override
+    public void setCanceledOnTouchOutside(boolean cancel) {
+        super.setCanceledOnTouchOutside(cancel);
+        // Dialog also enables Back here, without calling setCancelable().
+        if (cancel) mCancelable = true;
+    }
+
     public boolean isCancelable() {
         return mCancelable;
     }

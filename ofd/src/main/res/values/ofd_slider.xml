@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="ofdSliderStyle" format="reference" />
+    <attr name="ofdSliderPreferenceStyle" format="reference" />
+    <declare-styleable name="OfdSlider">
+        <attr name="android:orientation" />
+        <attr name="android:enabled" />
+        <attr name="ofdValueFrom" format="float" />
+        <attr name="ofdValueTo" format="float" />
+        <attr name="ofdValue" format="float" />
+        <attr name="ofdStepSize" format="float" />
+        <attr name="ofdSliderActiveColor" format="color" />
+        <attr name="ofdSliderTrackColor" format="color" />
+        <attr name="ofdSliderThumbColor" format="color" />
+        <attr name="ofdSliderTrackHeight" format="dimension" />
+        <attr name="ofdSliderThumbRadius" format="dimension" />
+    </declare-styleable>
+
+    <dimen name="ofd_slider_length">200dp</dimen>
+    <dimen name="ofd_slider_touch_size">48dp</dimen>
+    <dimen name="ofd_slider_track_height">4dp</dimen>
+    <dimen name="ofd_slider_thumb_radius">10dp</dimen>
+    <dimen name="ofd_slider_spot_radius">2dp</dimen>
+    <style name="Widget.Ofd.Slider" parent="">
+        <item name="android:focusable">true</item>
+        <item name="android:importantForAccessibility">yes</item>
+        <item name="ofdSliderActiveColor">?ofdColorPrimary</item>
+        <item name="ofdSliderTrackColor">?ofdColorOutline</item>
+        <item name="ofdSliderThumbColor">?ofdColorPrimary</item>
+        <item name="ofdSliderTrackHeight">@dimen/ofd_slider_track_height</item>
+        <item name="ofdSliderThumbRadius">@dimen/ofd_slider_thumb_radius</item>
+    </style>
+    <style name="Widget.Ofd.Slider.Vertical">
+        <item name="android:orientation">vertical</item>
+    </style>
+
+    <style name="Preference.Ofd.Slider" parent="Preference.Ofd">
+        <item name="android:layout">@layout/ofd_preference_slider</item>
+        <item name="android:selectable">false</item>
+    </style>
+</resources>

@@ -28,6 +28,9 @@ public final class OfdListSelection {
         @Override public void onItemRangeInserted(int start, int count) { dataChanged(); }
         @Override public void onItemRangeRemoved(int start, int count) { dataChanged(); }
         @Override public void onItemRangeMoved(int from, int to, int count) { dataChanged(); }
+        @Override public void onStateRestorationPolicyChanged() {
+            if (pendingState != null) dataChanged();
+        }
     };
 
     OfdListSelection(OfdRecyclerView list) {
@@ -36,6 +39,7 @@ public final class OfdListSelection {
     }
 
     public void setEnabled(boolean value) {
+        if (!value) pendingState = null;
         if (state.enabled == value) return;
         state.enabled = value;
         if (!value) {
@@ -60,11 +64,13 @@ public final class OfdListSelection {
     }
 
     public void finish() {
+        pendingState = null;
         drag.cancel();
         if (state.finish()) changed();
     }
 
     public void clear() {
+        pendingState = null;
         if (state.selected.isEmpty()) return;
         state.selected.clear();
         changed();
@@ -76,11 +82,13 @@ public final class OfdListSelection {
 
     public void setItemSelected(int position, boolean value) {
         if (!state.enabled || !eligible(position)) return;
+        pendingState = null;
         if (state.setSelected(key(position), value)) changed();
     }
 
     public void selectAll() {
         if (!state.enabled) return;
+        pendingState = null;
         state.active = true;
         RecyclerView.Adapter<?> adapter = list.getAdapter();
         if (adapter != null) {
@@ -145,15 +153,26 @@ public final class OfdListSelection {
         if (oldAdapter != null) oldAdapter.unregisterAdapterDataObserver(observer);
         RecyclerView.Adapter<?> adapter = list.getAdapter();
         if (adapter != null) adapter.registerAdapterDataObserver(observer);
-        finish();
-        if (pendingState != null && adapter != null) restore(pendingState);
+        drag.cancel();
+        if (state.finish()) changed();
+        if (pendingState != null) dataChanged();
     }
 
     private void dataChanged() {
-        if (!state.enabled) return;
+        // A delayed tap is tied to the old binding, even with selection disabled.
         drag.cancel();
         list.cancelSelectionInput();
         RecyclerView.Adapter<?> adapter = list.getAdapter();
+        if (pendingState != null) {
+            if (adapter == null) return;
+            RecyclerView.Adapter.StateRestorationPolicy policy = adapter.getStateRestorationPolicy();
+            if (policy == RecyclerView.Adapter.StateRestorationPolicy.PREVENT
+                    || (policy == RecyclerView.Adapter.StateRestorationPolicy.PREVENT_WHEN_EMPTY
+                    && adapter.getItemCount() == 0)) return;
+            applySavedState(adapter, pendingState);
+            pendingState = null;
+        }
+        if (!state.enabled) return;
         if (adapter == null || !adapter.hasStableIds()) state.reconcile(false, java.util.Collections.emptySet());
         else {
             Set<Long> valid = new HashSet<>();
@@ -173,6 +192,7 @@ public final class OfdListSelection {
 
     void bind(View row) {
         int position = list.getChildAdapterPosition(row);
+        if (position == RecyclerView.NO_POSITION) return;
         boolean selectable = eligible(position);
         row.setActivated(state.active && isItemSelected(position));
         OfdCheckBox box = indicator(row);
@@ -200,6 +220,7 @@ public final class OfdListSelection {
     }
 
     Bundle save() {
+        if (pendingState != null) return new Bundle(pendingState);
         Bundle bundle = new Bundle();
         bundle.putBoolean("enabled", state.enabled);
         bundle.putBoolean("active", state.active);
@@ -213,9 +234,11 @@ public final class OfdListSelection {
     }
 
     void restore(Bundle bundle) {
-        RecyclerView.Adapter<?> adapter = list.getAdapter();
-        if (adapter == null) { pendingState = bundle; return; }
-        pendingState = null;
+        pendingState = bundle;
+        dataChanged();
+    }
+
+    private void applySavedState(RecyclerView.Adapter<?> adapter, Bundle bundle) {
         state.enabled = bundle.getBoolean("enabled");
         state.active = state.enabled && bundle.getBoolean("active");
         state.selected.clear();
@@ -223,6 +246,5 @@ public final class OfdListSelection {
         if (state.active && adapter.hasStableIds() && bundle.getBoolean("stable") && ids != null) {
             for (long id : ids) state.selected.add(id);
         }
-        dataChanged();
     }
 }

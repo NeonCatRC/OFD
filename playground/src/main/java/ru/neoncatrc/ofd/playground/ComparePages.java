@@ -532,7 +532,7 @@ final class ComparePages {
         });
         root.addView(list);
         if (id.equals("cmp_bigbar_settle")) list.postDelayed(() -> settleSteps(root, list), 500);
-        // cmp_bigbar: every move of the bar to logcat pg_bigbar, for drags and flings (settlecmp.py --swipe)
+        // Track the bar offset during drags and flings for timing comparisons.
         if (id.equals("cmp_bigbar")) root.addOnOffsetChangedListener((l, offset) ->
                 Log.i("pg_bigbar", "t " + SystemClock.uptimeMillis() + " off " + offset));
         if (id.equals("cmp_bigbar_half") || id.equals("cmp_bigbar_collapsed")) list.postDelayed(() -> {
@@ -697,7 +697,7 @@ final class ComparePages {
 
     /**
      * A full-screen list: a marker row (a brand bar 48 x 8 dp, 16 dp from the left), 24 text rows,
-     * another marker row. The markers let tools/ofd/listcmp.py follow the list's offset on video.
+     * another marker row. The markers allow measuring scroll offsets in a screen recording.
      * cmp_list_long takes every long press; cmp_list_cards shows the text rows as one card.
      */
     private static View list(Activity a, String id) {

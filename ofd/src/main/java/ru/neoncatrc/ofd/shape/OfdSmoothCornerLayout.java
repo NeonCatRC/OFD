@@ -26,7 +26,7 @@ import ru.neoncatrc.ofd.R;
 import ru.neoncatrc.ofd.system.LauncherIconShape;
 
 /**
- * Container that cuts its content to smooth corners ({@link SmoothCorners}). Android 11+ without a
+ * Container that cuts its content to smooth corners ({@link SmoothCorners}). Android 13+ without a
  * stroke: the view outline is the curve and clips the content. Older, or with a stroke: the content
  * is drawn whole and the pixels outside the curve are cleared. The stroke runs along the curve,
  * inset by half its width, and is not anti-aliased — Flyme draws it so. The view is always on a
@@ -93,7 +93,8 @@ public class OfdSmoothCornerLayout extends FrameLayout {
 
     /** Clearing pixels outside the curve, instead of clipping to the outline. */
     private boolean clears() {
-        return Build.VERSION.SDK_INT < 30 || mStroke.getStrokeWidth() > 0;
+        // Arbitrary paths are valid outlines before API 33 but cannot clip child content.
+        return Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU || mStroke.getStrokeWidth() > 0;
     }
 
     private void applyMode() {

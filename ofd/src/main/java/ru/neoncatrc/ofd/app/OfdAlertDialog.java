@@ -169,6 +169,7 @@ public class OfdAlertDialog extends Dialog {
     private final boolean mMenu;
     private int mWidth;
     private boolean mHasCustom;
+    private EditText mCustomEditor;
     private boolean mVertical;
     private ListView mListView;
     private ListAdapter mListAdapter;
@@ -326,7 +327,7 @@ public class OfdAlertDialog extends Dialog {
         ViewGroup customPanel = findViewById(R.id.ofd_alert_custom_panel);
         ViewGroup buttons = findViewById(R.id.ofd_alert_buttons);
         setupCustom(customPanel, window);
-        setupContent(content);
+        content = setupContent(content);
         setupButtons(buttons);
         setupTitle(top);
         boolean titleShown = top.getVisibility() != View.GONE;
@@ -350,7 +351,7 @@ public class OfdAlertDialog extends Dialog {
     protected void onStart() {
         super.onStart();
         double ratio = heightRatio();
-        boolean input = hasEditText();
+        boolean input = mCustomEditor != null;
         int style;
         if (ratio < 0.33) {
             style = input ? R.style.Animation_Ofd_Dialog_Alert_Input_Short : R.style.Animation_Ofd_Dialog_Alert_Short;
@@ -406,6 +407,10 @@ public class OfdAlertDialog extends Dialog {
         // without a text field the window takes no input, so the keyboard stays shut
         if (!mHasCustom || !canTextInput(view)) {
             window.setFlags(WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM, WindowManager.LayoutParams.FLAG_ALT_FOCUSABLE_IM);
+        } else {
+            int state = P.autoShowSoftInput ? WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
+                    : WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN;
+            window.setSoftInputMode(state | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
         }
         if (!mHasCustom) {
             panel.setVisibility(View.GONE);
@@ -413,6 +418,7 @@ public class OfdAlertDialog extends Dialog {
         }
         if (view.getParent() instanceof ViewGroup) ((ViewGroup) view.getParent()).removeView(view);
         frame.addView(view, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        mCustomEditor = findEditText(view);
         if (P.viewSpacing != null) frame.setPadding(P.viewSpacing[0], P.viewSpacing[1], P.viewSpacing[2], P.viewSpacing[3]);
     }
 
@@ -426,28 +432,64 @@ public class OfdAlertDialog extends Dialog {
         return false;
     }
 
-    private void setupContent(ViewGroup content) {
+    private ViewGroup setupContent(ViewGroup content) {
         mScroll = findViewById(R.id.ofd_alert_scroll);
         mScroll.setFocusable(false);
         mScroll.setNestedScrollingEnabled(false);
         TextView message = findViewById(R.id.ofd_alert_message);
         noFallbackSpacing(message);
-        if (P.message != null) {
+        if (P.message != null && (mListView == null || P.message.length() > 0)) {
             mMessageView = message;
             message.setText(P.message);
             if (P.movement != null) message.setMovementMethod(P.movement);
-            return;
+            if (mListView != null) {
+                // A separate scroller preserves the public item indices and checked positions.
+                ViewGroup parent = (ViewGroup) content.getParent();
+                int index = parent.indexOfChild(content);
+                parent.removeViewAt(index);
+                content.removeView(mScroll);
+                ListWithMessage both = new ListWithMessage(mScroll, mListView);
+                both.setId(content.getId());
+                parent.addView(both, index, content.getLayoutParams());
+                return both;
+            }
+            return content;
         }
         mScroll.removeView(message);
         if (mListView == null) {
             content.setVisibility(View.GONE);
-            return;
+            return content;
         }
         // the list takes the scroller's place
         int index = content.indexOfChild(mScroll);
         content.removeViewAt(index);
         content.addView(mListView, index, new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
                 ViewGroup.LayoutParams.MATCH_PARENT));
+        return content;
+    }
+
+    private static final class ListWithMessage extends LinearLayout {
+        private final View message;
+
+        ListWithMessage(View message, ListView list) {
+            super(message.getContext());
+            this.message = message;
+            setOrientation(VERTICAL);
+            addView(message, LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+            addView(list, LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT);
+        }
+
+        @Override protected void onMeasure(int widthSpec, int heightSpec) {
+            // A long hint must leave room for the choices even in a short window.
+            if (MeasureSpec.getMode(heightSpec) != MeasureSpec.UNSPECIFIED) {
+                message.measure(widthSpec, MeasureSpec.makeMeasureSpec(
+                        MeasureSpec.getSize(heightSpec) / 2, MeasureSpec.AT_MOST));
+                message.getLayoutParams().height = message.getMeasuredHeight();
+            } else {
+                message.getLayoutParams().height = LayoutParams.WRAP_CONTENT;
+            }
+            super.onMeasure(widthSpec, heightSpec);
+        }
     }
 
     private static void noFallbackSpacing(TextView t) {
@@ -688,7 +730,7 @@ public class OfdAlertDialog extends Dialog {
         } else if (P.lines != null) {
             dp = LIST[mask];
         } else if (custom.getVisibility() != View.GONE) {
-            dp = (hasEditText() && customChildren() <= 1 ? INPUT : TEXT)[mask];
+            dp = (mCustomEditor != null && customChildren() <= 1 ? INPUT : TEXT)[mask];
         } else {
             dp = (messageOneLine() ? ONE_LINE : TEXT)[mask];
         }
@@ -697,10 +739,6 @@ public class OfdAlertDialog extends Dialog {
             View s = findViewById(ids[i]);
             s.getLayoutParams().height = dp(dp[i]);
         }
-    }
-
-    private boolean hasEditText() {
-        return P.view instanceof EditText || (P.view instanceof ViewGroup && findEditText(P.view) != null);
     }
 
     private int customChildren() {
@@ -761,7 +799,7 @@ public class OfdAlertDialog extends Dialog {
             if (!title) TextViewCompat.setTextAppearance(m, R.style.TextAppearance_Ofd_Dialog_Title);
         }
         if (customPanel.getVisibility() != View.GONE && P.viewSpacing == null) {
-            EditText edit = findEditText(customPanel);
+            EditText edit = mCustomEditor;
             if (edit != null) {
                 edit.requestFocus();
                 if (!spacingOwn(edit)) {
@@ -785,10 +823,6 @@ public class OfdAlertDialog extends Dialog {
             attrs.y = -statusBarHeight() / 2;
         }
         window.setAttributes(attrs);
-        if (P.autoShowSoftInput) {
-            window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_VISIBLE
-                    | WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE);
-        }
         window.setElevation(0);
     }
 

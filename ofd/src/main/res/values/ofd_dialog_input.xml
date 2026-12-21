@@ -4,12 +4,17 @@
     <dimen name="ofd_dialog_input_line_spacing">4dp</dimen>
     <dimen name="ofd_dialog_input_padding_bottom">8dp</dimen>
     <style name="Widget.Ofd.DialogEditText" parent="@android:style/Widget.DeviceDefault.Light.EditText">
+        <!-- Own the underline and its insets. Keep text editing, selection handles and cursor native. -->
+        <item name="android:background">@drawable/ofd_dialog_input_background</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
         <item name="android:textSize">@dimen/ofd_dialog_input_text_size</item>
         <item name="android:textColor">?ofdColorOnSurface</item>
         <item name="android:textColorHighlight">?ofdColorPrimaryContainer</item>
         <item name="android:textColorHint">?ofdColorSurfaceContainerHighest</item>
         <item name="android:paddingBottom">@dimen/ofd_dialog_input_padding_bottom</item>
+        <item name="android:paddingTop">0dp</item>
         <item name="android:paddingStart">0dp</item>
+        <item name="android:paddingEnd">0dp</item>
         <item name="android:singleLine">false</item>
         <item name="android:lineSpacingExtra">@dimen/ofd_dialog_input_line_spacing</item>
     </style>

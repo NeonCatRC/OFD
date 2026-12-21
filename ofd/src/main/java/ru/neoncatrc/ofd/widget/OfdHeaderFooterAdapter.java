@@ -24,7 +24,11 @@ public final class OfdHeaderFooterAdapter extends RecyclerView.Adapter<RecyclerV
                         : ConcatAdapter.Config.StableIdMode.NO_STABLE_IDS).build();
         combined = new ConcatAdapter(config, content);
         setHasStableIds(content.hasStableIds());
+        setStateRestorationPolicy(combined.getStateRestorationPolicy());
         combined.registerAdapterDataObserver(new RecyclerView.AdapterDataObserver() {
+            @Override public void onStateRestorationPolicyChanged() {
+                setStateRestorationPolicy(combined.getStateRestorationPolicy());
+            }
             @Override public void onChanged() { notifyDataSetChanged(); }
             @Override public void onItemRangeChanged(int start, int count, @Nullable Object payload) {
                 notifyItemRangeChanged(start, count, payload);
@@ -52,12 +56,12 @@ public final class OfdHeaderFooterAdapter extends RecyclerView.Adapter<RecyclerV
         combined.addAdapter(row);
     }
     private void requireNewFixedView(View view) {
-        for (StaticRow row : headers) {
-            if (row.view == view) throw new IllegalArgumentException("View already added");
-        }
-        for (StaticRow row : footers) {
-            if (row.view == view) throw new IllegalArgumentException("View already added");
-        }
+        if (isFixedView(view)) throw new IllegalArgumentException("View already added");
+    }
+    private boolean isFixedView(View view) {
+        for (StaticRow row : headers) if (row.view == view) return true;
+        for (StaticRow row : footers) if (row.view == view) return true;
+        return false;
     }
     public boolean removeHeader(View view) { return removeFixed(view, headers, true); }
     public boolean removeFooter(View view) { return removeFixed(view, footers, false); }
@@ -65,15 +69,16 @@ public final class OfdHeaderFooterAdapter extends RecyclerView.Adapter<RecyclerV
         for (int i = 0; i < rows.size(); i++) {
             StaticRow row = rows.get(i);
             if (row.view == view) {
-                rows.remove(i);
                 if (header) headerCount--;
                 combined.removeAdapter(row);
+                rows.remove(i);
                 return true;
             }
         }
         return false;
     }
     public int getHeaderCount() { return headerCount; }
+    RecyclerView.Adapter<?> getContentAdapter() { return content; }
 
     /** Returns NO_POSITION for every header and footer. */
     public int toContentPosition(int position) {
@@ -89,7 +94,7 @@ public final class OfdHeaderFooterAdapter extends RecyclerView.Adapter<RecyclerV
     }
 
     @Override public OfdCheckBox getSelectionIndicator(View row) {
-        return content instanceof OfdRecyclerView.RowAdapter
+        return !isFixedView(row) && content instanceof OfdRecyclerView.RowAdapter
                 ? ((OfdRecyclerView.RowAdapter) content).getSelectionIndicator(row) : null;
     }
 

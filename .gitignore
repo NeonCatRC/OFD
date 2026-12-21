@@ -1,6 +1,13 @@
 .gradle/
 build/
 local.properties
+*.apk
+*.apks
+*.aab
+*.aar
+*.log
+__pycache__/
+*.py[cod]
 *.iml
 .idea/
 captures/

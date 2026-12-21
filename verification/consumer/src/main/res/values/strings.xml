@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">OFD Consumer</string>
+    <string name="index">Index</string>
+    <string name="handle">Handle</string>
+    <string name="search">Search by first letter</string>
+    <string name="step">Step size</string>
+    <string name="apply">Apply step</string>
+    <string name="paused">Plan paused</string>
+    <string name="resume">Choose the step size to continue.</string>
+    <string name="row">%1$s · %2$d</string>
+    <item type="id" name="apply_step" />
+</resources>

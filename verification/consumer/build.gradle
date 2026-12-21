@@ -1,0 +1,86 @@
+import java.util.zip.ZipFile
+
+plugins {
+    id 'com.android.application' version '8.13.0'
+}
+
+def versionToTest = providers.gradleProperty('ofdVersion').get()
+def archive = file(providers.gradleProperty('ofdZip')
+        .getOrElse("../../build/distributions/ofd-${versionToTest}-maven.zip"))
+def artifactPath = "ofd-maven/ru/neoncatrc/ofd/${versionToTest}"
+def unpacked = file('.gradle/ofd-consumer')
+if (!archive.isFile()) {
+    throw new GradleException("Missing ${archive}. Run :ofd:bundleReleaseRepository or set -PofdZip=...")
+}
+// Materialize just this version before AGP resolves its classpaths. A clean build can
+// remove build/ at any time, so use the independent consumer's local Gradle directory.
+project.sync { spec ->
+    spec.from(zipTree(archive))
+    spec.include("${artifactPath}/**")
+    spec.into(unpacked)
+}
+
+repositories {
+    exclusiveContent {
+        forRepository { maven { url = uri(new File(unpacked, 'ofd-maven')) } }
+        filter { includeModule 'ru.neoncatrc', 'ofd' }
+    }
+    google()
+    mavenCentral()
+}
+
+android {
+    namespace 'example.ofdconsumer'
+    compileSdk 36
+    buildToolsVersion '36.0.0'
+    defaultConfig {
+        applicationId 'example.ofdconsumer'
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName '1'
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    buildTypes {
+        release {
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
+        }
+    }
+    testOptions {
+        unitTests.includeAndroidResources = true
+        unitTests.all {
+            systemProperty 'robolectric.dependency.repo.url', 'https://repo.maven.apache.org/maven2'
+        }
+    }
+}
+
+dependencies {
+    implementation "ru.neoncatrc:ofd:${versionToTest}"
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+}
+
+tasks.register('proofOfBinary') {
+    group = 'verification'
+    doLast {
+        new ZipFile(archive).withCloseable { zip ->
+            def aar = zip.getEntry("${artifactPath}/ofd-${versionToTest}.aar")
+            if (!aar) throw new GradleException("Missing OFD ${versionToTest} AAR in ${archive}")
+            byte[] expected = zip.getInputStream(aar).bytes
+            ['debugRuntimeClasspath', 'releaseRuntimeClasspath'].each { name ->
+                def binary = configurations.getByName(name).resolvedConfiguration.resolvedArtifacts.find {
+                    it.moduleVersion.id.group == 'ru.neoncatrc' && it.name == 'ofd'
+                }
+                if (!binary || !Arrays.equals(binary.file.bytes, expected)) {
+                    throw new GradleException("Resolved OFD AAR on ${name} differs from ${archive}")
+                }
+                println "Verified ${binary.moduleVersion.id} on ${name} against ${archive.name}"
+            }
+        }
+    }
+}

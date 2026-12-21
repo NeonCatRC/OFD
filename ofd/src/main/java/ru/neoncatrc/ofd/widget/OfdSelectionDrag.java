@@ -36,8 +36,9 @@ final class OfdSelectionDrag {
             View row = list.findChildViewUnder(event.getX(), event.getY());
             if (row == null || !row.isEnabled()) return false;
             int position = list.getChildAdapterPosition(row);
+            if (!selection.eligible(position)) return false;
             OfdCheckBox box = selection.indicator(row);
-            if (!selection.eligible(position) || box == null || box.getVisibility() != View.VISIBLE) return false;
+            if (box == null || box.getVisibility() != View.VISIBLE) return false;
             bounds.set(0, 0, box.getWidth(), box.getHeight());
             list.offsetDescendantRectToMyCoords(box, bounds);
             int slop = ViewConfiguration.get(list.getContext()).getScaledTouchSlop();
@@ -98,7 +99,8 @@ final class OfdSelectionDrag {
         boolean canScroll = vertical ? list.canScrollVertically(direction) : list.canScrollHorizontally(direction);
         if (direction == 0 || !canScroll) return;
         list.scrollBy(vertical ? 0 : direction * 10, vertical ? direction * 10 : 0);
-        visit();
+        // A scroll listener may synchronously change the data and cancel this gesture.
+        if (dragging) visit();
         if (dragging) list.postDelayed(scroll, 5L);
     }
 

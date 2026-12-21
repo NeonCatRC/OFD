@@ -99,18 +99,21 @@ public final class OfdSlideNoticeManager {
     }
 
     private void observe(Application hostApplication) {
-        if (application != null) return;
+        if (application == hostApplication) return;
+        if (application != null) application.unregisterActivityLifecycleCallbacks(lifecycle);
         application = hostApplication;
-        application.registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override public void onActivityCreated(Activity activity, Bundle state) {}
-            @Override public void onActivityStarted(Activity activity) { stopped.remove(activity); }
-            @Override public void onActivityResumed(Activity activity) {}
-            @Override public void onActivityPaused(Activity activity) {}
-            @Override public void onActivityStopped(Activity activity) { release(activity); }
-            @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
-            @Override public void onActivityDestroyed(Activity activity) { release(activity); }
-        });
+        application.registerActivityLifecycleCallbacks(lifecycle);
     }
+
+    private final Application.ActivityLifecycleCallbacks lifecycle = new Application.ActivityLifecycleCallbacks() {
+        @Override public void onActivityCreated(Activity activity, Bundle state) {}
+        @Override public void onActivityStarted(Activity activity) { stopped.remove(activity); }
+        @Override public void onActivityResumed(Activity activity) {}
+        @Override public void onActivityPaused(Activity activity) {}
+        @Override public void onActivityStopped(Activity activity) { release(activity); }
+        @Override public void onActivitySaveInstanceState(Activity activity, Bundle state) {}
+        @Override public void onActivityDestroyed(Activity activity) { release(activity); }
+    };
 
     private void release(Activity activity) {
         onMain(() -> {

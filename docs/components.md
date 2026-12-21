@@ -1,6 +1,6 @@
 # Компоненты OFD
 
-Справочник для приложений на `ru.neoncatrc:ofd:0.1.0-beta.1`, Android API 26+. Подключение зависимости описано в [README](../README.md). API первой beta может меняться. Ниже описаны контракты компонентов и примеры их использования.
+Справочник для приложений на `ru.neoncatrc:ofd:0.1.0-beta.2-dev`, Android API 26+. Подключение зависимости описано в [README](../README.md). API первой beta может меняться. Ниже описаны контракты компонентов и примеры их использования.
 
 ## Оформить экран и настроить тему
 
@@ -80,6 +80,58 @@ list.getSelection().setEnabled(true);
 
 [OfdHeaderFooterAdapter](../ofd/src/main/java/ru/neoncatrc/ofd/widget/OfdHeaderFooterAdapter.java) добавляет недоступные для выбора шапки и подвалы. [OfdPinnedHeaderDecoration](../ofd/src/main/java/ru/neoncatrc/ofd/widget/OfdPinnedHeaderDecoration.java) закрепляет явные заголовки разделов. [Рабочий пример](../playground/src/main/java/ru/neoncatrc/ofd/playground/ListSelectionPages.java) — `cmp_list_selection`, `cmp_list_sections`. В примере 24 сообщения, одно недоступно. Выбор всех отмечает 23. Это демонстрационные данные.
 
+## Добавить быстрый переход по списку
+
+[OfdFastScroller](../ofd/src/main/java/ru/neoncatrc/ofd/widget/OfdFastScroller.java) доступен с `0.1.0-beta.2-dev`. Он работает с `OfdRecyclerView` и вертикальным `LinearLayoutManager` без обратного порядка строк. Поместите список в `FrameLayout` и добавьте полосу поверх него. В примере `container` уже содержит `list`. Оставьте со стороны `end` 48 dp для касаний, чтобы полоса не перекрывала кнопки строк.
+
+```java
+OfdFastScroller rail = new OfdFastScroller(list.getContext());
+container.addView(rail, new FrameLayout.LayoutParams(
+        FrameLayout.LayoutParams.WRAP_CONTENT,
+        FrameLayout.LayoutParams.MATCH_PARENT, Gravity.END));
+rail.attachToRecyclerView(list);
+```
+
+| Режим | Как подключить |
+| --- | --- |
+| Буквенный индекс, `Mode.INDEX` по умолчанию | Адаптер реализует `android.widget.SectionIndexer`. Верните подписи через `getSections()`, позицию начала раздела через `getPositionForSection()` и номер раздела для строки через `getSectionForPosition()`. Смещение шапок `OfdHeaderFooterAdapter` учитывается автоматически. |
+| Ручка без букв, `Mode.HANDLE` | Вызовите `rail.setMode(OfdFastScroller.Mode.HANDLE)` или задайте в XML `app:ofdFastScrollMode="handle"`. Подходит для списка без разделов. При разной высоте строк промежуточная позиция рассчитывается приблизительно по метрикам прокрутки. |
+
+При протягивании по индексу рядом с пальцем появляется буква. `getCurrentSection()` возвращает исходный номер раздела или `RecyclerView.NO_POSITION`, если индекс недоступен. `scrollToSection(index)` возвращает `false` для пустого или неизвестного раздела. Пустой раздел может указывать на `NO_POSITION` или на начало следующего раздела. После фильтрации обновите индекс и уведомите адаптер об изменении данных. Полоса отменит текущий жест и отложенный переход.
+
+Без перетаскивания доступны стрелки вверх и вниз, Home, End и действия служб доступности. Положение восстанавливает сам список с постоянным ID. Для отсоединения вызовите `rail.attachToRecyclerView(null)`. [Примеры в Playground](../playground/src/main/java/ru/neoncatrc/ofd/playground/FastScrollPages.java) — `cmp_fast_scroll` с поиском и выбором контактов и `cmp_fast_scroll_handle` с архивом по дням.
+
+## Выбрать числовое значение ползунком
+
+[OfdSlider](../ofd/src/main/java/ru/neoncatrc/ofd/widget/OfdSlider.java) и [OfdSliderPreference](../ofd/src/main/java/ru/neoncatrc/ofd/preference/OfdSliderPreference.java) доступны с `0.1.0-beta.2-dev`. По умолчанию диапазон от 0 до 100 непрерывный. В примере баланс меняется от −2 до 2 с шагом 0,5.
+
+```xml
+<ru.neoncatrc.ofd.widget.OfdSlider
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/balance"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:contentDescription="Баланс"
+    app:ofdValueFrom="-2"
+    app:ofdValueTo="2"
+    app:ofdStepSize="0.5"
+    app:ofdValue="0" />
+```
+
+В Java используйте `setRange(from, to, stepSize)`, `setValue(float)` и `getValue()`. Границы должны быть конечными, нижняя строго меньше верхней. Нулевой шаг задаёт непрерывный режим. Положительный шаг должен делить диапазон на целое число интервалов. Значения за границами ограничиваются, середина между шагами округляется к большему значению. Горизонтальная шкала учитывает RTL. У вертикальной шкалы со стилем `Widget.Ofd.Slider.Vertical` максимум находится сверху.
+
+Через `setOnChangeListener` подключите `OfdSlider.OnChangeListener`. Во время жеста обновляйте подпись в `onValueChanged(slider, value, fromUser)`. Для сохранения дождитесь `onStopTrackingTouch(slider, canceled)` с `canceled == false`. При отмене ползунок возвращает исходное значение. Ввод с клавиатуры и действия служб доступности можно принять сразу в `onValueChanged`, когда `fromUser && !slider.isTrackingTouch()`.
+
+Для строки настроек добавьте `OfdSliderPreference` в `PreferenceScreen`. Задайте ключ и `android:defaultValue`, используйте те же атрибуты диапазона и шага. Настройка хранит `Float` и при отпускании запрашивает подтверждение изменённого значения у слушателя. В примере из `onCreatePreferences` значения выше 80 отклоняются, и строка снова показывает принятое значение.
+
+```java
+OfdSliderPreference limit = findPreference("pg_volume_limit");
+limit.setOnPreferenceChangeListener((preference, value) -> (Float) value <= 80f);
+```
+
+[Стили](../ofd/src/main/res/values/ofd_slider.xml) — `Widget.Ofd.Slider` и `Preference.Ofd.Slider`, атрибуты темы — `ofdSliderStyle` и `ofdSliderPreferenceStyle`. [Примеры в Playground](../playground/src/main/java/ru/neoncatrc/ofd/playground/SliderPages.java) — [отдельные ползунки](../playground/src/main/res/layout/pg_slider.xml) на `cmp_slider` и [строки настроек](../playground/src/main/res/xml/pg_slider_settings.xml) на `cmp_slider_prefs`.
+
 ## Настроить экран параметров и popup
 
 ### Настройки AndroidX
@@ -106,13 +158,13 @@ popup.show();
 
 Состояние `checked` задаёт приложение, а меню отображает его. `setSingleChoice(true)` выбирает оформление одиночного выбора. Сохранение и взаимное исключение пунктов реализует приложение. `setGravity(Gravity.END)` привязывает меню к конечному краю якоря. Повторный `show()` не создаёт второе окно. `dismiss()` закрывает его, `isShowing()` сообщает состояние. Недоступный пункт не вызывает действие и не закрывает меню. Отсоединение якоря закрывает окно.
 
-Атрибуты темы — `ofdPopupMenuStyle`, `ofdPopupMenuOverflowStyle`. [оформление окна](../ofd/src/main/res/values/ofd_toolbar.xml) и [одиночного выбора](../ofd/src/main/res/values/ofd_preference_popup.xml). В beta реализовано плоское меню — отображение значков пунктов и вложенные подменю не входят в контракт. [Полигон PopupPages](../playground/src/main/java/ru/neoncatrc/ofd/playground/PopupPages.java) — `cmp_popup`. Интеграции — `cmp_bar_menu`, `cmp_prefs_more`.
+Атрибуты темы — `ofdPopupMenuStyle`, `ofdPopupMenuOverflowStyle`. [оформление окна](../ofd/src/main/res/values/ofd_toolbar.xml) и [одиночного выбора](../ofd/src/main/res/values/ofd_preference_popup.xml). В beta реализовано плоское меню — отображение значков пунктов и вложенные подменю не входят в контракт. [Полигон PopupPages](../playground/src/main/java/ru/neoncatrc/ofd/playground/PopupPages.java) — `cmp_popup`. Интеграции — `cmp_bar_menu`, `cmp_prefs_more`. Оформление меню одиночного выбора задаёт `ofdPopupMenuChoiceStyle`.
 
 ## Запросить подтверждение или текст
 
 [OfdAlertDialog](../ofd/src/main/java/ru/neoncatrc/ofd/app/OfdAlertDialog.java) поддерживает `Builder`, `BottomBuilder`, заголовок, сообщение, кнопки, списки, одиночный/множественный/двухстрочный выбор и собственный `View`. Тема окна задаётся через `ofdAlertDialogTheme`. [ресурсы диалога](../ofd/src/main/res/values/ofd_dialog.xml).
 
-Для редактирования используйте [OfdDialogEditText](../ofd/src/main/java/ru/neoncatrc/ofd/widget/OfdDialogEditText.java) со стилем `Widget.Ofd.DialogEditText` — стандартные текст, hint, выделение, одно- и многострочный режим, ввод через IME. Явные параметры приложения сохраняются. Оформление произвольного поля, переданного в `setView`, задаёт приложение. Фон и курсор поля системные. [Стиль ввода](../ofd/src/main/res/values/ofd_dialog_input.xml).
+Для редактирования используйте [OfdDialogEditText](../ofd/src/main/java/ru/neoncatrc/ofd/widget/OfdDialogEditText.java) со стилем `Widget.Ofd.DialogEditText` — стандартные текст, hint, выделение, одно- и многострочный режим, ввод через IME. Явные параметры приложения сохраняются. Оформление произвольного поля, переданного в `setView`, задаёт приложение. У поля собственный фон с нижней линией. Курсор, выделение и экранная клавиатура остаются системными. [Стиль ввода](../ofd/src/main/res/values/ofd_dialog_input.xml).
 
 Записывайте результат по положительному действию. Закрытие окна через отмену должно оставлять исходное значение. Пример — [DialogPages](../playground/src/main/java/ru/neoncatrc/ofd/playground/DialogPages.java), `cmp_dialog_input`. Другие маршруты — `cmp_dialog`, `cmp_dialog_single`, `cmp_dialog_multi`, `cmp_dialog_lines`, `cmp_dialog_bottom`.
 

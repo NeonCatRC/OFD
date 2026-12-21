@@ -107,7 +107,9 @@ public class OfdTabLayout extends HorizontalScrollView {
         int next = selection.adjacent(origin, forward);
         if (next == origin) return false;
         setSelectedTab(next);
-        strip.getChildAt(next).requestFocus();
+        // The listener can replace or clear the strip before returning.
+        View selected = strip.getChildAt(selection.selected);
+        if (selected != null) selected.requestFocus();
         return true;
     }
 
@@ -130,6 +132,14 @@ public class OfdTabLayout extends HorizontalScrollView {
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         int height = getResources().getDimensionPixelSize(R.dimen.ofd_tab_height);
+        if (strip.getChildCount() != 0) {
+            TextView label = (TextView) strip.getChildAt(0);
+            int indicator = getResources().getDimensionPixelSize(R.dimen.ofd_tab_indicator_height);
+            // Retain room for the underline below the centred label even at large font scales.
+            android.graphics.Paint.FontMetricsInt font = label.getPaint().getFontMetricsInt();
+            int textHeight = label.getIncludeFontPadding() ? font.bottom - font.top : font.descent - font.ascent;
+            height = Math.max(height, textHeight + 2 * indicator);
+        }
         super.onMeasure(widthSpec, MeasureSpec.makeMeasureSpec(resolveSize(height, heightSpec), MeasureSpec.EXACTLY));
     }
 

@@ -1,6 +1,7 @@
 package ru.neoncatrc.ofd.playground;
 
 import android.graphics.Rect;
+import android.os.Looper;
 import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
@@ -17,12 +18,57 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
 import ru.neoncatrc.ofd.widget.OfdPopupMenu;
+import ru.neoncatrc.ofd.widget.OfdToolbar;
 import static org.junit.Assert.*;
 import static org.robolectric.Shadows.shadowOf;
 
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34, qualifiers = "w400dp-h800dp-mdpi")
 public class PopupMenuBehaviorTest {
+    @Test public void choiceMenuHasSeparatorsAndNoWindowShadow() {
+        try (ActivityController<MainActivity> host = Robolectric.buildActivity(MainActivity.class).setup()) {
+            OfdPopupMenu menu = new OfdPopupMenu(host.get(), anchor(host, 400));
+            menu.setSingleChoice(true);
+            menu.getMenu().add("First").setCheckable(true).setChecked(true);
+            menu.getMenu().add("Second").setCheckable(true);
+            menu.show();
+            assertEquals(0f, popup().getElevation(), 0.01f);
+            ListView list = list(popup().getContentView());
+            assertNotNull(list.getDivider());
+            assertEquals(1, list.getDividerHeight());
+            assertEquals(0, list.getCheckedItemPosition());
+            CheckedTextView text = (CheckedTextView) list.getAdapter().getView(0, null, list);
+            assertEquals(15f, text.getTextSize(), 0.01f);
+            assertTrue(text.isChecked());
+            menu.dismiss();
+        }
+    }
+
+    @Test @Config(sdk = {26, 34})
+    public void toolbarOverflowUsesItsOwnCardAndRowSpacing() {
+        try (ActivityController<MainActivity> host = Robolectric.buildActivity(MainActivity.class).setup()) {
+            OfdToolbar bar = new OfdToolbar(host.get());
+            host.get().setContentView(bar);
+            bar.getMenu().add("More").setShowAsAction(MenuItem.SHOW_AS_ACTION_NEVER);
+            shadowOf(Looper.getMainLooper()).idle();
+            View decor = host.get().getWindow().getDecorView();
+            decor.measure(View.MeasureSpec.makeMeasureSpec(400, View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(800, View.MeasureSpec.EXACTLY));
+            decor.layout(0, 0, 400, 800);
+            assertTrue(bar.showOverflowMenu());
+            assertEquals(16f, popup().getElevation(), 0.01f);
+            ListView list = list(popup().getContentView());
+            View row = list.getAdapter().getView(0, null, list);
+            assertEquals(8, row.getPaddingTop());
+            assertEquals(8, row.getPaddingBottom());
+            CheckedTextView text = row.findViewById(android.R.id.title);
+            assertEquals(15f, text.getTextSize(), 0.01f);
+            assertEquals(18, text.getPaddingStart());
+            assertEquals(12, text.getPaddingTop());
+            assertTrue(bar.hideOverflowMenu());
+        }
+    }
+
     @Test public void repeatedShowOwnsOneWindowAndOneDismissal() {
         try (ActivityController<MainActivity> host = Robolectric.buildActivity(MainActivity.class).setup()) {
             OfdPopupMenu menu = new OfdPopupMenu(host.get(), anchor(host, 400));

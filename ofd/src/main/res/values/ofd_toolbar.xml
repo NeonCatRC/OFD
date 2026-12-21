@@ -29,6 +29,7 @@
     <dimen name="ofd_popup_item_padding_vertical">8dp</dimen>
     <!-- more over the first item and under the last -->
     <dimen name="ofd_popup_item_padding_ext">4dp</dimen>
+    <dimen name="ofd_popup_overflow_padding_ext">8dp</dimen>
     <dimen name="ofd_popup_max_width">280dp</dimen>
     <dimen name="ofd_popup_item_size">16sp</dimen>
 
@@ -53,6 +54,10 @@
         <item name="android:fontFamily">@string/ofd_sys_typescale_font_regular</item>
         <item name="android:textColor">@color/ofd_popup_text</item>
     </style>
+    <style name="TextAppearance.Ofd.PopupMenu.Overflow" parent="TextAppearance.Ofd.PopupMenu.Item">
+        <item name="android:textSize">15sp</item>
+        <item name="android:fontFamily">@string/ofd_sys_typescale_font_medium</item>
+    </style>
 
     <!-- the title bar: the window's colour, 64 dp -->
     <style name="Widget.Ofd.Toolbar" parent="">
@@ -70,7 +75,9 @@
         <item name="android:dropDownVerticalOffset">0dp</item>
     </style>
     <style name="Widget.Ofd.PopupMenu.Overflow">
-        <item name="android:dropDownHorizontalOffset">0dp</item>
-        <item name="android:dropDownVerticalOffset">0dp</item>
+        <item name="android:popupBackground">@drawable/ofd_popup_panel</item>
+        <item name="android:popupElevation">16dp</item>
+        <item name="android:dropDownHorizontalOffset">-8dp</item>
+        <item name="android:dropDownVerticalOffset">22dp</item>
     </style>
 </resources>

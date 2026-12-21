@@ -17,7 +17,7 @@ final class SlideNoticeQueue {
     }
 
     private static final class Entry {
-        final String text;
+        String text;
         final Callback callback;
         final Object host;
         int duration;
@@ -51,12 +51,14 @@ final class SlideNoticeQueue {
             }
             finishOutgoing(callback);
             if (visible != null && visible.callback == callback) {
+                visible.text = snapshot;
                 visible.duration = duration;
                 schedule(visible);
                 return;
             }
             for (Entry entry : waiting) {
                 if (entry.callback == callback) {
+                    entry.text = snapshot;
                     entry.duration = duration;
                     return;
                 }

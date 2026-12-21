@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ofd_fast_scroll_section">Раздел %1$s</string>
+    <string name="ofd_fast_scroll_position">Положение в списке, %1$d%%</string>
+</resources>

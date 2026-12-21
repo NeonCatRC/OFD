@@ -49,7 +49,6 @@ final class SearchPages {
                 if (app.toLowerCase(Locale.ROOT).contains(query)) results.addView(text(a, app, 56));
             }
             if (results.getChildCount() == 0) results.addView(text(a, "Приложения не найдены", 96));
-
         };
         edit.addTextChangedListener(new TextWatcher() {
             @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
@@ -80,9 +79,9 @@ final class SearchPages {
                 return;
             }
             boolean composing = input.setComposingText("ПоГ", 1);
-            android.util.Log.i("OFDSearchProbe", "setComposingText=" + composing + " complete=" + edit.isInputComplete() + " query=" + edit.getText());
+            android.util.Log.i("OFDSearchProbe", "setComposingText=" + composing + " complete=" + edit.isInputComplete());
             boolean finished = input.finishComposingText();
-            android.util.Log.i("OFDSearchProbe", "finishComposingText=" + finished + " complete=" + edit.isInputComplete() + " query=" + edit.getText());
+            android.util.Log.i("OFDSearchProbe", "finishComposingText=" + finished + " complete=" + edit.isInputComplete());
         });
         return root;
     }

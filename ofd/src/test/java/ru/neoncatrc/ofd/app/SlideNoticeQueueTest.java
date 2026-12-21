@@ -98,6 +98,19 @@ public class SlideNoticeQueueTest {
         assertEquals(0, duplicate.shows);
     }
 
+    @Test public void waitingNoticeUsesUpdatedTextWhenComparingTheNextEntry() {
+        Notice current = enqueue("current", 0, null);
+        Notice waiting = enqueue("A", 0, null);
+        queue.enqueue("B", waiting, 0, null);
+        Notice duplicate = enqueue("B", 0, null);
+        Notice next = enqueue("A", 0, null);
+        queue.cancel(current, true);
+        assertTrue(waiting.visible);
+        queue.cancel(waiting, true);
+        assertEquals(0, duplicate.shows);
+        assertTrue(next.visible);
+    }
+
     @Test public void cancellingPendingNoticeDoesNotRestartCurrentTimeout() {
         Notice first = enqueue("first", 0, null);
         Notice pending = enqueue("pending", 0, null);

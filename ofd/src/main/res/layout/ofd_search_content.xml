@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <merge xmlns:android="http://schemas.android.com/apk/res/android">
-    <FrameLayout android:layout_width="match_parent" android:layout_height="@dimen/ofd_search_height">
+    <FrameLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:minHeight="@dimen/ofd_search_height">
         <ru.neoncatrc.ofd.widget.OfdSearchEditText
             android:id="@+id/ofd_search_edit"
             android:ellipsize="end" android:textAlignment="viewStart"
-            android:layout_width="match_parent" android:layout_height="@dimen/ofd_search_edit_height"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_gravity="center_vertical" />
         <ImageView android:layout_width="@dimen/ofd_search_icon_size"
             android:layout_height="@dimen/ofd_search_icon_size"
@@ -14,10 +15,13 @@
             android:src="@drawable/ofd_search_magnifier"
             android:importantForAccessibility="no" />
         <ImageButton android:id="@+id/ofd_search_clear"
-            android:layout_width="@dimen/ofd_search_clear_width" android:layout_height="match_parent"
+            android:layout_width="wrap_content" android:layout_height="match_parent"
+            android:minWidth="@dimen/ofd_search_clear_width"
+            android:paddingHorizontal="@dimen/ofd_search_clear_padding"
+            android:paddingVertical="0dp"
             android:layout_gravity="end|center_vertical" android:visibility="gone"
             android:background="@android:color/transparent"
-            android:src="@drawable/ofd_search_clear" android:scaleType="center"
+            android:src="@drawable/ofd_search_clear" android:scaleType="centerInside"
             android:contentDescription="@string/ofd_search_clear" />
     </FrameLayout>
 </merge>

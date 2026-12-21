@@ -40,7 +40,8 @@ import ru.neoncatrc.ofd.widget.OfdSwitch;
 // PreferenceGroupAdapter is androidx's own class, but the only way from a row to its preference
 @SuppressLint("RestrictedApi")
 public class OfdPreferenceAdapter extends PreferenceGroupAdapter implements OfdRecyclerView.RowAdapter {
-    private static final int[] CARD_ROWS = {R.layout.ofd_preference, R.layout.ofd_preference_single_line, R.layout.ofd_preference_app_icon};
+    private static final int[] CARD_ROWS = {R.layout.ofd_preference, R.layout.ofd_preference_single_line,
+            R.layout.ofd_preference_app_icon, R.layout.ofd_preference_slider};
     /** a rebind that only moves a row's place in its card: no change animation */
     private static final Object PLACE = new Object();
 

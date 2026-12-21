@@ -93,7 +93,11 @@ public class OfdCardRowDrawable extends OfdPressDrawable {
         shapeBounds(getBounds(), mCard);
         mCardPath.reset();
         mCardPath.addRoundRect(mCard, radii(), Path.Direction.CW);
+        int alpha = mCardPaint.getAlpha();
+        mCardPaint.setAlpha((alpha * getAlpha() + 127) / 255);
+        mCardPaint.setColorFilter(getColorFilter());
         canvas.drawPath(mCardPath, mCardPaint);
+        mCardPaint.setAlpha(alpha);
         super.draw(canvas);
     }
 

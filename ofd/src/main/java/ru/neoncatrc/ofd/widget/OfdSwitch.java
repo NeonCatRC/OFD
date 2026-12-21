@@ -1,5 +1,6 @@
 package ru.neoncatrc.ofd.widget;
 
+import android.animation.ValueAnimator;
 import android.annotation.SuppressLint;
 import android.content.Context;
 import android.content.res.ColorStateList;
@@ -144,11 +145,15 @@ public class OfdSwitch extends CompoundButton {
             super.setChecked(checked);
             return;
         }
+        animate &= ValueAnimator.areAnimatorsEnabled();
         if (isChecked() == checked) {
+            if (!animate) cancelSpring();
             if (mSpring == null || !mSpring.isRunning()) setPosition(checked ? 1f : 0f);
             return;
         }
         super.setChecked(checked);
+        // A listener can reject this change by setting the old value again.
+        if (isChecked() != checked) return;
         if (animate && isAttachedToWindow() && getWidth() > 0 && getHeight() > 0) {
             animateTo(checked);
         } else {
@@ -229,7 +234,19 @@ public class OfdSwitch extends CompoundButton {
     @Override
     public void jumpDrawablesToCurrentState() {
         super.jumpDrawablesToCurrentState();
-        if (mSpring != null && mSpring.isRunning() && mSpring.canSkipToEnd()) mSpring.skipToEnd();
+        if (mReady && mSpring != null && mSpring.isRunning()) {
+            cancelSpring();
+            setPosition(isChecked() ? 1f : 0f);
+        }
+    }
+
+    @Override
+    protected void onDetachedFromWindow() {
+        cancelSpring();
+        mTouchMode = TOUCH_IDLE;
+        mVelocity.clear();
+        setPosition(isChecked() ? 1f : 0f);
+        super.onDetachedFromWindow();
     }
 
     // ------------------------------------------------------------------ size and drawing
@@ -319,6 +336,7 @@ public class OfdSwitch extends CompoundButton {
                 if (mTouchMode == TOUCH_DOWN) {
                     float x = ev.getX(), y = ev.getY();
                     if (Math.abs(x - mTouchX) > mTouchSlop || Math.abs(y - mTouchY) > mTouchSlop) {
+                        cancelSpring();
                         mTouchMode = TOUCH_DRAGGING;
                         getParent().requestDisallowInterceptTouchEvent(true);
                         mTouchX = x;
@@ -365,6 +383,7 @@ public class OfdSwitch extends CompoundButton {
         } else {
             on = isChecked();
         }
+        mVelocity.clear();
         setCheckedWithHapticFeedback(on, false);
         // the drag is not a click: cancel the press the base class is tracking
         MotionEvent cancel = MotionEvent.obtain(ev);

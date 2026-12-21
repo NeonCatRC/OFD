@@ -3,7 +3,6 @@ package ru.neoncatrc.ofd.widget;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.os.Parcel;
-import android.os.Build;
 import android.os.Parcelable;
 import android.text.Editable;
 import android.text.TextWatcher;
@@ -37,11 +36,11 @@ public class OfdSearchView extends LinearLayout {
         LayoutInflater.from(context).inflate(R.layout.ofd_search_content, this, true);
         mEditText = findViewById(R.id.ofd_search_edit);
         mClear = findViewById(R.id.ofd_search_clear);
-        if (Build.VERSION.SDK_INT >= 29 && getResources().getConfiguration().fontScale > 1f) {
+        if (getResources().getConfiguration().fontScale > 1f) {
             int inset = getResources().getDimensionPixelSize(R.dimen.ofd_search_icon_margin)
                     + getResources().getDimensionPixelSize(R.dimen.ofd_search_icon_size)
                     + getResources().getDimensionPixelSize(R.dimen.ofd_search_scaled_icon_gap);
-            mEditText.setPaddingRelative(inset, mEditText.getPaddingTop(),
+            mEditText.setPaddingRelative(Math.max(inset, mEditText.getPaddingStart()), mEditText.getPaddingTop(),
                     mEditText.getPaddingEnd(), mEditText.getPaddingBottom());
         }
         TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.OfdSearchView,
@@ -50,6 +49,7 @@ public class OfdSearchView extends LinearLayout {
         a.recycle();
         setEnabled(isEnabled());
         mClear.setOnClickListener(view -> {
+            if (!isEnabled()) return;
             mEditText.getText().clear();
             mEditText.showIme(true);
         });

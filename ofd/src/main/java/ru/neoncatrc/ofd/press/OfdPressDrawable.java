@@ -299,6 +299,16 @@ public class OfdPressDrawable extends Drawable {
     }
 
     @Override
+    public int getAlpha() {
+        return mAlpha;
+    }
+
+    @Nullable @Override
+    public ColorFilter getColorFilter() {
+        return mPaint.getColorFilter();
+    }
+
+    @Override
     public void setAlpha(int alpha) {
         mAlpha = alpha;
         invalidateSelf();

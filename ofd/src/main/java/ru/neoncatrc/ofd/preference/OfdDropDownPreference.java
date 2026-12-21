@@ -38,19 +38,12 @@ public class OfdDropDownPreference extends ListPreference {
             if (isEnabled() && callChangeListener(value)) setValue(value);
             return true;
         });
-        View.OnAttachStateChangeListener detach = new View.OnAttachStateChangeListener() {
-            @Override public void onViewAttachedToWindow(View view) {}
-            @Override public void onViewDetachedFromWindow(View view) {
-                if (popup != null) popup.dismiss();
-            }
-        };
-        anchor.addOnAttachStateChangeListener(detach);
-        popup.setOnDismissListener(menu -> {
-            anchor.removeOnAttachStateChangeListener(detach);
-            popup = null;
-        });
+        // OfdPopupMenu owns the detach listener only while its anchor can host a window.
+        popup.setOnDismissListener(menu -> popup = null);
         popup.show();
-        return true;
+        if (popup != null && popup.isShowing()) return true;
+        popup = null;
+        return false;
     }
 
     @Override public void onDetached() {

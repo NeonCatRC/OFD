@@ -2,13 +2,17 @@ package ru.neoncatrc.ofd.app;
 
 import android.app.Activity;
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.drawable.Drawable;
+import android.os.Build;
 import android.util.TypedValue;
 import android.view.Gravity;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.WindowInsets;
 import android.view.ViewTreeObserver;
+import android.view.Window;
+import android.view.WindowManager;
 import android.view.accessibility.AccessibilityEvent;
 import android.view.animation.PathInterpolator;
 import android.widget.FrameLayout;
@@ -103,6 +107,7 @@ final class OfdNoticeSurface {
         custom = view;
         content.setVisibility(view == null ? View.VISIBLE : View.GONE);
         if (view != null) slidingContent.addView(view, new FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
+        updatePosition();
     }
     boolean isShowing() { return panel.getParent() != null && !hiding; }
 
@@ -150,7 +155,13 @@ final class OfdNoticeSurface {
             content.setPadding(padding, padding + coveredStatus, padding, padding);
         int minimumHeight = dimen(statusBarMode ? R.dimen.ofd_notice_min_height_no_title : R.dimen.ofd_notice_min_height) + coveredStatus;
         if (content.getMinimumHeight() != minimumHeight) content.setMinimumHeight(minimumHeight);
-        int y = yOffset + status;
+        // With legacy translucent system bars the panel starts at the decor edge.
+        // Its content already reserves the status bar. Keep the separate margin on
+        // Android 11+ and for custom content, which has no internal inset.
+        boolean atDecorTop = statusBarMode && custom == null && !belowActionBar
+                && (gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.TOP
+                && drawsBehindLegacyStatusBar();
+        int y = yOffset + (atDecorTop ? 0 : status);
         if (belowActionBar) {
             TypedValue actionBarSize = new TypedValue();
             if (context.getTheme().resolveAttribute(androidx.appcompat.R.attr.actionBarSize, actionBarSize, true))
@@ -159,13 +170,22 @@ final class OfdNoticeSurface {
         int bottom = navigation + yOffset;
         if (adaptBottomMargin && yOffset == 0) bottom += dimen(navigation == 0
                 ? R.dimen.ofd_notice_bottom_margin : R.dimen.ofd_notice_bottom_margin_navigation);
-        if (anchor != null && anchor.isAttachedToWindow()) {
+        if (anchor != null && anchor.isAttachedToWindow() && anchor.isShown()
+                && anchor.getRootView() == host.getRootView()) {
             int[] anchorPosition = new int[2];
             int[] hostPosition = new int[2];
             anchor.getLocationInWindow(anchorPosition);
             host.getLocationInWindow(hostPosition);
-            y = anchorPosition[1] - hostPosition[1] + anchor.getHeight() + yOffset;
-            bottom = host.getHeight() - (anchorPosition[1] - hostPosition[1]) + yOffset;
+            // FrameLayout subtracts both margins before measuring a wrap-content child.
+            // Reserve the anchor on the placement side and just the opposite system inset.
+            int anchorTop = anchorPosition[1] - hostPosition[1];
+            if ((gravity & Gravity.VERTICAL_GRAVITY_MASK) == Gravity.BOTTOM) {
+                y = status;
+                bottom = host.getHeight() - anchorTop + yOffset;
+            } else {
+                y = anchorTop + anchor.getHeight() + yOffset;
+                bottom = navigation;
+            }
         }
         if (params.width == width && params.height == height && params.gravity == gravity
                 && params.leftMargin == left && params.topMargin == y && params.bottomMargin == bottom) return;
@@ -176,6 +196,13 @@ final class OfdNoticeSurface {
         params.topMargin = y;
         params.bottomMargin = bottom;
         panel.setLayoutParams(params);
+    }
+
+    private boolean drawsBehindLegacyStatusBar() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) return false;
+        Window window = activity.getWindow();
+        return (window.getAttributes().flags & WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS) != 0
+                || Color.alpha(window.getStatusBarColor()) < 255;
     }
 
     void hide(boolean immediate, Runnable complete) {

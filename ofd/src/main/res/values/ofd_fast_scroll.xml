@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="OfdFastScroller">
+        <attr name="ofdColorPrimary" />
+        <attr name="ofdColorOnPrimary" />
+        <attr name="ofdColorOnSurfaceVariant" />
+        <attr name="ofdFastScrollMode" format="enum">
+            <enum name="index" value="0" />
+            <enum name="handle" value="1" />
+        </attr>
+    </declare-styleable>
+    <dimen name="ofd_fast_scroll_width">48dp</dimen>
+    <dimen name="ofd_fast_scroll_inset">8dp</dimen>
+    <dimen name="ofd_fast_scroll_letter">12sp</dimen>
+    <dimen name="ofd_fast_scroll_slot">21dp</dimen>
+    <dimen name="ofd_fast_scroll_preview">64dp</dimen>
+    <dimen name="ofd_fast_scroll_thumb">6dp</dimen>
+    <dimen name="ofd_fast_scroll_thumb_active">10dp</dimen>
+    <dimen name="ofd_fast_scroll_thumb_min_length">48dp</dimen>
+    <string name="ofd_fast_scroll_section">Section %1$s</string>
+    <string name="ofd_fast_scroll_position">List position, %1$d%%</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pg_system_widget_name">OFD · День</string>
+    <string name="pg_system_tile_name">OFD Playground</string>
+    <string name="pg_system_widget_caption">Ход дня</string>
+    <string name="pg_system_widget_value">%1$d %% · обновлено в %2$s</string>
+    <string name="pg_system_mail_count">Новых писем · %1$d</string>
+    <string name="pg_system_receipt">Отправлено в канал «%1$s»</string>
+    <string name="pg_system_progress_label">Прогресс · %1$s</string>
+    <string name="pg_system_time_up">00:00</string>
+    <item type="id" name="pg_system_style" />
+    <item type="id" name="pg_system_progress" />
+    <item type="id" name="pg_system_capsule" />
+    <item type="id" name="pg_system_preview" />
+    <item type="id" name="pg_system_result" />
+</resources>

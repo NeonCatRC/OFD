@@ -1,13 +1,8 @@
 package ru.neoncatrc.ofd.playground;
 
-import android.content.Intent;
 import android.os.Bundle;
 import android.view.ViewGroup;
-import android.widget.LinearLayout;
-import android.widget.ScrollView;
-import android.widget.TextView;
 
-import ru.neoncatrc.ofd.R;
 import ru.neoncatrc.ofd.app.OfdActivity;
 import ru.neoncatrc.ofd.widget.OfdListSelection;
 import ru.neoncatrc.ofd.widget.OfdRecyclerView;
@@ -15,10 +10,11 @@ import ru.neoncatrc.ofd.widget.OfdRecyclerView;
 /**
  * Stand for OFD: the same pages as Flyme Playground, opened by the same ids
  * (`am start -n ru.neoncatrc.ofd.playground/.MainActivity --es open <id>`), so the two can be
- * compared screen by screen (tools/ofd/compare.py in the research folder). `--ei appNight -1|1|2`
+ * compared screen by screen with verification/frames/capture.py. `--ei appNight -1|1|2`
  * sets the app's own night as in Flyme Playground: follow the system, day, night ({@link PlaygroundApp}).
  */
 public class MainActivity extends OfdActivity {
+    private CatalogPage catalog;
     private FlymeCePlanPage planPage;
     private PopupPages popupPage;
     private NoticePages noticesPage;
@@ -32,7 +28,8 @@ public class MainActivity extends OfdActivity {
             "cmp_dialog_bottom",
             "cmp_bar", "cmp_bar_plain", "cmp_bar_text", "cmp_bar_menu", "cmp_bar_modes", "cmp_bigbar_modes",
             "cmp_bigbar", "cmp_bigbar_plain", "cmp_bigbar_half", "cmp_bigbar_collapsed", "cmp_bigbar_settle",
-            "cmp_list", "cmp_list_long", "cmp_list_cards", "cmp_list_selection", "cmp_list_sections", "cmp_prefs", "cmp_prefs_more"};
+            "cmp_list", "cmp_list_long", "cmp_list_cards", "cmp_list_selection", "cmp_list_sections", "cmp_prefs", "cmp_prefs_more",
+            "cmp_fast_scroll", "cmp_fast_scroll_handle", "cmp_slider", "cmp_slider_prefs"};
 
     @Override
     protected void onCreate(Bundle state) {
@@ -41,9 +38,28 @@ public class MainActivity extends OfdActivity {
         if (state == null && getIntent().hasExtra("appNight")) {
             PlaygroundApp.setAppNight(this, getIntent().getIntExtra("appNight", -1));
         }
+        if (state == null && getIntent().hasExtra("nightUseOf")) {
+            int mode = getIntent().getIntExtra("nightUseOf", 0);
+            if (mode >= 0 && mode < PlaygroundApp.WINDOWS.length) {
+                PlaygroundApp.prefs(this).edit().putInt("nightUseOf", mode).apply();
+            }
+        }
         String page = getIntent().getStringExtra("open");
-        if (page != null && page.startsWith("cmp_notice")) setTheme(R.style.Theme_Ofd_Blue);
+        setTheme(PlaygroundApp.THEMES[PlaygroundApp.accent(this)]);
         super.onCreate(state);
+        if (page == null || !java.util.Arrays.asList(PAGES).contains(page)) {
+            catalog = PlaygroundCatalog.build(this, page);
+            setContentView(catalog.view());
+            return;
+        }
+        if ("cmp_fast_scroll".equals(page) || "cmp_fast_scroll_handle".equals(page)) {
+            setContentView(FastScrollPages.build(this, page));
+            return;
+        }
+        if ("cmp_slider".equals(page) || "cmp_slider_prefs".equals(page)) {
+            setContentView(SliderPages.build(this, page));
+            return;
+        }
         if ("cmp_flymece_plan".equals(page)) {
             planPage = new FlymeCePlanPage(this, state);
             setContentView(planPage.build());
@@ -54,7 +70,7 @@ public class MainActivity extends OfdActivity {
             setContentView(popupPage.build());
             return;
         }
-        if (page != null && page.startsWith("cmp_notice")) {
+        if (page.startsWith("cmp_notice")) {
             noticesPage = new NoticePages(this, page);
             setContentView(noticesPage.build());
             return;
@@ -64,35 +80,21 @@ public class MainActivity extends OfdActivity {
             setContentView(toolbarModes.build());
             return;
         }
-        if (page != null && page.startsWith("cmp_tabs")) {
+        if (page.startsWith("cmp_tabs")) {
             tabsPage = new TabsPages(this, page, state);
             setContentView(tabsPage.build());
             return;
         }
-        if (page != null) {
-            setContentView(ComparePages.build(this, page));
-            return;
-        }
-        LinearLayout list = new LinearLayout(this);
-        list.setOrientation(LinearLayout.VERTICAL);
-        list.addView(ComparePages.label(this, "OFD Playground: страницы сравнения"));
-        for (String id : PAGES) {
-            TextView t = new TextView(this);
-            t.setTextAppearance(R.style.TextAppearance_Ofd_Body_Large);
-            t.setText(id);
-            int pad = ComparePages.dp(this, 16);
-            t.setPadding(pad, pad, pad, pad);
-            t.setOnClickListener(v -> startActivity(new Intent(this, MainActivity.class).putExtra("open", id)));
-            list.addView(t);
-        }
-        ScrollView s = new ScrollView(this);
-        s.setFitsSystemWindows(true);
-        s.addView(list);
-        setContentView(s);
+        setContentView(ComparePages.build(this, page));
+    }
+
+    @Override public int mzNightModeUseOf() {
+        return getBaseContext() == null ? 0 : PlaygroundApp.windowMode(this);
     }
 
     @Override
     protected void onStop() {
+        if (catalog != null) catalog.stop();
         if (popupPage != null) popupPage.dismiss();
         if (noticesPage != null) noticesPage.clear();
         super.onStop();
@@ -109,6 +111,7 @@ public class MainActivity extends OfdActivity {
 
     @Override
     public void onBackPressed() {
+        if (catalog != null && catalog.back()) return;
         if (toolbarModes != null && toolbarModes.onBackPressed()) return;
         ViewGroup content = findViewById(android.R.id.content);
         Object tag = content.getChildCount() == 0 ? null : content.getChildAt(0).getTag();

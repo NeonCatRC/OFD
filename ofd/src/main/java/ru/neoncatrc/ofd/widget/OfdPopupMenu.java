@@ -25,6 +25,7 @@ import androidx.annotation.AttrRes;
 import androidx.annotation.MenuRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+import androidx.appcompat.content.res.AppCompatResources;
 import androidx.appcompat.view.SupportMenuInflater;
 import androidx.appcompat.view.menu.MenuBuilder;
 import androidx.appcompat.widget.ListPopupWindow;
@@ -119,11 +120,15 @@ public class OfdPopupMenu {
         if (isShowing() || !canShow()) return;
         final List<MenuItem> items = visibleItems();
         if (items.isEmpty()) return;
-        ListPopupWindow popup = new ListPopupWindow(mContext, null, mStyleAttr);
         Adapter adapter = new Adapter(items);
+        ListPopupWindow popup = new ListPopupWindow(mContext, null,
+                adapter.singleChoice ? R.attr.ofdPopupMenuChoiceStyle : mStyleAttr);
         popup.setAdapter(adapter);
         popup.setAnchorView(mAnchor);
         popup.setDropDownGravity(Gravity.getAbsoluteGravity(mGravity, mAnchor.getLayoutDirection()));
+        if (adapter.overflow && mAnchor.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL) {
+            popup.setHorizontalOffset(-popup.getHorizontalOffset());
+        }
         popup.setModal(true);
         popup.setInputMethodMode(PopupWindow.INPUT_METHOD_NOT_NEEDED);
         int preferred = adapter.singleChoice ? mContext.getResources().getDimensionPixelSize(
@@ -146,16 +151,24 @@ public class OfdPopupMenu {
         mPopup = popup;
         popup.show();
         if (popup.getListView() != null) {
-            popup.getListView().setLayoutDirection(mAnchor.getLayoutDirection());
+            ListView list = popup.getListView();
+            list.setLayoutDirection(mAnchor.getLayoutDirection());
             if (adapter.singleChoice) {
-                popup.getListView().setChoiceMode(ListView.CHOICE_MODE_SINGLE);
+                list.setDivider(AppCompatResources.getDrawable(mContext, R.drawable.ofd_preference_popup_divider));
+                list.setDividerHeight(mContext.getResources().getDimensionPixelSize(
+                        R.dimen.ofd_preference_popup_divider_height));
+                // ListPopupWindow creates its list on first show. Update the same window's
+                // measured height before selection so the last separator fits.
+                if (items.size() > 1) popup.show();
+                list.setChoiceMode(ListView.CHOICE_MODE_SINGLE);
                 for (int i = 0; i < items.size(); i++) {
                     if (items.get(i).isChecked()) popup.setSelection(i);
                 }
+            } else {
+                list.setDivider(null);
             }
-            popup.getListView().setSelector(R.drawable.ofd_popup_item);
-            popup.getListView().setDivider(null);
-            popup.getListView().setOverScrollMode(View.OVER_SCROLL_NEVER);
+            list.setSelector(R.drawable.ofd_popup_item);
+            list.setOverScrollMode(View.OVER_SCROLL_NEVER);
             castShadow(popup);
         }
     }
@@ -255,10 +268,12 @@ public class OfdPopupMenu {
         private final List<MenuItem> mList;
         private final int mExt;
         private final boolean singleChoice = mSingleChoice;
+        private final boolean overflow = mItems != null;
 
         Adapter(List<MenuItem> list) {
             mList = list;
-            mExt = mContext.getResources().getDimensionPixelSize(R.dimen.ofd_popup_item_padding_ext);
+            mExt = mContext.getResources().getDimensionPixelSize(overflow
+                    ? R.dimen.ofd_popup_overflow_padding_ext : R.dimen.ofd_popup_item_padding_ext);
         }
 
         @Override
@@ -285,15 +300,17 @@ public class OfdPopupMenu {
 
         @Override
         public View getView(int position, View convertView, ViewGroup parent) {
+            int layout = singleChoice ? R.layout.ofd_preference_popup_item
+                    : overflow ? R.layout.ofd_popup_overflow_item : R.layout.ofd_popup_item;
             View v = convertView != null ? convertView
-                    : LayoutInflater.from(mContext).inflate(singleChoice
-                            ? R.layout.ofd_preference_popup_item : R.layout.ofd_popup_item, parent, false);
+                    : LayoutInflater.from(mContext).inflate(layout, parent, false);
             CheckedTextView title = singleChoice ? (CheckedTextView) v : v.findViewById(android.R.id.title);
             MenuItem item = mList.get(position);
             title.setText(item.getTitle());
             title.setEnabled(item.isEnabled());
             v.setEnabled(item.isEnabled());
-            title.setCheckMarkDrawable(item.isCheckable() ? mContext.getDrawable(R.drawable.ofd_popup_check) : null);
+            int mark = singleChoice ? R.drawable.ofd_dialog_check_static : R.drawable.ofd_popup_check;
+            title.setCheckMarkDrawable(item.isCheckable() ? AppCompatResources.getDrawable(mContext, mark) : null);
             title.setChecked(item.isChecked());
             title.setAccessibilityDelegate(new View.AccessibilityDelegate() {
                 @Override public void onInitializeAccessibilityNodeInfo(View host, AccessibilityNodeInfo info) {

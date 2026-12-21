@@ -73,6 +73,8 @@
 
         <item name="ofdSmoothCornerLayoutStyle">@style/Widget.Ofd.SmoothCornerLayout</item>
         <item name="ofdSwitchStyle">@style/Widget.Ofd.Switch</item>
+        <item name="ofdSliderStyle">@style/Widget.Ofd.Slider</item>
+        <item name="ofdSliderPreferenceStyle">@style/Preference.Ofd.Slider</item>
         <item name="ofdRecyclerViewStyle">@style/Widget.Ofd.RecyclerView</item>
         <item name="ofdCheckBoxStyle">@style/Widget.Ofd.CheckBox</item>
         <!-- plain Button and AppCompatButton get the OFD button too, as the Flyme theme gives them its own -->
@@ -89,6 +91,7 @@
         <item name="ofdToolbarStyle">@style/Widget.Ofd.Toolbar</item>
         <item name="ofdPopupMenuStyle">@style/Widget.Ofd.PopupMenu</item>
         <item name="ofdPopupMenuOverflowStyle">@style/Widget.Ofd.PopupMenu.Overflow</item>
+        <item name="ofdPopupMenuChoiceStyle">@style/Widget.Ofd.PopupMenu.Choice</item>
         <!-- settings rows of OfdPreferenceFragment -->
         <item name="preferenceTheme">@style/ThemeOverlay.Ofd.Preference</item>
     </style>
@@ -185,6 +188,8 @@
     <!-- a list row's indicator: drawn as the background, not pressed or focused itself -->
     <style name="Widget.Ofd.CheckBox.ListIndicator">
         <item name="android:background">@drawable/ofd_checkbox_list</item>
+        <item name="android:minWidth">@dimen/ofd_checkbox_empty_size</item>
+        <item name="android:minHeight">@dimen/ofd_checkbox_empty_size</item>
         <item name="android:button">@null</item>
         <item name="android:gravity">center</item>
         <item name="android:focusable">false</item>

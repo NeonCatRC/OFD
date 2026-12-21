@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/pg_level_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:labelFor="@+id/pg_level"
+            android:text="@string/pg_level"
+            android:textAppearance="@style/TextAppearance.Ofd.Body.Large" />
+        <ru.neoncatrc.ofd.widget.OfdSlider
+            android:id="@id/pg_level"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:ofdValue="35" />
+
+        <TextView
+            android:id="@+id/pg_balance_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@+id/pg_balance"
+            android:text="@string/pg_balance"
+            android:textAppearance="@style/TextAppearance.Ofd.Body.Large" />
+        <ru.neoncatrc.ofd.widget.OfdSlider
+            android:id="@id/pg_balance"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:ofdValueFrom="-2"
+            app:ofdValueTo="2"
+            app:ofdStepSize="0.5"
+            app:ofdValue="0" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@+id/pg_disabled_slider"
+            android:text="@string/pg_slider_disabled"
+            android:textAppearance="@style/TextAppearance.Ofd.Body.Large" />
+        <ru.neoncatrc.ofd.widget.OfdSlider
+            android:id="@id/pg_disabled_slider"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            app:ofdStepSize="10"
+            app:ofdValue="70" />
+
+        <TextView
+            android:id="@+id/pg_volume_title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:labelFor="@+id/pg_volume"
+            android:text="@string/pg_volume"
+            android:textAppearance="@style/TextAppearance.Ofd.Body.Large" />
+        <ru.neoncatrc.ofd.widget.OfdSlider
+            android:id="@id/pg_volume"
+            style="@style/Widget.Ofd.Slider.Vertical"
+            android:layout_width="wrap_content"
+            android:layout_height="200dp"
+            android:layout_gravity="center_horizontal"
+            app:ofdStepSize="10"
+            app:ofdValue="60" />
+    </LinearLayout>
+</ScrollView>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <item type="id" name="pg_catalog_scroll"/>
+    <item type="id" name="pg_catalog_header"/>
+    <item type="id" name="pg_catalog_toolbar"/>
+    <item type="id" name="pg_comparison_filter"/>
+    <item type="id" name="pg_comparison_tabs"/>
+    <item type="id" name="pg_current_value"/>
+    <style name="PgPolar" parent="Theme.Ofd.Blue">
+        <item name="ofdColorPrimary">#3A5FCD</item>
+        <item name="ofdColorOnPrimary">#FFFFFF</item>
+        <item name="ofdColorPrimaryContainer">#DFE6FF</item>
+        <item name="ofdColorOnPrimaryContainer">#16368B</item>
+    </style>
+</resources>

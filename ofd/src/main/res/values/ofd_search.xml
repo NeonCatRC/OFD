@@ -7,6 +7,7 @@
     <dimen name="ofd_search_icon_size">16sp</dimen>
     <dimen name="ofd_search_scaled_icon_gap">6dp</dimen>
     <dimen name="ofd_search_clear_width">34dp</dimen>
+    <dimen name="ofd_search_clear_padding">9dp</dimen>
     <dimen name="ofd_search_radius">8dp</dimen>
     <color name="ofd_search_background">#1a8f8f9a</color>
     <color name="ofd_search_clear_disc">#594d4d4d</color>

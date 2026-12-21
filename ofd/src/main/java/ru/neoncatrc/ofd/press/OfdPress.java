@@ -1,6 +1,7 @@
 package ru.neoncatrc.ofd.press;
 
 import android.annotation.SuppressLint;
+import android.animation.ValueAnimator;
 import android.graphics.Color;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
@@ -41,6 +42,7 @@ public final class OfdPress {
     private final int mEffects;
     private final int mMaskRgb;
     private final float mMaskAlpha;
+    private final FloatValueHolder mValue = new FloatValueHolder(UNIT);
     private final SpringAnimation mSpring;
     private float mScaleTo = SCALE_TO;
     private boolean mOwnLayer;
@@ -51,7 +53,7 @@ public final class OfdPress {
         int pressed = ContextCompat.getColor(view.getContext(), R.color.ofd_sys_color_state_pressed);
         mMaskRgb = pressed | 0xff000000;
         mMaskAlpha = Color.alpha(pressed) / 255f;
-        mSpring = new SpringAnimation(new FloatValueHolder(UNIT))
+        mSpring = new SpringAnimation(mValue)
                 .setSpring(new SpringForce(UNIT).setDampingRatio(DAMPING).setStiffness(STIFFNESS));
         mSpring.addUpdateListener((anim, value, velocity) -> apply(value / UNIT));
         mSpring.addEndListener((anim, canceled, value, velocity) -> {
@@ -97,6 +99,16 @@ public final class OfdPress {
     }
 
     private void animateTo(float scale) {
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            // The setting can change with a press in flight or already settled.
+            if (mSpring.isRunning() || mValue.getValue() != UNIT) {
+                if (mSpring.isRunning()) mSpring.cancel();
+                mValue.setValue(UNIT);
+                mSpring.setStartVelocity(0f);
+                apply(1f);
+            }
+            return;
+        }
         if (mView.getLayerType() != View.LAYER_TYPE_HARDWARE) {
             mView.setLayerType(View.LAYER_TYPE_HARDWARE, null);
             mOwnLayer = true;
@@ -122,6 +134,6 @@ public final class OfdPress {
                 if (bg != null) bg.setColorFilter(filter);
             }
         }
-        if ((mEffects & ALPHA) != 0) mView.setAlpha(1f - 0.4f * p);
+        if ((mEffects & ALPHA) != 0) mView.setAlpha(Math.max(0f, 1f - 0.4f * p));
     }
 }

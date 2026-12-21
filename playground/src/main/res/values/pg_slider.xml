@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pg_level">Яркость подсветки</string>
+    <string name="pg_balance">Баланс каналов</string>
+    <string name="pg_volume">Громкость</string>
+    <string name="pg_slider_disabled">Недоступно</string>
+    <string name="pg_slider_value">%1$s · %2$s</string>
+    <string name="pg_slider_limit">Значения выше 80 отклоняются. После отпускания ползунок вернётся к прежнему значению.</string>
+</resources>

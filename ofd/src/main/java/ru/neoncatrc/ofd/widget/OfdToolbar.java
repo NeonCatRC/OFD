@@ -79,6 +79,8 @@ public class OfdToolbar extends ViewGroup {
     private final List<MenuItem> mOverflowItems = new ArrayList<>();
     @Nullable private ImageButton mOverflow;
     @Nullable private MenuBuilder mMenu;
+    // MenuBuilder only keeps weak references to its presenters.
+    private final Watcher mMenuWatcher = new Watcher();
     @Nullable private OnMenuItemClickListener mListener;
     @Nullable private OfdPopupMenu mPopup;
 
@@ -248,7 +250,7 @@ public class OfdToolbar extends ViewGroup {
     }
 
     private int tabsInset() {
-        return mLarge ? getResources().getDimensionPixelSize(R.dimen.ofd_tab_large_title_inset) : 0;
+        return getResources().getDimensionPixelSize(R.dimen.ofd_tab_large_title_inset);
     }
 
     /** How far the large bar collapses: its expanded height less the row. 0 without the large title. */
@@ -337,7 +339,7 @@ public class OfdToolbar extends ViewGroup {
                 @Override
                 public void onMenuModeChange(@NonNull MenuBuilder menu) {}
             });
-            mMenu.addMenuPresenter(new Watcher(), getContext());
+            mMenu.addMenuPresenter(mMenuWatcher, getContext());
         }
         return mMenu;
     }
@@ -562,7 +564,8 @@ public class OfdToolbar extends ViewGroup {
                 ? resolveSize(getPaddingTop() + mExpandedHeight + getPaddingBottom() + tabsHeight(), heightMeasureSpec)
                 : resolveSize(Math.max(getSuggestedMinimumHeight(), mHeight) + tabsHeight(), heightMeasureSpec);
         // the large bar's row is the plain bar's height at its top
-        int barHeight = MeasureSpec.makeMeasureSpec(mLarge ? mHeight : height - getPaddingTop() - getPaddingBottom() - tabsHeight(), MeasureSpec.EXACTLY);
+        int rowHeight = Math.max(0, height - getPaddingTop() - getPaddingBottom() - tabsHeight());
+        int barHeight = MeasureSpec.makeMeasureSpec(mLarge ? mHeight : rowHeight, MeasureSpec.EXACTLY);
         int free = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED);
         if (mNav != null) mNav.measure(free, barHeight);
         // the buttons and ⋮ are as tall as their icon or text and padding, not the bar, as Flyme's:
@@ -601,7 +604,7 @@ public class OfdToolbar extends ViewGroup {
     protected void onLayout(boolean changed, int l, int t, int r, int b) {
         int width = r - l;
         int top = getPaddingTop();
-        int bottom = mLarge ? top + mHeight : b - t - getPaddingBottom() - tabsHeight();
+        int bottom = mLarge ? top + mHeight : Math.max(top, b - t - getPaddingBottom() - tabsHeight());
         if (mTabs != null && mTabs.getVisibility() != GONE) {
             int tabTop = mLarge ? top + mExpandedHeight : bottom;
             int tabLeft = getPaddingLeft() + tabsInset();

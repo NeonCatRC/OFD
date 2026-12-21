@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- A sample-specific accent keeps the OFD outline and its pressed state intact. -->
+    <style name="PgElementBlue" parent="">
+        <item name="ofdColorPrimary">#1368fb</item>
+    </style>
+</resources>

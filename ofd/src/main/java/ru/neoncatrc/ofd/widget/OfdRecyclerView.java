@@ -195,6 +195,13 @@ public class OfdRecyclerView extends RecyclerView {
         cancelSelectionInput();
     }
 
+    void beginFastScroll() {
+        mSelection.drag.cancel();
+        cancelSelectionInput();
+        stopScroll();
+        mOverscroll.reset();
+    }
+
     @Override public boolean dispatchTouchEvent(MotionEvent event) {
         if (mSelection.drag.touch(event)) return true;
         return super.dispatchTouchEvent(event);
@@ -371,9 +378,10 @@ public class OfdRecyclerView extends RecyclerView {
             delay = ViewConfiguration.getPressedStateDuration();
         }
         postDelayed(() -> {
+            if (generation != mInputGeneration) return;
             unpress(row);
             int position = getChildAdapterPosition(row);
-            if (generation == mInputGeneration && position != NO_POSITION && isAttachedToWindow()) performItemClick(row, position);
+            if (position != NO_POSITION && isAttachedToWindow()) performItemClick(row, position);
         }, delay);
     }
 
@@ -750,9 +758,9 @@ public class OfdRecyclerView extends RecyclerView {
             remember(e, index);
             if (delta == 0f) return;
             boolean towardStart = delta < 0; // the finger pulls the start edge (top)
-            if (!edgeEnabled(towardStart)) return;
             float t = translation();
             boolean relaxing = towardStart ? t < 0f : t > 0f; // the finger takes the list back towards rest
+            if (!relaxing && !edgeEnabled(towardStart)) return;
             // a parent that moves first (the large title's bar) takes the pull the nested scrolling
             // way: the list does not leave its rest while the parent can still move
             if (t == 0f && !relaxing && !canScroll(towardStart) && parentTakes(towardStart)) return;

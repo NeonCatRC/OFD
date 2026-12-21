@@ -2,6 +2,12 @@ plugins {
     alias(libs.plugins.android.application)
 }
 
+// Package just the published measurements. Keep the report and the in-app view on one dataset.
+val playgroundMeasurements = tasks.register<Sync>("playgroundMeasurements") {
+    from(rootProject.file("docs/parity-16s.csv"))
+    into(layout.buildDirectory.dir("generated/measurements"))
+}
+
 android {
     namespace = "ru.neoncatrc.ofd.playground"
     compileSdk = 36
@@ -24,7 +30,11 @@ android {
     testOptions {
         unitTests.isIncludeAndroidResources = true
     }
+
+    sourceSets.getByName("main").assets.srcDir(layout.buildDirectory.dir("generated/measurements"))
 }
+
+tasks.named("preBuild").configure { dependsOn(playgroundMeasurements) }
 
 dependencies {
     implementation(project(":ofd"))

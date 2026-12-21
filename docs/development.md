@@ -68,7 +68,12 @@ adb -s SERIAL install -r playground/build/outputs/apk/debug/playground-debug.apk
 adb -s SERIAL shell am start -S -n ru.neoncatrc.ofd.playground/.MainActivity --es open cmp_flymece_plan
 ```
 
-Доступные страницы перечислены в [MainActivity](../playground/src/main/java/ru/neoncatrc/ofd/playground/MainActivity.java). `cmp_flymece_plan` показывает демонстрационный план, `cmp_popup` — меню. Оба экрана используют демонстрационные данные.
+Для сверки с Flyme Playground откройте [«Сравнить»](playground.md). На вкладке «Каталог» доступны 24 интерактивные страницы из [PlaygroundCatalog](../playground/src/main/java/ru/neoncatrc/ofd/playground/PlaygroundCatalog.java). «Экраны» открывает 60 состояний из [MainActivity](../playground/src/main/java/ru/neoncatrc/ofd/playground/MainActivity.java). Вкладка «Замеры» читает [архив сравнения](parity-16s.csv), который Gradle включает только в APK полигона.
+
+```sh
+adb -s SERIAL shell am start -S -n ru.neoncatrc.ofd.playground/.MainActivity --es open compare
+adb -s SERIAL shell am start -S -n ru.neoncatrc.ofd.playground/.MainActivity --es open buttons
+```
 
 Режим `appNight` сохраняется между запусками. Перед сменой запишите исходное значение. В debug-приложении его можно прочитать следующей командой. Ключ `appNight` содержит `-1` для следования системе, `1` для дня или `2` для ночи. При первом запуске без сохранённого файла/ключа используется `-1`.
 
@@ -86,7 +91,7 @@ adb -s SERIAL shell am start -S -n ru.neoncatrc.ofd.playground/.MainActivity --e
 
 ## Maven-поставка
 
-Координаты текущей beta — `ru.neoncatrc:ofd:0.1.0-beta.1`. Версия и локальная публикация задаются в [ofd/build.gradle.kts](../ofd/build.gradle.kts). После проверок соберите ZIP.
+Координаты текущей локальной сборки — `ru.neoncatrc:ofd:0.1.0-beta.2-dev`. Версия и локальная публикация задаются в [ofd/build.gradle.kts](../ofd/build.gradle.kts). После проверок соберите ZIP.
 
 ```sh
 ./gradlew :ofd:bundleReleaseRepository
@@ -96,7 +101,17 @@ adb -s SERIAL shell am start -S -n ru.neoncatrc.ofd.playground/.MainActivity --e
 .\gradlew.bat :ofd:bundleReleaseRepository
 ```
 
-Задача публикует release-компонент в `build/repository/ru/neoncatrc/ofd/0.1.0-beta.1/` и создаёт `build/distributions/ofd-0.1.0-beta.1-maven.zip`. В ZIP расположен каталог `ofd-maven` с обычным деревом Maven. Он содержит AAR, `-sources.jar`, POM, Gradle Module Metadata и контрольные суммы только этой версии. Порядок записей и временные отметки архивов нормализованы. Результат остаётся в каталоге сборки проекта.
+Задача публикует release-компонент в `build/repository/ru/neoncatrc/ofd/0.1.0-beta.2-dev/` и создаёт `build/distributions/ofd-0.1.0-beta.2-dev-maven.zip`. В ZIP расположен каталог `ofd-maven` с обычным деревом Maven. Он содержит AAR, `-sources.jar`, POM, Gradle Module Metadata и контрольные суммы только этой версии. Порядок записей и временные отметки архивов нормализованы. Результат остаётся в каталоге сборки проекта.
+
+
+[Тестовое приложение](../verification/consumer/build.gradle) с `targetSdk 36` извлекает версию из ZIP, сверяет AAR в debug и release и проверяет XML, семь компонентов и поворот на API 26, 34 и 36. Установите `ANDROID_HOME` на каталог SDK. Внешний проект работает независимо от корневого `local.properties`.
+
+```sh
+./gradlew :ofd:bundleReleaseRepository
+./gradlew -p verification/consumer proofOfBinary testDebugUnitTest assembleDebug assembleRelease
+```
+
+Для другого архива с совместимым API передайте `-PofdZip=... -PofdVersion=...`. Относительный путь отсчитывается от `verification/consumer`. Для PowerShell замените `./gradlew` на `.\gradlew.bat`.
 
 POM и `.module` передают зависимости AppCompat, RecyclerView, Preference, DynamicAnimation и Kotlin BOM. Их бинарники в ZIP не входят. Для полностью автономного потребителя нужны заранее заполненный кеш этих зависимостей, SDK и Gradle. Подключение одного AAR через `files(...)` не сохраняет транзитивный граф.
 

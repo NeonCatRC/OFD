@@ -1,9 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <queries>
+        <package android:name="ru.neoncatrc.flymeplayground" />
+    </queries>
 
     <application
         android:name=".PlaygroundApp"
         android:label="OFD Playground"
+        android:icon="@drawable/pg_icon"
         android:theme="@style/Theme.Ofd"
         android:supportsRtl="true">
         <activity
@@ -15,5 +20,20 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <receiver android:name=".SystemNotificationReceiver" android:exported="false" />
+        <receiver android:name=".SystemWidget" android:exported="false"
+            android:label="@string/pg_system_widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/pg_system_widget" />
+        </receiver>
+        <service android:name=".SystemTile" android:exported="true"
+            android:icon="@drawable/pg_system_icon" android:label="@string/pg_system_tile_name"
+            android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+            <intent-filter>
+                <action android:name="android.service.quicksettings.action.QS_TILE" />
+            </intent-filter>
+        </service>
     </application>
 </manifest>

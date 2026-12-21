@@ -2,6 +2,7 @@ package ru.neoncatrc.ofd.playground;
 
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.graphics.Rect;
 import android.os.Bundle;
 import android.os.Looper;
 import android.text.InputType;
@@ -10,12 +11,15 @@ import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.PopupWindow;
+import android.widget.TextView;
 import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.preference.EditTextPreference;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceFragmentCompat;
+import androidx.preference.PreferenceGroup;
+import androidx.recyclerview.widget.RecyclerView;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.robolectric.Robolectric;
@@ -33,13 +37,47 @@ import static org.junit.Assert.*;
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 34, qualifiers = "ru-rRU-w400dp-h800dp")
 public class PreferenceIntegrationTest {
+    @Test public void explanationAndChoicesAreVisibleTogetherWithoutChangingItemIndices() {
+        try (ActivityController<MainActivity> activity = open("cmp_prefs")) {
+            ListPreference choice = page(activity).findPreference("comparison_choice");
+            for (String hint : new String[]{null, "", "Подсказка", "Подробная подсказка. ".repeat(120)}) {
+                choice.setDialogMessage(hint);
+                choice.setValue("a");
+                choice.performClick();
+                OfdAlertDialog dialog = dialog(activity);
+                View card = dialog.findViewById(ru.neoncatrc.ofd.R.id.ofd_alert_parent);
+                card.measure(View.MeasureSpec.makeMeasureSpec(360, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(600, View.MeasureSpec.AT_MOST));
+                card.layout(0, 0, card.getMeasuredWidth(), card.getMeasuredHeight());
+                ListView list = dialog.getListView();
+                assertTrue(list.isAttachedToWindow());
+                assertTrue(list.getHeight() > 0);
+                assertEquals(0, list.getCheckedItemPosition());
+                if (hint != null && !hint.isEmpty()) {
+                    TextView text = card.findViewById(ru.neoncatrc.ofd.R.id.ofd_alert_message);
+                    assertEquals(hint, text.getText().toString());
+                    View scroll = card.findViewById(ru.neoncatrc.ofd.R.id.ofd_alert_scroll);
+                    assertTrue(scroll.getHeight() > 0);
+                    assertTrue(scroll.getBottom() <= list.getTop());
+                }
+                assertNotNull(list.getChildAt(1));
+                list.performItemClick(list.getChildAt(1), 1, list.getItemIdAtPosition(1));
+                idle();
+                assertEquals("b", choice.getValue());
+            }
+        }
+    }
+
     @Test public void listVetoCancelAndRecreationKeepOnlyAcceptedValue() {
         try (ActivityController<MainActivity> activity = open("cmp_prefs")) {
             ListPreference choice = page(activity).findPreference("comparison_choice");
             choice.setValue("a");
+            choice.setDialogMessage("Подсказка");
             choice.setOnPreferenceChangeListener((p, value) -> false);
             choice.performClick();
-            dialog(activity).getListView().performItemClick(null, 1, 1);
+            ListView list = dialog(activity).getListView();
+            assertTrue(list.isAttachedToWindow());
+            list.performItemClick(null, 1, 1);
             idle();
             assertEquals("a", choice.getValue());
             choice.setOnPreferenceChangeListener(null);
@@ -113,6 +151,32 @@ public class PreferenceIntegrationTest {
             EditTextPreference persisted = page(activity).findPreference("comparison_text");
             assertEquals("draft", persisted.getText());
             assertEquals("draft", persisted.getSummary());
+        }
+    }
+
+    @Test public void hiddenAttachedAnchorFallsBackToDialogAndCanShowPopupAgain() {
+        try (ActivityController<MainActivity> activity = open("cmp_prefs_more")) {
+            PrefsPage page = page(activity);
+            OfdDropDownPreference preference = page.findPreference("comparison_popup");
+            layout(activity);
+            RecyclerView list = page.getListView();
+            int index = ((PreferenceGroup.PreferencePositionCallback) list.getAdapter())
+                    .getPreferenceAdapterPosition(preference);
+            View anchor = list.findViewHolderForAdapterPosition(index).itemView;
+            anchor.setVisibility(View.INVISIBLE);
+            assertTrue(anchor.isAttachedToWindow());
+            preference.performClick();
+            OfdAlertDialog fallback = dialog(activity);
+            assertTrue(fallback.getListView().isAttachedToWindow());
+            assertTrue(popup() == null || !popup().isShowing());
+            fallback.cancel();
+            idle();
+            anchor.setVisibility(View.VISIBLE);
+            layout(activity);
+            assertTrue(anchor.getGlobalVisibleRect(new Rect()));
+            preference.performClick();
+            assertTrue(popup().isShowing());
+            popup().dismiss();
         }
     }
 
@@ -219,6 +283,7 @@ public class PreferenceIntegrationTest {
     private static OfdAlertDialog dialog(ActivityController<MainActivity> activity) {
         FragmentManager fragments = activity.get().getSupportFragmentManager();
         fragments.executePendingTransactions();
+        idle();
         DialogFragment fragment = (DialogFragment) fragments.findFragmentByTag("androidx.preference.PreferenceFragment.DIALOG");
         assertNotNull(fragment);
         assertTrue(fragment.requireDialog() instanceof OfdAlertDialog);

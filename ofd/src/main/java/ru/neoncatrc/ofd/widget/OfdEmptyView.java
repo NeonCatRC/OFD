@@ -175,8 +175,14 @@ public class OfdEmptyView extends FrameLayout {
 
     public void setImageDrawable(@Nullable Drawable drawable) {
         if (mImage == null) return;
+        if (mImage.getDrawable() != drawable) stopPicture();
         mImage.setImageDrawable(drawable);
         mImage.setVisibility(drawable == null ? GONE : waiting() ? INVISIBLE : VISIBLE);
+    }
+
+    private void stopPicture() {
+        Drawable picture = mImage != null ? mImage.getDrawable() : null;
+        if (picture instanceof Animatable) ((Animatable) picture).stop();
     }
 
     public void setImageResource(@DrawableRes int res) {
@@ -271,7 +277,7 @@ public class OfdEmptyView extends FrameLayout {
 
     @NonNull
     public List<CharSequence> getTips() {
-        return Collections.unmodifiableList(mTipTexts);
+        return Collections.unmodifiableList(new ArrayList<>(mTipTexts));
     }
 
     public void setTipDotsShown(boolean shown) {
@@ -429,10 +435,10 @@ public class OfdEmptyView extends FrameLayout {
         // a view as tall as its content has no free height; 48 % of it would push the content out
         if (mWrapHeight) return top;
         int inner = height - getPaddingTop() - getPaddingBottom();
-        if (mTopWithoutImage >= 0 && (mImage == null || mImage.getVisibility() == GONE)) {
-            return top + (int) (inner * mTopWithoutImage);
-        }
         int free = inner - mMarginBottom - (mIgnoreSoftInput ? 0 : mKeyboardSpace) - content;
+        if (mTopWithoutImage >= 0 && (mImage == null || mImage.getVisibility() == GONE)) {
+            return top + Math.max(0, Math.min(free, (int) (inner * mTopWithoutImage)));
+        }
         return top + Math.max(0, (int) (free * mBias));
     }
 
@@ -443,6 +449,10 @@ public class OfdEmptyView extends FrameLayout {
      * (the default look) or just show.
      */
     public void start() {
+        if (!ValueAnimator.areAnimatorsEnabled()) {
+            stop();
+            return;
+        }
         removeCallbacks(mAutoStart);
         removeCallbacks(mStart);
         mEntrancePending = false;
@@ -481,11 +491,8 @@ public class OfdEmptyView extends FrameLayout {
         mDelayed = false;
         mFade.cancel();
         setTextAlpha(1f);
-        Drawable d = mImage != null ? mImage.getDrawable() : null;
-        if (d != null) {
-            mImage.setVisibility(VISIBLE);
-            if (d instanceof Animatable) ((Animatable) d).stop();
-        }
+        if (mImage != null && mImage.getDrawable() != null) mImage.setVisibility(VISIBLE);
+        stopPicture();
     }
 
     /** The fade on showing; off, the view shows at once. */
@@ -548,6 +555,7 @@ public class OfdEmptyView extends FrameLayout {
             removeCallbacks(mStart);
             mDelayed = false;
             mFade.cancel();
+            stopPicture();
         }
     }
 
@@ -568,6 +576,7 @@ public class OfdEmptyView extends FrameLayout {
             mEntrancePending = true;
         }
         if (mFade.isRunning()) mFade.end();
+        stopPicture();
         super.onDetachedFromWindow();
     }
 
