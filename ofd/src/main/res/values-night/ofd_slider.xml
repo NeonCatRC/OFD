@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ofd_slider_cool">#365477</color>
+    <color name="ofd_slider_neutral">#45454b</color>
+    <color name="ofd_slider_warm">#756141</color>
+</resources>

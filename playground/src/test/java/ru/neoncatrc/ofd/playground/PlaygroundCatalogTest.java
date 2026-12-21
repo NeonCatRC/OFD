@@ -160,6 +160,12 @@ public class PlaygroundCatalogTest {
         assertEquals(26, frames.values().stream().filter(f -> !f.motion() && f.night().any() == 0).count());
         assertEquals(9, frames.values().stream().filter(f -> f.patchedDay() != null).count());
         assertEquals(4, frames.values().stream().filter(f -> f.delayedDay() != null).count());
+        assertEquals(13, frames.values().stream().filter(f -> f.visualDay() != null).count());
+        assertEquals(12, frames.values().stream().filter(f -> f.visualNight() != null).count());
+        assertEquals(0, frames.get("cmp_tabs").visualDay().any());
+        assertEquals(0, frames.get("cmp_tabs_large_collapsed").visualNight().any());
+        assertEquals(4, frames.get("cmp_search").visualDay().over8());
+        assertNull(frames.get("cmp_search").visualNight());
         for (String id : MainActivity.PAGES) assertEquals(id, !ReferenceApp.ofdOnly(id), frames.containsKey(id));
         assertEquals(107674, frames.get("cmp_notice_top").day().over8());
         assertEquals("совпадает", frames.get("cmp_notice_top").patchedDay().label());

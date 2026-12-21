@@ -3,6 +3,7 @@ package ru.neoncatrc.ofd.widget;
 import android.content.Context;
 import android.os.Parcel;
 import android.os.Parcelable;
+import android.text.Layout;
 import android.text.TextUtils;
 import android.util.AttributeSet;
 import android.view.Gravity;
@@ -69,14 +70,19 @@ public class OfdTabLayout extends HorizontalScrollView {
             };
             tab.setTextAppearance(R.style.TextAppearance_Ofd_Tab);
             tab.setText(labels[i]);
-            tab.setGravity(Gravity.CENTER);
+            tab.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
             tab.setMaxLines(1);
             tab.setEllipsize(TextUtils.TruncateAt.END);
             int padding = dp(labels.length == 2 ? 42 : 17);
-            tab.setPaddingRelative(padding, 0, padding, 0);
             tab.setMaxWidth(dp(180) + padding * 2);
             int min = labels.length == 3 ? 108 : labels.length == 4 ? 81 : labels.length == 5 ? 63 : 46;
             tab.setMinWidth(dp(min));
+            // Centre the measured label box inside the full touch target. Text layout's
+            // centre alignment rounds glyph advances independently of the box width.
+            int labelWidth = (int) Math.ceil(Layout.getDesiredWidth(tab.getText(), tab.getPaint()));
+            int spare = Math.max(0, tab.getMinWidth() - 2 * padding - labelWidth);
+            int start = spare / 2;
+            tab.setPaddingRelative(padding + start, 0, padding + spare - start, 0);
             tab.setFocusable(true);
             tab.setEnabled(isEnabled());
             tab.setOnClickListener(v -> setSelectedTab(index));

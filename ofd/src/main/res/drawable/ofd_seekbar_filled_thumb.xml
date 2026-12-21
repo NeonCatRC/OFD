@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="oval">
+            <size android:width="@dimen/ofd_slider_filled_height" android:height="@dimen/ofd_slider_filled_height" />
+            <solid android:color="?attr/ofdColorPrimary" />
+        </shape>
+    </item>
+    <item android:left="4dp" android:top="4dp" android:right="4dp" android:bottom="4dp">
+        <shape android:shape="oval">
+            <solid android:color="?attr/ofdColorOnPrimary" />
+        </shape>
+    </item>
+</layer-list>

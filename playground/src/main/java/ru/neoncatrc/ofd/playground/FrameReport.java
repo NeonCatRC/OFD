@@ -28,13 +28,18 @@ final class FrameReport {
         }
     }
 
-    record Result(boolean motion, Frame day, Frame night, Frame patchedDay, Frame patchedNight, Frame delayedDay) {
+    record Result(boolean motion, Frame day, Frame night, Frame patchedDay, Frame patchedNight,
+                  Frame delayedDay, Frame visualDay, Frame visualNight) {
         String description() {
             if (motion) return "Анимация · одного кадра для оценки мало";
             String text = "День · " + day.label() + "\nНочь · " + night.label();
             if (patchedDay != null) text += "\nПосле правки · день " + patchedDay.label()
                     + ", ночь " + patchedNight.label();
             if (delayedDay != null) text += "\nДень через 3,35 с · " + delayedDay.label();
+            if (visualDay != null) {
+                text += "\nПосле визуальных правок · день " + visualDay.label();
+                if (visualNight != null) text += ", ночь " + visualNight.label();
+            }
             return text;
         }
 
@@ -54,7 +59,7 @@ final class FrameReport {
                 String[] row = line.split(",", -1);
                 results.put(row[0], new Result(Boolean.parseBoolean(row[1]),
                         Frame.read(row, 2), Frame.read(row, 4), Frame.read(row, 6),
-                        Frame.read(row, 8), Frame.read(row, 10)));
+                        Frame.read(row, 8), Frame.read(row, 10), Frame.read(row, 12), Frame.read(row, 14)));
             }
         } catch (IOException e) {
             results.clear();

@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- back: a chevron pointing left, its arms 1.96 units wide meeting near a right angle, flat ends -->
+<!-- A filled chevron keeps the flat ends and their small corner radius independent
+     of the radius at the bend. The viewport is mirrored for RTL. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"
     android:height="24dp"
@@ -8,8 +9,6 @@
     android:viewportWidth="24"
     android:viewportHeight="24">
     <path
-        android:pathData="M15.17,3.85L7.2,12L15.17,20.15"
-        android:strokeColor="#000000"
-        android:strokeLineJoin="round"
-        android:strokeWidth="1.96" />
+        android:fillColor="#000000"
+        android:pathData="M6.16,11.62 L14.46,3.16 Q14.82,2.8 15.18,3.16 L15.85,3.82 Q16.2,4.17 15.85,4.53 L8.54,12 L15.85,19.47 Q16.2,19.83 15.85,20.18 L15.18,20.84 Q14.82,21.2 14.46,20.84 L6.16,12.38 Q5.8,12 6.16,11.62 Z" />
 </vector>

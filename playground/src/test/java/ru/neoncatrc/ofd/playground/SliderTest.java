@@ -14,6 +14,7 @@ import android.view.KeyEvent;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.accessibility.AccessibilityNodeInfo;
+import android.widget.SeekBar;
 import android.widget.TextView;
 
 import org.junit.Test;
@@ -40,6 +41,85 @@ import static org.junit.Assert.*;
 public class SliderTest {
     private Context context() {
         return new ContextThemeWrapper(RuntimeEnvironment.getApplication(), ru.neoncatrc.ofd.R.style.Theme_Ofd);
+    }
+
+    @Test @Config(sdk = {26, 34, 36}, qualifiers = "w360dp-h744dp-xxhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void filledTracksMatchAtBothEndsAndRespectReadingDirection() {
+        Context c = context();
+        OfdSlider slider = new OfdSlider(c, null, 0, ru.neoncatrc.ofd.R.style.Widget_Ofd_Slider_Filled);
+        SeekBar seek = new SeekBar(c, null, 0, ru.neoncatrc.ofd.R.style.Widget_Ofd_SeekBar_Filled);
+        int active = c.getColor(ru.neoncatrc.ofd.R.color.ofd_sys_color_primary_blue);
+        int thumb = c.getColor(ru.neoncatrc.ofd.R.color.ofd_sys_color_on_primary_blue);
+        for (int direction : new int[]{View.LAYOUT_DIRECTION_LTR, View.LAYOUT_DIRECTION_RTL}) {
+            for (View v : new View[]{slider, seek}) {
+                v.setLayoutDirection(direction);
+                size(v, 840, 144);
+                for (int value : new int[]{0, 40, 100}) {
+                    if (v == slider) slider.setValue(value);
+                    else seek.setProgress(value);
+                    Bitmap frame = Bitmap.createBitmap(840, 144, Bitmap.Config.ARGB_8888);
+                    v.draw(new Canvas(frame));
+                    // A 22 dp track leaves 11 dp at each end for the round cap.
+                    int x = 33 + Math.round(774 * value / 100f);
+                    if (direction == View.LAYOUT_DIRECTION_RTL) x = 840 - x;
+                    if (v == slider) assertEquals(x, slider.getThumbPosition(), .001f);
+                    String at = v.getClass().getSimpleName() + " direction " + direction + " value " + value;
+                    assertEquals(at, thumb, frame.getPixel(x, 72));
+                    assertEquals(at, active, frame.getPixel(x, 45));
+                    assertEquals(at, 0, frame.getPixel(x, 36));
+                    if (value == 40) {
+                        assertEquals(at, active, frame.getPixel(direction == 0 ? 8 : 832, 72));
+                        assertNotEquals(at, active, frame.getPixel(direction == 0 ? 832 : 8, 72));
+                    }
+                    frame.recycle();
+                }
+            }
+        }
+    }
+
+    @Test @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void filledThumbTravelAndHitTestingShareTheSamePaddedBounds() {
+        OfdSlider slider = new OfdSlider(context(), null, 0, ru.neoncatrc.ofd.R.style.Widget_Ofd_Slider_Filled);
+        slider.setPadding(5, 6, 9, 8);
+        slider.setOrientation(OfdSlider.VERTICAL);
+        size(slider, 62, 236);
+        // 6 + 11 to 236 - 8 - 11. Moving 50 px up is one quarter of the range.
+        touch(slider, MotionEvent.ACTION_DOWN, 29, 217);
+        touch(slider, MotionEvent.ACTION_MOVE, 29, 167);
+        touch(slider, MotionEvent.ACTION_UP, 29, 167);
+        assertEquals(25f, slider.getValue(), .001f);
+        assertEquals(167f, slider.getThumbPosition(), .001f);
+        Bitmap frame = Bitmap.createBitmap(62, 236, Bitmap.Config.ARGB_8888);
+        slider.draw(new Canvas(frame));
+        assertEquals(slider.getContext().getColor(ru.neoncatrc.ofd.R.color.ofd_sys_color_on_primary_blue),
+                frame.getPixel(29, 167));
+        assertEquals(0, frame.getPixel(29, 229));
+        frame.recycle();
+    }
+
+    @Test @Config(qualifiers = "w360dp-h744dp-xxhdpi")
+    @GraphicsMode(GraphicsMode.Mode.NATIVE)
+    public void auraMirrorsTheScaleAndCentersTheValueInBothDirections() {
+        Context c = context();
+        OfdSlider slider = new OfdSlider(c, null, 0, ru.neoncatrc.ofd.R.style.Widget_Ofd_Slider_Aura);
+        slider.setPaddingRelative(54, 0, 54, 0);
+        slider.setValue(70);
+        for (int direction : new int[]{View.LAYOUT_DIRECTION_LTR, View.LAYOUT_DIRECTION_RTL}) {
+            slider.setLayoutDirection(direction);
+            size(slider, 840, 144);
+            Bitmap frame = Bitmap.createBitmap(840, 144, Bitmap.Config.ARGB_8888);
+            slider.draw(new Canvas(frame));
+            int x = Math.round(slider.getThumbPosition());
+            assertEquals(direction == View.LAYOUT_DIRECTION_LTR ? 550 : 290, x);
+            assertEquals(c.getColor(ru.neoncatrc.ofd.R.color.ofd_sys_color_on_primary_blue), frame.getPixel(x, 72));
+            assertEquals(c.getColor(ru.neoncatrc.ofd.R.color.ofd_sys_color_primary_blue), frame.getPixel(x, 53));
+            int cool = frame.getPixel(direction == View.LAYOUT_DIRECTION_LTR ? 80 : 760, 72);
+            int warm = frame.getPixel(direction == View.LAYOUT_DIRECTION_LTR ? 760 : 80, 72);
+            assertTrue(android.graphics.Color.blue(cool) > android.graphics.Color.red(cool));
+            assertTrue(android.graphics.Color.red(warm) > android.graphics.Color.blue(warm));
+            frame.recycle();
+        }
     }
 
     @Test public void xmlControlsKeyboardAndDisabledInput() {

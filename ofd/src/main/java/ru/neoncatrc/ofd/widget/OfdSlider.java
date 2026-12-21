@@ -5,6 +5,7 @@ import android.content.res.Resources;
 import android.content.res.TypedArray;
 import android.graphics.Canvas;
 import android.graphics.Paint;
+import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Bundle;
 import android.os.Parcel;
@@ -97,6 +98,8 @@ public class OfdSlider extends View {
     private final Paint paint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final float trackHeight;
     private final float thumbRadius;
+    private final float thumbStroke;
+    private final Drawable trackDrawable;
     private final float spotRadius;
     private final int activeColor;
     private final int trackColor;
@@ -143,6 +146,13 @@ public class OfdSlider extends View {
                     r.getDimension(R.dimen.ofd_slider_track_height));
             thumbRadius = a.getDimension(R.styleable.OfdSlider_ofdSliderThumbRadius,
                     r.getDimension(R.dimen.ofd_slider_thumb_radius));
+            thumbStroke = a.getDimension(R.styleable.OfdSlider_ofdSliderThumbStrokeWidth, 0);
+            Drawable track = a.getDrawable(R.styleable.OfdSlider_ofdSliderTrackDrawable);
+            trackDrawable = track == null ? null : track.mutate();
+            if (trackDrawable != null) {
+                trackDrawable.setCallback(this);
+                trackDrawable.setState(getDrawableState());
+            }
         } finally {
             a.recycle();
         }
@@ -206,15 +216,30 @@ public class OfdSlider extends View {
     // Both drawing and gestures use the same inset and direction.
     private boolean vertical() { return orientation == VERTICAL; }
     private boolean reversed() { return vertical() || getLayoutDirection() == LAYOUT_DIRECTION_RTL; }
-    private float start() { return (vertical() ? getPaddingTop() : getPaddingLeft()) + thumbRadius * 1.5f; }
+    // Both the pressed thumb and the round track cap must fit inside the padded bounds.
+    private float inset() { return Math.max((thumbRadius + thumbStroke) * 1.5f, trackHeight / 2f); }
+    private float start() { return (vertical() ? getPaddingTop() : getPaddingLeft()) + inset(); }
     private float end() {
-        return (vertical() ? getHeight() - getPaddingBottom() : getWidth() - getPaddingRight()) - thumbRadius * 1.5f;
+        return (vertical() ? getHeight() - getPaddingBottom() : getWidth() - getPaddingRight()) - inset();
+    }
+
+    private float offset(float length) {
+        float pos = (float) (range.fraction(value) * length);
+        // Keep the filled cap and its contrasting thumb on the same pixel grid as a SeekBar.
+        return trackDrawable == null && trackHeight > 2 * thumbRadius ? Math.min(length, Math.round(pos)) : pos;
+    }
+
+    /** Thumb centre in local pixels from the left (horizontal) or top (vertical), after layout. */
+    public float getThumbPosition() {
+        float length = end() - start();
+        if (length <= 0) return (start() + end()) / 2;
+        return reversed() ? end() - offset(length) : start() + offset(length);
     }
 
     @Override protected void onMeasure(int widthSpec, int heightSpec) {
         int length = getResources().getDimensionPixelSize(R.dimen.ofd_slider_length);
         int size = Math.max(getResources().getDimensionPixelSize(R.dimen.ofd_slider_touch_size),
-                (int) Math.ceil(Math.max(3 * thumbRadius, trackHeight)));
+                (int) Math.ceil(Math.max(3 * (thumbRadius + thumbStroke), trackHeight)));
         int width = (vertical() ? size : length) + getPaddingLeft() + getPaddingRight();
         int height = (vertical() ? length : size) + getPaddingTop() + getPaddingBottom();
         setMeasuredDimension(resolveSizeAndState(Math.max(width, getSuggestedMinimumWidth()), widthSpec, 0),
@@ -234,13 +259,25 @@ public class OfdSlider extends View {
             canvas.translate(length, 0);
             canvas.scale(-1, 1);
         }
-        float pos = (float) (range.fraction(value) * length);
-        paint.setStrokeWidth(trackHeight);
-        paint.setStrokeCap(Paint.Cap.ROUND);
-        color(trackColor);
-        canvas.drawLine(0, 0, length, 0, paint);
-        color(activeColor);
-        canvas.drawLine(0, 0, pos, 0, paint);
+        float pos = offset(length);
+        if (trackDrawable != null) {
+            // Draw in the same logical axis as the thumb, including RTL and vertical mode.
+            int height = Math.round(trackHeight);
+            int layer = canvas.save();
+            canvas.translate(-trackHeight / 2, -height / 2f);
+            trackDrawable.setBounds(0, 0, Math.round(length + trackHeight), height);
+            trackDrawable.draw(canvas);
+            canvas.restoreToCount(layer);
+        } else {
+            paint.setStrokeWidth(trackHeight);
+            paint.setStrokeCap(Paint.Cap.ROUND);
+            color(trackColor);
+            canvas.drawLine(0, 0, length, 0, paint);
+            color(activeColor);
+            // Some renderers skip zero-length lines. Keep the cap visible at minimum.
+            if (pos == 0 && trackHeight > 2 * thumbRadius) canvas.drawCircle(0, 0, trackHeight / 2, paint);
+            else canvas.drawLine(0, 0, pos, 0, paint);
+        }
         // Avoid overlapping spots and an unbounded draw loop for dense ranges.
         if (range.steps > 1 && length / range.steps >= 4 * spotRadius) {
             for (int i = 0; i <= range.steps; i++) {
@@ -250,13 +287,18 @@ public class OfdSlider extends View {
             }
         }
         boolean engaged = isEnabled() && (isPressed() || isFocused());
-        color(thumbColor);
         if (engaged) {
+            color(thumbStroke > 0 ? activeColor : thumbColor);
             paint.setAlpha(54);
-            canvas.drawCircle(pos, 0, thumbRadius * 1.5f, paint);
-            color(thumbColor);
+            canvas.drawCircle(pos, 0, (thumbRadius + thumbStroke) * 1.5f, paint);
         }
-        canvas.drawCircle(pos, 0, thumbRadius * (isPressed() ? 1.15f : 1f), paint);
+        float scale = isPressed() ? 1.15f : 1f;
+        if (thumbStroke > 0) {
+            color(activeColor);
+            canvas.drawCircle(pos, 0, (thumbRadius + thumbStroke) * scale, paint);
+        }
+        color(thumbColor);
+        canvas.drawCircle(pos, 0, thumbRadius * scale, paint);
         canvas.restoreToCount(save);
     }
 
@@ -267,7 +309,12 @@ public class OfdSlider extends View {
 
     @Override protected void drawableStateChanged() {
         super.drawableStateChanged();
+        if (trackDrawable != null) trackDrawable.setState(getDrawableState());
         invalidate();
+    }
+
+    @Override protected boolean verifyDrawable(@NonNull Drawable who) {
+        return who == trackDrawable || super.verifyDrawable(who);
     }
 
     @Override public void setEnabled(boolean enabled) {

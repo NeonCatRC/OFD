@@ -7,6 +7,7 @@ import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Canvas;
 import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
@@ -51,11 +52,21 @@ public class ElementPagesTest {
             MainActivity a = host.get();
             int seen = 0;
             float large = text(a, "Основная").getTextSize();
-            assertEquals(large, text(a, "ЦВЕТ").getTextSize(), .01f);
-            assertEquals(large, text(a, "ТОН").getTextSize(), .01f);
+            TextView filled = text(a, "ЦВЕТ");
+            TextView tonal = text(a, "ТОН");
+            assertEquals(large, filled.getTextSize(), .01f);
+            assertEquals(large, tonal.getTextSize(), .01f);
+            assertEquals(text(a, "Вторичная").getCurrentTextColor(), tonal.getCurrentTextColor());
+            assertEquals(ComparePages.dp(a, 4), tonal.getLeft() - filled.getRight());
+            assertEquals(ComparePages.dp(a, 12), radius(filled), .01f);
+            assertEquals(ComparePages.dp(a, 20), radius(tonal), .01f);
             for (OfdButton button : all(a, OfdButton.class)) {
                 if (!"КОНТУР".contentEquals(button.getText())) continue;
-                if (++seen == 2) assertEquals(large, button.getTextSize(), .01f);
+                assertEquals(ComparePages.dp(a, 12), radius(button), .01f);
+                if (++seen == 2) {
+                    assertEquals(large, button.getTextSize(), .01f);
+                    assertEquals(ComparePages.dp(a, 4), button.getLeft() - tonal.getRight());
+                }
                 int w = button.getWidth(), h = button.getHeight();
                 Bitmap result = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888);
                 button.draw(new Canvas(result));
@@ -70,7 +81,15 @@ public class ElementPagesTest {
                 assertTrue("Visible text", textPixels > 20);
             }
             assertEquals(2, seen);
+            OfdButton standard = new OfdButton(a, null, 0,
+                    ru.neoncatrc.ofd.R.style.Widget_Ofd_Button_Outlined);
+            assertEquals("The catalogue only restyles its own samples", ComparePages.dp(a, 20),
+                    radius(standard), .01f);
         }
+    }
+
+    private static float radius(View view) {
+        return ((GradientDrawable) view.getBackground().getCurrent()).getCornerRadius();
     }
 
     @Test public void buttonsUpdateIndependentlyAndStopCancelsDownloads() {

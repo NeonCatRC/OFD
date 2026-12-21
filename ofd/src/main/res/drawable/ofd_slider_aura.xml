@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape>
+            <corners android:radius="11dp" />
+            <gradient android:startColor="@color/ofd_slider_cool"
+                android:centerColor="@color/ofd_slider_neutral"
+                android:endColor="@color/ofd_slider_warm" />
+        </shape>
+    </item>
+    <item android:gravity="center" android:width="6dp" android:height="6dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/ofd_slider_cool" />
+        </shape>
+    </item>
+</layer-list>

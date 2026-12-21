@@ -14,6 +14,8 @@
         <attr name="ofdSliderThumbColor" format="color" />
         <attr name="ofdSliderTrackHeight" format="dimension" />
         <attr name="ofdSliderThumbRadius" format="dimension" />
+        <attr name="ofdSliderThumbStrokeWidth" format="dimension" />
+        <attr name="ofdSliderTrackDrawable" format="reference" />
     </declare-styleable>
 
     <dimen name="ofd_slider_length">200dp</dimen>
@@ -21,6 +23,11 @@
     <dimen name="ofd_slider_track_height">4dp</dimen>
     <dimen name="ofd_slider_thumb_radius">10dp</dimen>
     <dimen name="ofd_slider_spot_radius">2dp</dimen>
+    <dimen name="ofd_slider_filled_height">22dp</dimen>
+    <dimen name="ofd_slider_filled_thumb_radius">7dp</dimen>
+    <color name="ofd_slider_cool">#bbdafe</color>
+    <color name="ofd_slider_neutral">#f5f6f7</color>
+    <color name="ofd_slider_warm">#ffedb5</color>
     <style name="Widget.Ofd.Slider" parent="">
         <item name="android:focusable">true</item>
         <item name="android:importantForAccessibility">yes</item>
@@ -32,6 +39,30 @@
     </style>
     <style name="Widget.Ofd.Slider.Vertical">
         <item name="android:orientation">vertical</item>
+    </style>
+    <style name="Widget.Ofd.Slider.Filled">
+        <item name="ofdSliderTrackColor">?ofdColorSurfaceContainerLow</item>
+        <item name="ofdSliderThumbColor">?ofdColorOnPrimary</item>
+        <item name="ofdSliderTrackHeight">@dimen/ofd_slider_filled_height</item>
+        <item name="ofdSliderThumbRadius">@dimen/ofd_slider_filled_thumb_radius</item>
+    </style>
+    <style name="Widget.Ofd.Slider.Aura" parent="Widget.Ofd.Slider.Filled">
+        <item name="ofdSliderTrackDrawable">@drawable/ofd_slider_aura</item>
+        <item name="ofdSliderThumbRadius">4dp</item>
+        <item name="ofdSliderThumbStrokeWidth">5dp</item>
+    </style>
+
+    <style name="Widget.Ofd.SeekBar.Filled" parent="android:style/Widget.Material.SeekBar">
+        <item name="android:paddingStart">11dp</item>
+        <item name="android:paddingEnd">11dp</item>
+        <item name="android:paddingTop">0dp</item>
+        <item name="android:paddingBottom">0dp</item>
+        <item name="android:minHeight">@dimen/ofd_slider_filled_height</item>
+        <item name="android:maxHeight">@dimen/ofd_slider_filled_height</item>
+        <item name="android:progressDrawable">@drawable/ofd_seekbar_filled_track</item>
+        <item name="android:thumb">@drawable/ofd_seekbar_filled_thumb</item>
+        <item name="android:thumbOffset">11dp</item>
+        <item name="android:splitTrack">false</item>
     </style>
 
     <style name="Preference.Ofd.Slider" parent="Preference.Ofd">

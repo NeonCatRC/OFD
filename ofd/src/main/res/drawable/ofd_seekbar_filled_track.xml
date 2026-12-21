@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SeekBar reserves half the thumb on each side for travel. The rounded
+     background extends into that space so the cap stays behind the thumb. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@android:id/background" android:left="-11dp" android:right="-11dp">
+        <shape>
+            <corners android:radius="11dp" />
+            <size android:height="@dimen/ofd_slider_filled_height" />
+            <solid android:color="?attr/ofdColorSurfaceContainerLow" />
+        </shape>
+    </item>
+    <item android:id="@android:id/progress" android:left="-11dp" android:right="-11dp">
+        <clip android:gravity="left">
+            <shape>
+                <corners android:radius="11dp" />
+                <solid android:color="?attr/ofdColorPrimary" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>

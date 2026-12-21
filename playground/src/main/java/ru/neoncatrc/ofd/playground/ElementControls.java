@@ -4,6 +4,12 @@ import android.animation.ValueAnimator;
 import android.content.Context;
 import android.content.res.Configuration;
 import android.content.res.TypedArray;
+import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.DrawableContainer;
+import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
+import android.graphics.drawable.LayerDrawable;
 import android.util.TypedValue;
 import android.view.ContextThemeWrapper;
 import android.view.Gravity;
@@ -49,20 +55,25 @@ final class ElementControls extends ElementPages {
         stroke.setText("КОНТУР");
         OfdButton brand = button("MEIZU", R.style.Widget_Ofd_Button);
         brand.setMinHeight(dp(48));
-        brand.setBackground(rounded(night ? color(R.attr.ofdColorPrimary) : 0xff32a5e7, 1));
+        // The rectangular swatch has a transparent hairline around the fill.
+        int brandColor = night ? color(R.attr.ofdColorPrimary) : 0xff32a5e7;
+        brand.setBackground(new InsetDrawable(new ColorDrawable(brandColor), 1));
         page.sample("Button.Stroke.Color.Blue / Button.Meizu", cellsWithGap(12, stroke, brand));
 
         OfdButton filled = new OfdButton(blue, null, 0, R.style.Widget_Ofd_Button);
         filled.setText("ЦВЕТ");
-        OfdButton tonal = new OfdButton(blue, null, 0, R.style.Widget_Ofd_Button_Tonal);
-        tonal.setText("ТОН");
+        OfdButton tonal = button("ТОН", R.style.Widget_Ofd_Button_Tonal);
         OfdButton outline = new OfdButton(blue, null, 0, R.style.Widget_Ofd_Button_Outlined);
         outline.setText("КОНТУР");
+        float radius = activity.getResources().getDimension(R.dimen.ofd_sys_radius_regular);
+        for (OfdButton sample : new OfdButton[]{stroke, filled, outline}) {
+            setRadius(sample.getBackground().mutate(), radius);
+        }
         float size = activity.getResources().getDimension(R.dimen.ofd_sys_typescale_label_large_size);
         for (OfdButton sample : new OfdButton[]{filled, tonal, outline}) {
             sample.setTextSize(TypedValue.COMPLEX_UNIT_PX, size);
         }
-        page.sample("CornerButton · Color / LightColor / Stroke", scrollLine(inline(4, filled, tonal, outline)));
+        page.sample("CornerButton: Color / LightColor / Stroke", scrollLine(inline(4, filled, tonal, outline)));
 
         OfdButton disabled = button("Недоступна", R.style.Widget_Ofd_Button_Large);
         disabled.setEnabled(false);
@@ -96,6 +107,17 @@ final class ElementControls extends ElementPages {
                 toggleButton("Сохранить", "Сохранено")));
         page.note("Состояния собраны на OfdButton. Загрузка и установка имитируются локально.");
         page.link("Все стили кнопок", "Сравнить активные и недоступные состояния", "cmp_button");
+    }
+
+    // Keep the OFD selector and both pressed layers, changing only the specimen's corner style.
+    private static void setRadius(Drawable background, float radius) {
+        if (background instanceof GradientDrawable shape) {
+            shape.setCornerRadius(radius);
+        } else if (background instanceof LayerDrawable layers) {
+            for (int i = 0; i < layers.getNumberOfLayers(); i++) setRadius(layers.getDrawable(i), radius);
+        } else if (background.getConstantState() instanceof DrawableContainer.DrawableContainerState states) {
+            for (int i = 0; i < states.getChildCount(); i++) setRadius(states.getChild(i), radius);
+        }
     }
 
     private OfdButton toggleButton(String off, String on) {
@@ -232,18 +254,18 @@ final class ElementControls extends ElementPages {
 
     void sliders() {
         page.section("Ползунки");
-        page.sample("OfdSlider", slider("Яркость", 0, 100, 0, 40));
-        SeekBar seek = new SeekBar(activity);
+        OfdSlider filled = new OfdSlider(activity, null, 0, R.style.Widget_Ofd_Slider_Filled);
+        filled.setContentDescription("Яркость");
+        filled.setValue(40);
+        filledSample("OfdSlider", filled);
+        SeekBar seek = new SeekBar(activity, null, 0, R.style.Widget_Ofd_SeekBar_Filled);
         seek.setContentDescription("Регулировка");
         seek.setProgress(60);
-        page.sample("SeekBar · Android SDK", seek);
-        page.sample("OfdSlider · значение над бегунком при касании", trackingValue());
-        OfdSlider aura = slider("Подсветка", 0, 100, 0, 70);
-        aura.setOnChangeListener((s, value, user) -> {
-            int alpha = Math.round(value * .5f) << 24;
-            s.setBackground(rounded(alpha | (color(R.attr.ofdColorPrimary) & 0x00ffffff), 24));
-        });
-        page.sample("OfdSlider · подсветка шкалы", aura);
+        filledSample("SeekBar · Android SDK, стиль Widget.Ofd.SeekBar.Filled", seek);
+        page.sample("OfdSlider · значение над бегунком при касании. Градиент и центральная отметка из стиля Aura",
+                trackingValue());
+        OfdSlider aura = auraSlider("Подсветка", 70, 18);
+        page.sample("OfdSlider · Aura", aura);
         page.sample("OfdSlider · 5 делений", adjustable("Уровень", 0, 4, 1, 2, ""));
         page.sample("OfdSlider · 6 шагов", adjustable("Интервал", 0, 30, 5, 10, " мин"));
         page.sample("OfdSlider · нулевая отметка", adjustable("Баланс", -10, 10, 1, 0, ""));
@@ -285,9 +307,30 @@ final class ElementControls extends ElementPages {
         page.link("Настройки", "Ползунки с сохранением значения", "cmp_slider_prefs");
     }
 
+    private void filledSample(String label, View control) {
+        // The specimen has 4 dp above and below its track. Use the card margins for the hit area.
+        int height = activity.getResources().getDimensionPixelSize(R.dimen.ofd_slider_filled_height) + dp(8);
+        int extra = dp(48) - height;
+        LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(MATCH_PARENT, dp(48));
+        lp.topMargin = -extra / 2;
+        lp.bottomMargin = -extra - lp.topMargin;
+        control.setLayoutParams(lp);
+        page.sample(label, control);
+    }
+
+    private OfdSlider auraSlider(String name, int value, int padding) {
+        OfdSlider slider = new OfdSlider(activity, null, 0, R.style.Widget_Ofd_Slider_Aura);
+        slider.setContentDescription(name);
+        slider.setPaddingRelative(dp(padding), 0, dp(padding), 0);
+        slider.setValue(value);
+        return slider;
+    }
+
     private View trackingValue() {
-        OfdSlider slider = slider("Предпросмотр", 0, 100, 0, 30);
+        OfdSlider slider = auraSlider("Предпросмотр", 30, 9);
         FrameLayout panel = new FrameLayout(activity);
+        // Keep the 70 dp value-preview area even while its label is hidden.
+        panel.setPadding(0, dp(1), 0, dp(1));
         TextView bubble = label("30");
         bubble.setTextAppearance(R.style.TextAppearance_Ofd_Label_Medium_Accent);
         bubble.setBackground(rounded(color(R.attr.ofdColorPrimaryContainer), 12));
@@ -304,9 +347,8 @@ final class ElementControls extends ElementPages {
             }
             @Override public void onValueChanged(OfdSlider view, float value, boolean user) {
                 bubble.setText(String.valueOf(Math.round(value)));
-                float fraction = view.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL
-                        ? 1 - value / 100 : value / 100;
-                bubble.setX(fraction * (view.getWidth() - bubble.getWidth()));
+                float start = view.getThumbPosition() - bubble.getWidth() / 2f;
+                bubble.setX(Math.max(0, Math.min(start, view.getWidth() - bubble.getWidth())));
             }
             @Override public void onStopTrackingTouch(OfdSlider view, boolean canceled) {
                 bubble.setVisibility(View.INVISIBLE);
